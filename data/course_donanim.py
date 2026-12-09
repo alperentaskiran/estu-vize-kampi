@@ -1,8 +1,11 @@
 """BTP239 — Bilgisayar Donanımı: bilgisayarın tanımı, tarihçesi, sınıflandırılması, sayı sistemleri;
-kasa, güç kaynağı ve UPS; anakart (form faktörü, yonga seti, veri yolları, portlar, IRQ/DMA); işlemci (bileşenler, Von Neumann / Harvard, CISC / RISC, komut döngüsü).
+kasa, güç kaynağı ve UPS; anakart (form faktörü, yonga seti, veri yolları, portlar, IRQ/DMA);
+işlemci (bileşenler, Von Neumann / Harvard, CISC / RISC, komut döngüsü, işlemci özellikleri, adresleme, yollar, pipeline, soğutma);
+bellek düzeni (hiyerarşi, önbellek, SRAM/DRAM ve DDR nesilleri) ve bellekler (RAM zamanlama, parite/ECC, kalıcı RAM, ROM ailesi, sanal bellek).
 
-Kaynaklar: BTP239_Hafta01.pdf, btp239_h1_donusumler.pdf (font kodlaması bozuk; slaytlar görsel olarak okundu), btp239_Islemci.pdf,
-BTP239_Hafta02.pdf, BTP239_Hafta03.pdf (görsel slaytlar ayrıca okundu).
+Kaynaklar: BTP239_Hafta01.pdf, btp239_h1_donusumler.pdf (font kodlaması bozuk; slaytlar görsel olarak okundu),
+BTP239_Hafta02.pdf, BTP239_Hafta03.pdf, btp239_Islemci.pdf, btp239_islemci_farklı_ozellikler.pdf,
+btp239_bellek_duzeni.pdf, BTP239_Bellekler.pdf (görsel slaytlar ayrıca okundu).
 """
 
 COURSE = {
@@ -12,7 +15,8 @@ COURSE = {
     "icon": "🧮",
     "color": "#a78bfa",
     "teacher": "",
-    "sources": ["BTP239_Hafta01.pdf", "btp239_h1_donusumler.pdf", "BTP239_Hafta02.pdf", "BTP239_Hafta03.pdf", "btp239_Islemci.pdf"],
+    "sources": ["BTP239_Hafta01.pdf", "btp239_h1_donusumler.pdf", "BTP239_Hafta02.pdf", "BTP239_Hafta03.pdf",
+                "btp239_Islemci.pdf", "btp239_islemci_farklı_ozellikler.pdf", "btp239_bellek_duzeni.pdf", "BTP239_Bellekler.pdf"],
     "weeks": [
         {
             "id": "dn-h1",
@@ -452,6 +456,349 @@ Ardından PC bir sonraki komutu gösterir ve döngü tekrarlanır.
                        ("dn_ayrintili_dongu.jpg", "Ayrıntılı komut döngüsü: PC, kod kaydedicisi, kod çözücü, yazmaçlar, ALU (s.31)")],
             "templates": [],
         },
+        {
+            "id": "dn-h5",
+            "title": "5. Hafta — İşlemcilerin Farklı Özellikleri, Yollar (Bus), Pipeline ve Soğutma",
+            "sources": ["btp239_islemci_farklı_ozellikler.pdf"],
+            "summary": """
+#### 1. Kelime uzunluğu (word length), işlemci hızı ve FSB hızı
+* **Kelime uzunluğu (bit genişliği, s.4–5):** İşlemcinin **her saat darbesinde işlem yapabileceği bit sayısı**dır.
+  * **ALU'nun bit sayısı ile sınırlıdır**, işlemcinin kaç bit olduğunu gösterir ve **veri yolu uzunluğu ile eşittir**.
+  * Bit birimleri diyagramı: **Nibble = 4 bit (`0–3`)** · **Bayt = 8 bit (`0–7`)** · **Word = 16 bit (`0–15`)** · **Doubleword = 32 bit (`0–31`)**.
+* **İşlemci hızı ve saat sinyali (s.6–8):** İşlemciler senkron çalışmak için kare dalga **saat (clock) sinyallerini** (**yükselen kenar** ve **alçalan kenar**) kullanır.
+  * **Frekans ($f$):** birim zamandaki (1 saniyedeki) titreşim sayısıdır; birimi **Hertz (Hz) = `1 / saniye`**; frekans yükseldikçe sistem hızlanır. Günümüz işlemcileri **GHz** hızındadır (örn. `3,2 GHz`).
+  * **Periyot ($T$):** bir saat darbesinin süresidir ve **frekansın tersidir** ($T = 1 / f$).
+  * **İşlemcinin hızını artıran 6 temel etmen (s.8):** **1)** CPU tasarım teknolojisi · **2)** Kelime uzunluğu · **3)** İşlemci komut kümesi türü · **4)** Zamanlama ve kontrol düzeni · **5)** Kesme (interrupt) altyordamlarının türleri · **6)** Bilgisayar belleğine ve G/Ç aygıtlarına erişim hızı.
+* **FSB (Front Side Bus) hızı (s.9):** İşlemcinin **kuzey köprüsü (Northbridge)** ile iletişim hızıdır (`64 bit = 8 bayt` aktarım üzerinden bant genişliği):
+
+| FSB Hızı | Bant Genişliği |
+|---|---|
+| **1066 MHz** | **8,5 GB/s** |
+| **1333 MHz** | **10,6 GB/s** |
+| **1600 MHz** | **12,8 GB/s** |
+| **2000 MHz** | **16,0 GB/s** |
+
+#### 2. Adresleme kapasitesi, kaydediciler ve adresleme modları
+* **Adresleme kapasitesi (s.10):** İşlemcinin doğrudan erişebileceği bellek alanının büyüklüğünü **adres hattı sayısı ($n$)** belirler (`2ⁿ` adres gözü).
+  * Slayt örneği: **16 bitlik adres hattına** sahip bir mikroişlemcinin adres büyüklüğü = **$2^{16} = 65.536$ → `64 KB`**.
+* **Kaydedici (register) sayısı (s.11):** Geçici depolama sağlayan çok hızlı bellek gözleridir; **genel amaçlı** ve **özel amaçlı** yazmaçlar olarak ayrılır (`8, 16, 32, 64 bitlik`).
+* **Farklı adresleme modları (s.12–13):** **1)** Acil (Immediate) adresleme · **2)** Kaydedici (Register) adresleme · **3)** Doğrudan (Direct) adresleme · **4)** Dolaylı (Indirect) adresleme · **5)** Sıralı adresleme · **6)** Bağıl (Relative) adresleme.
+
+#### 3. L1/L2/L3 önbellek, çekirdek (core) sayısı ve Hyper-Threading
+* **L1 / L2 / L3 Cache (s.14):** CPU içerisinde yer alır, **RAM hafızaya göre çok daha hızlıdır**, RAM erişimini hızlandırır. Erişim sırası: **`L1 → L2 → L3 → RAM`**.
+* **Çekirdek (Core) sayısı (s.15–16):** İşlemci paketi içinde yer alan ve **birbirinden bağımsız olarak komutları çalıştırabilen** yapıların her birine **çekirdek** denir. Slayta göre her çekirdek bağımsız FSB'ye sahiptir ve **tüm çekirdekler L3 önbelleğini ortak kullanır**.
+* **Hyper-Threading (HT) teknolojisi (s.17 diyagramı):** Tek bir fiziksel çekirdeğin iç yürütme hatlarını daha verimli doldurarak **aynı anda iki iş akışını (İşlem 1 ve İşlem 2)** paralel beslemesi ve işletim sistemine mantıksal çift çekirdek gibi görünmesidir.
+
+#### 4. Bellek desteği, paket (PGA / LGA), mikron ve transistör sayısı
+* **Bellek desteği (s.18):** **DDR3, DDR4, DDR5** — **DDR5** daha düşük güç tüketimi ve daha yüksek bant genişliği sunar.
+* **Paket (Pin) yapısı (s.19):**
+  * **PGA (Pin Grid Array):** pinler (iğne bacaklar) **işlemcinin altında** yer alır, anakarttaki delikli sokete oturur.
+  * **LGA (Land Grid Array):** pinler **anakart soketindedir**, işlemcinin altında düz metal temas yüzeyleri bulunur.
+* **Mikron (üretim teknolojisi, s.20):** İşlemci çipi içerisindeki **en küçük iletkenin kalınlığıdır** (küçüldükçe daha az alan/ısı ve daha yüksek hız sağlar).
+* **Transistör sayısı ve mikron evrimi (s.20–21):**
+
+| İşlemci | Mikron (İletken Kalınlığı) | Transistör Sayısı |
+|---|---|---|
+| **Intel 8080** (ilk işlemcilerden) | **~6 mikron** | **6.000** |
+| **Intel Itanium (IA-64)** | **0,18 mikron** | — |
+| **Intel Pentium 4** | — | **42 milyon** |
+| **Intel Core i9** (slayt örneği) | **0,010 mikron (10 nm)** | **4,2 milyar** |
+
+#### 5. Yol (Bus) sistemleri ve Kesintisiz İş Akışı (Pipeline)
+* **Yol (Bus) sistemleri (s.22–25):** İşlemci tabanlı sistemdeki elemanları birbirine bağlayan ve veri alışverişini gerçekleştiren devrelerdir:
+  1. **Adres Yolu:** okunacak veya yazılacak bellek adresini taşır; **TEK YÖNLÜDÜR** (**İşlemciden → Bellek / arabirim elemanlarına**).
+  2. **Veri Yolu:** CPU ile bellek ve G/Ç birimleri arasında komutları ve sonuç verilerini taşır (**çift yönlüdür**); genişliği mikroişlemcinin komut/veri kapasitesini belirler.
+  3. **Kontrol Yolu:** birimler arasındaki ilişkiyi ve zamanlamayı düzenleyen sinyalleri iletir.
+* **Kesintisiz İş Akışı — Pipeline (Boru Hattı, s.26):** Komut döngüsünün 4 aşaması (`F` Fetch · `D` Decode · `E` Execute · `WB` Write Back):
+  * **Pipeline olmayan yapıda:** 1. komutun 4 aşaması bitmeden 2. komut başlamaz → **3 komut = 12 saat darbesi** (`1–4`, `5–8`, `9–12`).
+  * **Pipeline yapıda:** 1. komut `D`'ye geçince 2. komut hemen `F`'ye girer (aşamalar örtüşür) → **4 komut yalnızca 7 saat darbesinde** biter (`N + 3` saat)!
+
+#### 6. İşlemci soğutma, hız aşırtma (overclocking) ve başlıca problemler (s.27–30)
+* **İşlemci soğutma** doğrudan işlemci üzerine uygulanmalıdır:
+  * **Hava ile:** **alüminyum ve bakır** malzemeden yapılmış ısı emici plaka (heatsink) + fan.
+  * **Sıvı ile:** ısı sıvıya aktarılır; ısınan sıvı **radyatör ve fan** düzeneğiyle soğutulur.
+  * **Isıl Boru (Heat Pipe) ile:** kapalı borularda **çok çabuk buharlaşabilen ve yoğunlaşabilen özel sıvı** vardır; ısınan sıvı **buharlaşıp yukarı çıkar**, fanla soğutulunca **yoğunlaşarak aşağı iner**.
+* **Hız Aşırtma (Overclocking, s.29):** Başta **işlemci** olmak üzere **veri yolu, RAM ve ekran kartı işlemcisinin (GPU)** hızını fabrika değerinin üzerine çıkarma işlemidir.
+  * **Riskleri:** **aşırı ısınma problemi** ve yüksek hıza yeterince tepki veremeyen işlemcinin kararsızlaşıp **hiçbir işe yetişememesi (kilitlenme/çökme)**.
+* **Başlıca işlemci problemleri (s.30):**
+  1. Bilgisayar açılmıyor ve **uzun uzun bip sesi** geliyor.
+  2. Bilgisayar **aniden donuyor veya aniden kapanıyor**.
+  3. Bilgisayar çalışıyor fakat **ekrana görüntü gelmiyor** *(sorun ekran kartı veya kablolardan kaynaklanmıyorsa)*.
+""",
+            "concepts": [
+                ("Kelime Uzunluğu", "İşlemcinin bir saat darbesinde işleyebildiği bit sayısı; ALU ve veri yolu genişliğiyle eşittir."),
+                ("Frekans ve Periyot", "Saat hızı Hz (1/s) ve GHz ile ölçülür; periyot frekansın tersidir (T = 1/f)."),
+                ("FSB Hızı", "İşlemcinin kuzey köprüsüyle iletişim hızı (1066 MHz → 8,5 GB/s … 2000 MHz → 16,0 GB/s)."),
+                ("Adresleme Kapasitesi", "n adres hattı ile 2ⁿ bellek gözüne erişim (16 bit → 65536 = 64 KB)."),
+                ("Hyper-Threading (HT)", "Tek fiziksel çekirdeğin yürütme birimlerini iki iş akışıyla paylaşarak verimi artırması."),
+                ("PGA / LGA", "Pinlerin işlemci altında (PGA) veya anakart soketinde (LGA) yer aldığı paket yapıları."),
+                ("Mikron", "İşlemci çipindeki en küçük iletkenin kalınlığı (8080: ~6 µm, i9: 0,010 µm)."),
+                ("Adres / Veri / Kontrol Yolu", "Adres yolu tek yönlü (CPU → bellek); veri yolu çift yönlü; kontrol yolu düzenleyici sinyaller."),
+                ("Pipeline (Kesintisiz Akış)", "Bir komut bitmeden sıradaki komutun Fetch aşamasına alınması (4 komut 16 yerine 7 saat)."),
+                ("Isıl Boru (Heat Pipe)", "Hızla buharlaşıp yukarı çıkan ve fanla yoğunlaşıp aşağı inen özel sıvılı soğutma borusu."),
+                ("Overclocking (Hız Aşırtma)", "CPU, veri yolu, RAM veya GPU'yu standart hızın üstünde çalıştırma; aşırı ısınma riski taşır."),
+            ],
+            "must": [
+                "Kelime uzunluğu = bir saat darbesinde işlenen bit sayısı = ALU bit sayısı = veri yolu uzunluğu (Nibble 4, Bayt 8, Word 16, Doubleword 32 bit)",
+                "Frekans birimi Hz (1/s), periyot = 1/frekans; saat darbesinin yükselen ve alçalan kenarları vardır",
+                "FSB bant genişliği: 1066 MHz → 8,5 GB/s · 1333 MHz → 10,6 GB/s · 1600 MHz → 12,8 GB/s · 2000 MHz → 16,0 GB/s",
+                "16 bit adres hattı → 2¹⁶ = 65.536 adres = 64 KB bellek kapasitesi",
+                "6 adresleme modu: acil, kaydedici, doğrudan, dolaylı, sıralı, bağıl",
+                "Tüm çekirdekler L3 önbelleğini ORTAK kullanır (L1 → L2 → L3 → RAM)",
+                "PGA'da pinler işlemcide, LGA'da anakart soketindedir · DDR5 daha düşük güç ve daha yüksek bant genişliği sağlar",
+                "Mikron = en küçük iletken kalınlığı: 8080 ~6 µm (6.000 transistör), Itanium 0,18 µm, Pentium 4 42 milyon, i9 0,010 µm (4,2 milyar)",
+                "Adres yolu TEK YÖNLÜDÜR (işlemciden belleğe/birimlere); veri yolu çift yönlüdür",
+                "Pipeline olmadan 3 komut = 12 saat; Pipeline ile 4 komut = 7 saat (F-D-E-WB örtüşür)",
+                "Soğutma: hava (alüminyum/bakır plaka), sıvı (radyatör+fan), ısıl boru (buharlaşma-yoğunlaşma döngüsü)",
+                "Overclocking CPU, veri yolu, RAM ve GPU'ya yapılır; aşırı ısınma ve işlemcinin işlere yetişememesi riski vardır",
+            ],
+            "cheat": [
+                {"title": "FSB hızı ve bant genişliği", "columns": ["FSB Hızı", "Bant Genişliği"], "rows": [
+                    ["1066 MHz", "8,5 GB/s"], ["1333 MHz", "10,6 GB/s"], ["1600 MHz", "12,8 GB/s"], ["2000 MHz", "16,0 GB/s"],
+                ]},
+                {"title": "Mikron ve transistör gelişimi", "columns": ["İşlemci", "Mikron", "Transistör Sayısı"], "rows": [
+                    ["Intel 8080", "~6 mikron", "6.000"], ["Intel Itanium (IA-64)", "0,18 mikron", "—"],
+                    ["Intel Pentium 4", "—", "42 milyon"], ["Intel Core i9", "0,010 mikron", "4,2 milyar"],
+                ]},
+                {"title": "Yol (Bus) sistemleri", "columns": ["Yol", "Yön", "Görevi"], "rows": [
+                    ["Adres Yolu", "Tek yönlü (CPU → Bellek/G-Ç)", "Okunacak/yazılacak bellek bölgesinin adresini taşır"],
+                    ["Veri Yolu", "Çift yönlü (CPU ↔ Bellek/G-Ç)", "Komutları ve verileri taşır; genişliği kelime boyutuyla ilişkili"],
+                    ["Kontrol Yolu", "Kontrol hatları", "Birimler arası ilişki ve zamanlama sinyallerini düzenler"],
+                ]},
+                {"title": "İşlemci soğutma yöntemleri", "columns": ["Yöntem", "Çalışma Prensibi"], "rows": [
+                    ["Hava soğutma", "Alüminyum ve bakır plaka + fan"],
+                    ["Sıvı soğutma", "Isı sıvıya aktarılır, radyatör ve fan ile soğutulur"],
+                    ["Isıl boru (Heat pipe)", "Hızla buharlaşan sıvı yukarı çıkar, fanla yoğunlaşıp aşağı iner"],
+                ]},
+            ],
+            "images": [
+                ("dn_kelime_uzunlugu.jpg", "Kelime uzunluğu: Nibble (4 bit), Bayt (8 bit), Word (16 bit), Doubleword (32 bit) (s.5)"),
+                ("dn_saat_sinyali.jpg", "Saat (clock) işareti: yükselen kenar ve alçalan kenar (s.7)"),
+                ("dn_tek_cift_cekirdek.jpg", "Tek çekirdekli vs çift çekirdekli işlemcide iş akışı (s.16)"),
+                ("dn_hyper_threading.jpg", "Hyper-Threading kullanmayan vs HT kullanan işlemci (s.17)"),
+                ("dn_pga_lga.jpg", "Paket (pin) yapısı: PGA (pinler işlemcide) ve LGA (pinler sokette) (s.19)"),
+                ("dn_pipeline.jpg", "Kesintisiz iş akışı: Pipeline olmayan (3 komut 12 saat) vs Pipeline yapı (4 komut 7 saat) (s.26)"),
+            ],
+            "templates": ["c_adresleme_pipeline"],
+        },
+        {
+            "id": "dn-h6",
+            "title": "6. Hafta — Bellek Düzeni: Hiyerarşi, Önbellek (Cache), SRAM ve DRAM Türleri",
+            "sources": ["btp239_bellek_duzeni.pdf"],
+            "summary": """
+#### 1. Bellek düzeni (hiyerarşisi): hız ve kapasite sıralaması (s.2)
+Bilgisayardaki bellek birimleri işlemciye yakınlıklarına göre dört kademede incelenir:
+1. **Yazmaçlar / Kaydediciler (Registers)** — CPU içinde, en hızlı, en küçük kapasiteli
+2. **Tampon Bellekler / Ön Bellekler (Cache: L1, L2, L3)** — genellikle CPU içinde
+3. **Ana / Birincil Bellekler (Main / Primary Memory: RAM)**
+4. **İkincil Bellekler (Secondary Memory: HDD, SSD vb.)** — kalıcı, en yüksek kapasiteli, en yavaş
+
+* **Kapasite sıralaması (küçükten büyüğe):** **`Yazmaçlar < L1 cache < L2 cache < L3 cache < RAM < İkincil bellek`**
+* **Hız sıralaması (hızlıdan yavaşa):** **`Yazmaçlar > L1 cache > L2 cache > L3 cache > RAM > İkincil bellek`**
+
+#### 2. Bilgisayar belleğinin açılıştan kapanışa çalışması (s.3–5)
+1. Bilgisayar açıldığında veriler **ROM'dan** alınır ve **POST (Power-On Self-Test)** işlemi gerçekleştirilir.
+2. **Bellek denetleyicisi**, tüm sistem belleğini okuma ve yazma modunda hızlıca test eder.
+3. ROM içerisindeki **BIOS** yüklenir; ardından **işletim sistemi** sabit diskten çağrılarak **RAM belleğe** yüklenir.
+4. İşletim sistemi açıldıktan sonra çalıştırılan her **uygulama** ve ilişkili tüm dosya/bilgiler **RAM'e yüklenir**.
+5. Uygulama kapatıldığında yapılan işlemler ve dosyalar **sabit diske yazılır**, ardından uygulamanın **RAM'deki kopyaları silinir**.
+* *Neden doğrudan sabit diskten çalışılmaz?* Bellek her zaman sabit diskten çok daha hızlıdır; CPU veriyi doğrudan diskten almaya çalışsaydı sistem kullanılamayacak kadar yavaşlardı.
+
+#### 3. Yazmaçlar (Registers) ve Ön Bellek (Cache Memory) (s.6–9)
+* **Yazmaç türleri (s.6):** İşlemci için en hızlı geçici bellek tamponudur. Slayttaki 7 grup: **Veri yazmaçları · Genel amaçlı yazmaçlar · Ondalık yazmaçlar · Sabit yazmaçlar · Özel amaçlı yazmaçlar · Komut yazmaçları · Gösterici yazmaçları**.
+* **Tampon / Ön Bellek (Cache — L1, L2, L3, s.7–9):**
+  * İşlemci tarafından **sıkça tekrarlanan komutları ve verileri** saklar; ALU'ya en yakın bellek türüdür (`L1` en yakın), RAM'den hızlıdır, **pahalıdır** ve küçük boyutludur (ancak boyutunun büyümesi ciddi hız kazandırır).
+  * **Kritik kural:** Önbellekler **programcılar tarafından doğrudan adreslenemez!** (Donanım/denetleyici otomatik yönetir.)
+  * *CPU aradığı veriyi cache'te bulamazsa (cache miss):* sırasıyla bir üst önbelleğe (`L1 → L2 → L3`) ve orada da yoksa **RAM'e** gider.
+  * Çok çekirdekli yapıda (s.9): her çekirdeğin (`Core 0..3`) kendi `L1` ve `L2` önbelleği vardır; **`L3 Cache` tüm çekirdeklerce ortak (Shared L3 Cache)** kullanılır.
+
+#### 4. Çalışma biçimlerine göre bellek sınıflandırması (s.10 ağacı)
+* **RAM Bellekler**
+  * **Uçucu (Volatile) Bellekler:** **SRAM** (`ASRAM, BSRAM, PBSRAM`) ve **DRAM** (`FPM DRAM, EDO DRAM, BEDO DRAM, RDRAM, SDRAM → DDR, DDR2, DDR3, DDR4, DDR5 SDRAM`)
+  * **Kalıcı Bellekler:** **NVRAM, PRAM, FRAM**
+* **ROM Bellekler**
+  * **Programlanamayan Bellekler:** **ROM**
+  * **Programlanabilir Bellekler:** **PROM, EPROM, EEPROM, Flash Bellekler**
+
+#### 5. RAM'in genel özellikleri ve Oku/Yaz (R/W) kontrol sinyali (s.11–13)
+* **RAM (Random Access Memory — Rastgele Erişimli Bellek):** **uçucudur (volatile)** — veriyi elektrik enerjisiyle tutar, güç kesilince silinir. Herhangi bir hücreye doğrudan erişilir ve **tüm hücrelerin erişim süresi birbirine eşittir**. Aynı değerde iki farklı bellek adresi bulunmaz.
+* **Oku / Yaz (Read/Write) kontrol girişi (s.13):**
+  * **Oku/Yaz kontrolü = `1` (yüksek değer):** **OKUMA** işlemi yapılır (veri çıkışı = adreslenen hücrede saklanan değer).
+  * **Oku/Yaz kontrolü = `0` (düşük değer):** **YAZMA** işlemi yapılır (veri girişindeki değer adreslenen hücreye yazılır).
+
+#### 6. Statik RAM (SRAM) vs Dinamik RAM (DRAM) ve DDR nesilleri (s.14–27)
+| Özellik | **Statik RAM (SRAM)** | **Dinamik RAM (DRAM)** |
+|---|---|---|
+| **Hücre yapısı** | **Flip-flop** (VE kapıları + invertör/DEĞİL + **6 adet MOSFET transistör**) | **1 yarıiletken kondansatör (kapasitör) + 1 MOSFET transistör** |
+| **Bit saklama mantığı** | Transistörlü kilitleme devresi (tazeleme gerekmez) | **Kapasitör şarjlı = `1`**, **deşarj = `0`**; transistör okumak için anahtar |
+| **Hız ve Maliyet** | **Daha hızlı**, **oldukça pahalı**, az miktarda | SRAM'e göre **daha yavaş**, **daha ucuz**, yüksek yoğunluklu |
+| **Kullanım yeri** | **Cache (L1/L2/L3 önbellek)** | **Sistem ana belleği (RAM modülleri)** |
+| **Alt türleri** | **ASRAM** (Asenkron), **BSRAM** (Burst), **PBSRAM** (Pipeline Burst) | FPM, EDO, BEDO, RDRAM, **SDRAM, DDR, DDR2, DDR3, DDR4, DDR5** |
+
+* **DRAM kapasitör formülü (s.16):** $C = \\varepsilon \\frac{A}{d}$ (`ε`: dielektrik yalıtkan katsayısı, `A`: paralel levhaların yüzey alanı, `d`: levhalar arası uzaklık). Hücreler **Satırlar (RAS)** ve **Sütunlar (CAS)** matrisinde dizilir.
+* **SDRAM ve DDR nesillerinde Prefetch (ön getirme) evrimi (s.22–27):**
+  * **SDRAM:** **`1n prefetch`** (sistem saatiyle senkron)
+  * **DDR SDRAM:** **`2n prefetch`** (saatin hem yükselen hem düşen kenarında veri aktarımı)
+  * **DDR2 SDRAM:** **`4n prefetch`**
+  * **DDR3 SDRAM:** **`8n prefetch`**
+  * **DDR4 / DDR5 SDRAM:** daha yüksek saat frekansları, daha düşük çalışma gerilimi ve yüksek modül kapasiteleri.
+""",
+            "concepts": [
+                ("Bellek Hiyerarşisi", "Hız: Yazmaç > L1 > L2 > L3 > RAM > İkincil bellek (kapasite tam tersidir)."),
+                ("POST & BIOS Yükleme", "Açılışta ROM'dan POST çalışır, bellek test edilir, BIOS → OS → Uygulama RAM'e yüklenir."),
+                ("Cache Adreslenemezliği", "Önbellekler donanımca yönetilir; programcılar tarafından doğrudan adreslenemez."),
+                ("Oku/Yaz (R/W) Kontrolü", "RAM'de kontrol girişi 1 (yüksek) iken OKUMA, 0 (düşük) iken YAZMA yapılır."),
+                ("SRAM (Statik RAM)", "Flip-flop ve 6 MOSFET transistörlü, çok hızlı ve pahalı bellek; cache yapımında kullanılır."),
+                ("ASRAM / BSRAM / PBSRAM", "Asynchronous, Burst ve Pipeline Burst Statik RAM türleri."),
+                ("DRAM (Dinamik RAM)", "1 kondansatör + 1 transistörlü (şarj=1, deşarj=0), ucuz ve yoğun ana bellek."),
+                ("1n / 2n / 4n / 8n Prefetch", "SDRAM (1n), DDR (2n), DDR2 (4n) ve DDR3 (8n) ön getirme tampon genişlikleri."),
+            ],
+            "must": [
+                "Kapasite: Yazmaçlar < L1 < L2 < L3 < RAM < İkincil bellek · Hız: Yazmaçlar > L1 > L2 > L3 > RAM > İkincil bellek",
+                "Açılış sırası: ROM'dan POST → bellek denetleyicisi testi → BIOS → OS diskten RAM'e → uygulama RAM'e (kapanınca diske yazılıp RAM'den silinir)",
+                "Cache (L1/L2/L3) programcılar tarafından doğrudan ADRESLENEMEZ; L3 tüm çekirdeklerce ortak kullanılır",
+                "RAM uçucudur (volatile) ve rastgele erişimlidir: tüm hücrelerin erişim süresi aynıdır",
+                "RAM Oku/Yaz kontrol girişi: 1 (yüksek) = OKUMA · 0 (düşük) = YAZMA",
+                "SRAM: flip-flop, VE + DEĞİL kapıları, hücre başına 6 MOSFET transistör, hızlı ve pahalı (ASRAM, BSRAM, PBSRAM)",
+                "DRAM: hücre başına 1 kondansatör + 1 MOSFET transistör; kondansatör şarj = 1, deşarj = 0, transistör okumayı sağlar; ucuzdur",
+                "Kalıcı RAM'ler: NVRAM, PRAM, FRAM · Programlanabilir ROM'lar: PROM, EPROM, EEPROM, Flash",
+                "Prefetch genişliği: SDRAM = 1n · DDR = 2n · DDR2 = 4n · DDR3 = 8n",
+            ],
+            "cheat": [
+                {"title": "Bellek hiyerarşisi (en hızlıdan en yavaşa)", "columns": ["Kademe", "Hız / Maliyet", "Kapasite", "Özellik"], "rows": [
+                    ["1. Yazmaçlar (Registers)", "En yüksek", "En küçük", "CPU içindeki anlık işlem gözleri"],
+                    ["2. L1 → L2 → L3 Cache", "Çok yüksek", "Küçük (KB–MB)", "SRAM tabanlı; programcı adresleyemez"],
+                    ["3. Ana Bellek (RAM)", "Yüksek", "Orta (GB)", "DRAM tabanlı, uçucu çalışma alanı"],
+                    ["4. İkincil Bellek (HDD/SSD)", "En düşük", "En büyük (TB)", "Kalıcı depolama"],
+                ]},
+                {"title": "SRAM vs DRAM karşılaştırması", "columns": ["Özellik", "SRAM", "DRAM"], "rows": [
+                    ["Hücre bileşeni", "Flip-flop (6 MOSFET transistör)", "1 Kondansatör + 1 MOSFET transistör"],
+                    ["1 ve 0 temsili", "Lojik kapı kilitlemesi", "Kondansatör şarjlı = 1, deşarj = 0"],
+                    ["Hız / Fiyat", "Çok hızlı / Çok pahalı", "Daha yavaş / Ucuz"],
+                    ["Kullanım", "Önbellek (Cache)", "Sistem ana RAM'i"],
+                    ["Türler", "ASRAM, BSRAM, PBSRAM", "FPM, EDO, BEDO, RDRAM, SDRAM, DDR–DDR5"],
+                ]},
+                {"title": "SDRAM ve DDR Prefetch tablosu", "columns": ["Bellek Türü", "Prefetch (Ön Getirme)"], "rows": [
+                    ["SDRAM", "1n prefetch"], ["DDR SDRAM", "2n prefetch"],
+                    ["DDR2 SDRAM", "4n prefetch"], ["DDR3 SDRAM", "8n prefetch"],
+                ]},
+            ],
+            "images": [
+                ("dn_bellek_okuma_yazma.jpg", "Bellekte yazma/okuma akışı: Klavye → İşlemci → RAM → İşlemci → Monitör (btp239_bellek_duzeni s.5)"),
+                ("dn_cache_mimari.jpg", "Çekirdeklere özel L1/L2 ve ortak kullanılan L3 Cache (Shared L3) mimarisi (s.9)"),
+                ("dn_bellek_tipleri_agaci.jpg", "Çalışma biçimlerine göre bilgisayardaki bellek tipleri ağacı (s.10)"),
+                ("dn_sram_hucre.jpg", "Statik RAM (SRAM) 6 transistörlü (T1–T6) flip-flop hücre yapısı (s.14)"),
+                ("dn_dram_hucre.jpg", "Dinamik RAM (DRAM): kapasitör C = εA/d, 1T+1C hücre ve RAS/CAS matrisi (s.16)"),
+                ("dn_ddr_prefetch.jpg", "SDRAM (1n), DDR (2n), DDR2 (4n) ve DDR3 (8n) prefetch mimarisi karşılaştırması (s.22–25)"),
+            ],
+            "templates": [],
+        },
+        {
+            "id": "dn-h7",
+            "title": "7. Hafta — Bellekler: RAM Zamanlama, Parite/ECC, Kalıcı RAM, ROM Ailesi ve Sanal Bellek",
+            "sources": ["BTP239_Bellekler.pdf"],
+            "summary": """
+#### 1. RAM zamanlamaları (Timings) ve ön şarj (s.2–4)
+DRAM hücrelerine satır (**RAS**) ve sütun (**CAS**) sinyalleriyle erişilirken belirli saat darbesi gecikmeleri oluşur (**düşük çevrim sayısı = düşük gecikme = daha hızlı yanıt**):
+* **CAS Latency (`CL`):** sütun adresi verildikten sonra verinin hazır olmasına kadar geçen **sütun gecikmesi** (`CL2` = 2 saat darbesi, `CL3` = 3 saat darbesi).
+* **RAS Latency:** satır gecikmesi.
+* **RAS to CAS (`tRCD`):** satırın aktifleşmesinden sütun erişimine geçiş gecikmesi.
+* **RAS Precharge (`tRP`):** açık satırı kapatıp (ön şarj / precharge) yeni satırı aktif edene (`Precharge → Active`) kadar geçen süre.
+* **Active to Precharge (`tRAS`):** bir satırın ön şarj edilmeden önce en az aktif kalması gereken süre (`Aktif → ön şarj aralığı`).
+* **Standart Timing gösterimi (Şekil 1):** **`CL – tRCD – tRP – tRAS`** → Slayt örneği **`3-2-2-7`** (`CL=3`, `tRCD=2`, `tRP=2`, `tRAS=7`).
+
+#### 2. RAM'de hata kontrolü: Parite (Eşlik) biti ve ECC (s.5–6)
+DRAM ile bellek denetleyicisi arasındaki aktarımlarda sıcaklık ve elektriksel etkilerle bit bozulmaları yaşanabilir:
+* **Parite (Parity / Eşlik) biti (Şekil 2):** Her **8 veri bitine 1 parite biti** eklenir (`8 + 1 = 9 bit`).
+  * Slayttaki çift eşlik kuralı: 8 veri bitindeki **`1` sayısı TEK ise parite = `1`** (`01101101` → beş tane 1 → eşlik `1`) · **`1` sayısı ÇİFT ise parite = `0`** (`10101100` → dört tane 1 → eşlik `0`).
+  * **Önemli sınır:** Parite biti yalnızca **hatayı TESPİT eder, hatayı DÜZELTEMEZ!** (`Hata tespiti ≠ hata düzeltme`).
+* **ECC (Error Correction Code):** Ek kontrol bitleriyle tek bitlik hataları hem **tespit eder hem de anında düzeltir** (sunucu/iş istasyonu RAM'leri).
+
+#### 3. Modül yapıları (SIMM/DIMM), SPD, Bank, Bursting, Çoklu Kanal ve Soğutma (s.7–12)
+* **SIMM (Single In-line Memory Module):** modülün iki yüzündeki karşılıklı pinler birbirine bağlıdır (tek yüz / ortak pin, eski).
+* **DIMM (Dual In-line Memory Module):** modülün **iki yüzünde birbirinden bağımsız** pin bağlantıları bulunur (modern standart).
+* **SPD (Serial Presence Detect, s.8):** RAM modülü üzerindeki küçük bir **EEPROM** yongasıdır; modülün **zamanlama, yapı ve frekans** bilgilerini saklar. Açılışta **BIOS/UEFI** bu bilgileri okuyarak `Auto` modda en uygun ayarları otomatik yükler.
+* **Bank ve Bursting (s.9):** **Bank**, modül içindeki bağımsız bellek bölümüdür (`Bank + satır + sütun` adresiyle eş zamanlı işlem/tazeleme sağlar). **Bursting**, ilk adresten sonra ardışık hücrelerdeki verilerin peş peşe hızla aktarılmasıdır.
+* **Çoklu kanal mimarisi (Single / Dual / Triple / Quad Channel, s.10–11):** Bellek denetleyicisi (**MCH**), her biri **64 bit** olan kanalları paralel çalıştırarak (örn. Dual Channel = `2 × 64 = 128 bit`) **bant genişliğini katlar**.
+  * **Doğru modül eşleşmesi için 4 kural:** **1)** Anakarttaki eşleşen kanal slotlarına takmak · **2)** Aynı üretici ve hız · **3)** Aynı kapasite · **4)** Benzer bellek çipi sayısı.
+* **RAM soğutma (s.12):** **Pasif soğutma** (metal ısı yayıcı / kanatçık) ve **Aktif soğutma** (modüllerin üstüne takılan fanlı hava akışı).
+
+#### 4. Kalıcı RAM türleri: NVRAM, PRAM ve FRAM (s.13–15)
+| Tür | Açılımı | Temel Özelliği ve Slayttaki Kullanım Örnekleri |
+|---|---|---|
+| **NVRAM** | Non-Volatile RAM | Elektrik kesilse de veriyi korur; slaytta **lityum pil destekli** kart örneği (**tıbbi cihazlar, uzay araçları**) |
+| **PRAM** | Parameter RAM | **Macintosh** bilgisayarlarda sistem ayarlarını (**ekran çözünürlüğü/renk derinliği, saat dilimi, hoparlör ve başlatma sesi**) tutar |
+| **FRAM** | Ferroelektrik RAM | **Ferroelektrik kristal / kapasitör** kullanır; düşük voltaj, yüksek performans, **periyodik tazeleme gerektirmez** (**akıllı kart, kablosuz sistem, PDA**) |
+
+#### 5. ROM bellek ailesi: ROM, PROM, EPROM, EEPROM ve Flash (s.16–23)
+| Bellek | Yazma / Silme Yöntemi | Öne Çıkan Özellikler ve Sınırlar |
+|---|---|---|
+| **ROM** | Fabrikada üretilirken yazılır, **silinemez** | Salt okunur; kalıcı açılış kodları (anakart / BIOS) |
+| **PROM** | Özel programlayıcı ile **yalnızca BİR KEZ** yazılır | **Sabit AND dizisi + programlanabilir OR dizisi (sigortalar)**; silme ve yeniden yazma **yoktur** |
+| **EPROM** | **Ultraviyole (UV) ışınlarıyla** silinip yeniden yazılır | Üzerinde **kuvars cam pencere** vardır (modem, sayısal işlemci, telefon). **Dezavantajları:** çip sistemden sökülür, ek donanım gerekir, **tüm içerik** silinir, silme **dakikalar sürer** |
+| **EEPROM** | **Elektriksel** olarak silinip yeniden yazılır | Çip sökülmeden **devre üzerinde**, **yazılım kontrolüyle** ve **seçili veri (bayt)** bazında değiştirilir. Yazması yavaştır (**~10 ms/byte**), sık değişimde RAM yerine uygun değildir, EPROM'dan pahalıdır |
+| **Flash** | **EEPROM ailesi** — elektriksel silme/yazma | Hızlı veri ekleme/silme/biçimlendirme (blok bazlı); **sınırlı yazma-silme ömrü** vardır (USB bellek, SSD, modern BIOS) |
+
+#### 6. Sanal Bellek (Virtual Memory, s.24)
+* **İşletim sistemi** tarafından yönetilir; fiziksel RAM yetersiz kaldığında **sabit disk / SSD** alanını ek bellek gibi kullanır.
+* Çoklu süreçlerin (multitasking) ve büyük uygulamaların çalışabilmesini sağlar; fiziksel RAM burada **hızlı erişim / tampon** görevi üstlenir.
+""",
+            "concepts": [
+                ("CL – tRCD – tRP – tRAS", "RAM zamanlama dizilimi (örn. 3-2-2-7); çevrim sayısı küçüldükçe gecikme azalır."),
+                ("Parite (Eşlik) Biti", "8 veri + 1 parite biti; hatayı yalnızca TESPİT eder, düzeltemez."),
+                ("ECC Bellek", "Error Correction Code; bellek hatalarını hem tespit eden hem düzelten yapı."),
+                ("SIMM vs DIMM", "SIMM'de karşılıklı pinler ortaktır; DIMM'de iki yüzdeki pinler bağımsızdır."),
+                ("SPD", "RAM üzerindeki EEPROM'da tutulan ve BIOS/UEFI'nin Auto ayar için okuduğu modül kimlik/hız verisi."),
+                ("Bank & Bursting", "Bağımsız bellek bölümü (bank) ve tek adresle ardışık hızlı veri aktarımı (bursting)."),
+                ("Çoklu Kanal (MCH)", "Bellek denetleyicisinin 64 bitlik kanalları paralel çalıştırarak bant genişliğini artırması."),
+                ("NVRAM / PRAM / FRAM", "Pil destekli kalıcı RAM / Macintosh ayar RAM'i / ferroelektrik kristalli tazelemesiz kalıcı RAM."),
+                ("PROM / EPROM / EEPROM", "Tek yazımlık sigortalı / UV ışınla tümü silinen pencereli / devre üzerinde elektriksel bayt silinen ROM."),
+                ("Sanal Bellek", "İşletim sisteminin fiziksel RAM'i disk/SSD desteğiyle genişletmesi."),
+            ],
+            "must": [
+                "RAM timing sırası: CL – tRCD – tRP – tRAS (örnek 3-2-2-7); düşük çevrim = düşük gecikme",
+                "CL = sütun gecikmesi · tRCD = RAS to CAS · tRP = RAS Precharge · tRAS = Active to Precharge",
+                "Parite: 8 veri + 1 eşlik biti; 1 sayısı tek → parite 1, çift → parite 0; parite hatayı TESPİT eder ama DÜZELTMEZ (ECC düzeltir)",
+                "SIMM tek yüz/ortak pin · DIMM iki yüzde bağımsız bağlantılar",
+                "SPD: EEPROM üzerinde zamanlama/yapı/frekans tutar, BIOS/UEFI Auto ayar için okur",
+                "Çoklu kanal (Single/Dual/Triple/Quad): MCH ile kanal başına 64 bit → aynı hız, aynı kapasite, eşleşen slotlar gerekir",
+                "NVRAM (lityum pil, tıbbi/uzay) · PRAM (Macintosh çözünürlük, saat dilimi, başlatma sesi) · FRAM (ferroelektrik kristal, tazeleme istemez, akıllı kart/PDA)",
+                "PROM: bir kez yazılır (sabit AND + programlanabilir OR / sigorta), silinemez",
+                "EPROM: pencereli çip, UV ışınıyla silinir; dezavantajı sistemden sökülür, tüm içerik dakikalar içinde silinir",
+                "EEPROM: elektriksel, devre üzerinde, yazılım kontrollü, seçili veri değişir; ~10 ms/byte olduğu için RAM yerine geçmez",
+                "Flash bellek EEPROM ailesindendir, elektriksel yazılıp silinir ama yazma-silme ömrü sınırlıdır",
+                "Sanal bellek işletim sistemi tarafından yönetilir (Fiziksel RAM + disk/SSD desteği)",
+            ],
+            "cheat": [
+                {"title": "RAM zamanlama parametreleri (3-2-2-7)", "columns": ["Kısaltma", "Adı", "Örnek", "Anlamı"], "rows": [
+                    ["CL", "CAS Latency", "3", "Sütun adresi sonrası veri gecikmesi"],
+                    ["tRCD", "RAS to CAS Delay", "2", "Satır aktifleşmesinden sütuna geçiş"],
+                    ["tRP", "RAS Precharge", "2", "Satırı kapatıp yenisini açma (Precharge → Active)"],
+                    ["tRAS", "Active to Precharge", "7", "Satırın en az aktif kalma süresi"],
+                ]},
+                {"title": "ROM ailesi karşılaştırması", "columns": ["Tür", "Programlama", "Silme Yöntemi", "Kritik Not"], "rows": [
+                    ["ROM", "Fabrikada", "Silinemez", "Kalıcı açılış/BIOS kodları"],
+                    ["PROM", "Özel cihazla 1 kez", "Silinemez", "Sabit AND + sigortalı OR dizisi"],
+                    ["EPROM", "Yeniden yazılabilir", "Ultraviyole (UV) ışın", "Pencereli çip; sökülür, tümü dakikalarca silinir"],
+                    ["EEPROM", "Devre üzerinde", "Elektriksel (seçili bayt)", "Yazılım kontrollü; ~10 ms/byte (yavaş)"],
+                    ["Flash", "Devre üzerinde", "Elektriksel (blok bazlı)", "EEPROM ailesi; sınırlı yazma-silme ömrü"],
+                ]},
+                {"title": "Kalıcı RAM türleri", "columns": ["Tür", "Teknoloji", "Kullanım Yeri"], "rows": [
+                    ["NVRAM", "Genellikle lityum pil destekli", "Tıbbi cihazlar, uzay araçları"],
+                    ["PRAM", "Parametre RAM'i", "Macintosh: çözünürlük, saat dilimi, ses ayarları"],
+                    ["FRAM", "Ferroelektrik kristal (refresh yok)", "Akıllı kartlar, kablosuz sistemler, PDA"],
+                ]},
+            ],
+            "images": [
+                ("dn_ram_timing.jpg", "Şekil 1 — Bellek zamanlama yapısı: 3-2-2-7 (CL – tRCD – tRP – tRAS) (BTP239_Bellekler s.4)"),
+                ("dn_parite_kontrol.jpg", "Şekil 2 — Parite (eşlik) biti kontrolü: 8 veri biti + 1 eşlik biti (s.6)"),
+                ("dn_coklu_kanal.jpg", "Şekil 3 — İki kanallı (Dual Channel) bellek mimarisi: CPU – MCH – 2×64 bit DIMM (s.10)"),
+                ("dn_ram_sogutma.jpg", "Şekil 5a/5b — RAM pasif (ısı yayıcı) ve aktif (fanlı) soğutucular (s.12)"),
+                ("dn_prom_ic_yapi.jpg", "Şekil 10 — PROM iç yapısı: sabit AND dizisi ve sigortalı programlanabilir OR dizisi (s.17)"),
+                ("dn_eprom_uv.jpg", "Şekil 12a/12b — UV pencereli EPROM çipi ve örnekleri (s.19)"),
+            ],
+            "templates": ["c_parite_ram"],
+        },
     ],
     "flashcards": [
         ("GIGO ilkesi?", "Garbage In, Garbage Out — çöp girerse çöp çıkar."),
@@ -503,6 +850,40 @@ Ardından PC bir sonraki komutu gösterir ve döngü tekrarlanır.
         ("ARM nedir?", "Acorn RISC Machine; RISC tabanlı, düşük güçlü; Qualcomm, Samsung, MediaTek…"),
         ("CISC'in 'MUL 01,02' komutu ARM'de kaç komut?", "4: LDR A,01 · LDR B,02 · MUL A,B · STR 01,A."),
         ("Komut döngüsü aşamaları?", "Getir (fetch) → Çöz (decode) → Çalıştır (execute) → Yaz (write back)."),
+        # ── 5. Hafta: İşlemcilerin Farklı Özellikleri ──
+        ("Kelime uzunluğu (word length) nedir ve neyle sınırlıdır?", "Her saat darbesinde işlenebilen bit sayısıdır; ALU bit sayısıyla sınırlıdır ve veri yolu uzunluğuna eşittir."),
+        ("Word ve Doubleword kaç bittir?", "Word = 16 bit · Doubleword = 32 bit (Nibble = 4, Bayt = 8 bit)."),
+        ("Frekans ile periyot arasındaki ilişki?", "Birbirinin tersidir: T = 1 / f (frekans birimi Hz = 1/saniye)."),
+        ("FSB hızı neyi ifade eder? 2000 MHz FSB bant genişliği?", "İşlemcinin kuzey köprüsüyle iletişim hızıdır; 2000 MHz → 16,0 GB/s (1066 → 8,5 GB/s)."),
+        ("16 bitlik adres hattına sahip işlemcinin adresleme kapasitesi?", "2¹⁶ = 65.536 adres = 64 KB."),
+        ("Çok çekirdekli işlemcide tüm çekirdeklerin ortak kullandığı önbellek?", "L3 önbellek (Shared L3 Cache)."),
+        ("PGA ile LGA paket yapısı farkı?", "PGA'da pinler işlemcinin üzerinde, LGA'da anakart soketinin üzerindedir."),
+        ("İşlemcilerde 'mikron' neyi ölçer?", "İşlemci çipi içindeki en küçük iletkenin kalınlığını (8080: ~6 µm, i9: 0,010 µm)."),
+        ("Intel 8080, Pentium 4 ve Core i9 transistör sayıları (slayt)?", "6.000 · 42 milyon · 4,2 milyar."),
+        ("Adres yolu tek yönlü mü çift yönlü mü?", "Tek yönlüdür (işlemciden → bellek ve arabirim elemanlarına)."),
+        ("4 aşamalı komut işlemede Pipeline olmadan 3 komut ve Pipeline ile 4 komut kaç saat sürer?", "Pipeline olmadan 3 komut = 12 saat · Pipeline ile 4 komut = 7 saat."),
+        ("Isıl boru (heat pipe) soğutma nasıl çalışır?", "Borudaki özel sıvı ısınıp buharlaşarak yukarı çıkar, fanla soğuyup yoğunlaşarak aşağı iner."),
+        ("Overclocking (hız aşırtma) hangi iki temel probleme yol açabilir?", "Aşırı ısınma ve yüksek hıza tepki veremeyen işlemcinin hiçbir işe yetişememesi."),
+        # ── 6. Hafta: Bellek Düzeni ──
+        ("Bellek birimlerinin en hızlıdan en yavaşa sıralaması?", "Yazmaçlar > L1 cache > L2 cache > L3 cache > RAM > İkincil bellek (kapasite tam tersidir)."),
+        ("Önbellekler (L1/L2/L3) programcılar tarafından adreslenebilir mi?", "Hayır, programcılar tarafından doğrudan adreslenemez."),
+        ("RAM'de Oku/Yaz (R/W) kontrol girişi 1 ve 0 olduğunda hangi işlem yapılır?", "1 (yüksek) → Okuma (Read) · 0 (düşük) → Yazma (Write)."),
+        ("SRAM hücresi nelerden oluşur ve kaç transistör içerir?", "Flip-flop devresinden (VE + DEĞİL kapıları) oluşur, hücre başına 6 MOSFET transistör içerir."),
+        ("DRAM hücresi nelerden oluşur ve 1 / 0 nasıl saklanır?", "1 kondansatör + 1 MOSFET transistör; kondansatör şarjlı = 1, deşarj = 0."),
+        ("ASRAM, BSRAM ve PBSRAM hangi bellek türünün çeşitleridir?", "Statik RAM (SRAM)."),
+        ("SDRAM, DDR, DDR2 ve DDR3'ün prefetch (ön getirme) değerleri?", "SDRAM: 1n · DDR: 2n · DDR2: 4n · DDR3: 8n."),
+        # ── 7. Hafta: Bellekler (RAM, ROM, Sanal Bellek) ──
+        ("RAM'de 3-2-2-7 gibi verilen 4 zamanlama değerinin sırası nedir?", "CL – tRCD – tRP – tRAS."),
+        ("Parite (eşlik) kontrolünde 10101100 ve 01101101 için parite biti kaçtır?", "10101100 (çift sayıda 1) → 0 · 01101101 (tek sayıda 1) → 1."),
+        ("Parite biti ile ECC arasındaki temel fark?", "Parite hatayı yalnızca TESPİT eder; ECC hatayı hem tespit eder hem DÜZELTİR."),
+        ("SIMM ile DIMM arasındaki pin farkı?", "SIMM'de iki yüzdeki karşılıklı pinler ortaktır; DIMM'de iki yüzdeki bağlantılar bağımsızdır."),
+        ("RAM modülündeki SPD çipi nedir ve kim okur?", "Zamanlama/frekans bilgilerini tutan EEPROM'dur; açılışta BIOS/UEFI Auto ayar için okur."),
+        ("NVRAM, PRAM ve FRAM'in ayırt edici özellikleri?", "NVRAM: lityum pilli (tıbbi/uzay) · PRAM: Macintosh sistem ayarları · FRAM: ferroelektrik kristal, tazeleme istemez (akıllı kart/PDA)."),
+        ("PROM'un iç yapısı ve kullanım sınırı nedir?", "Sabit AND + sigortalı programlanabilir OR dizisi; yalnızca BİR KEZ yazılır, silinemez."),
+        ("EPROM nasıl silinir ve en önemli dezavantajları nelerdir?", "Cam pencereden UV ışınıyla silinir; devreden sökülür, tüm içerik dakikalar içinde silinir."),
+        ("EEPROM'un EPROM'a göre üstünlüğü ve hız sınırı nedir?", "Devre üzerinde elektriksel olarak seçili bayt silinir; ancak ~10 ms/byte hızıyla RAM yerine geçemez."),
+        ("Flash bellek hangi bellek ailesindendir ve sınırı nedir?", "EEPROM ailesindendir; elektriksel yazılıp silinir, yazma-silme ömrü sınırlıdır."),
+        ("Sanal bellek (Virtual Memory) kim tarafından yönetilir?", "İşletim sistemi tarafından (fiziksel RAM + disk/SSD desteğiyle)."),
     ],
 }
 
@@ -794,4 +1175,252 @@ QUESTIONS = [
     {"week": "dn-h4", "q": "Yazmaçların (register) boyutu neye göre belirlenir?",
      "options": ["RAM kapasitesine", "İşlemci veri uzunluğuna", "Önbellek boyutuna", "Saat hızına"], "answer": 1,
      "explain": "Yazmaçlar geçici hafıza birimleridir ve işlemci veri uzunluğu kadar (örn. 64 bit) boyuta sahiptir."},
+    # ───────────────────────── 5. Hafta · İşlemcilerin Farklı Özellikleri ─────────────────────────
+    {"week": "dn-h5", "q": "İşlemcinin her saat darbesinde işlem yapabileceği bit sayısını gösteren, ALU'nun bit sayısıyla sınırlı olan ve veri yolu uzunluğuna eşit kavram hangisidir?",
+     "options": ["FSB hızı", "Kelime uzunluğu (word length)", "Mikron değeri", "Önbellek boyutu"], "answer": 1,
+     "explain": "Kelime uzunluğu (bit genişliği) işlemcinin kaç bit olduğunu gösterir, ALU bit sayısıyla sınırlıdır ve veri yolu genişliğine eşittir."},
+    {"week": "dn-h5", "q": "Slayttaki kelime uzunluğu diyagramına göre Nibble, Bayt, Word ve Doubleword kaç bittir?",
+     "options": ["2 – 4 – 8 – 16 bit", "4 – 8 – 16 – 32 bit", "4 – 8 – 32 – 64 bit", "8 – 16 – 32 – 64 bit"], "answer": 1,
+     "explain": "Diyagram (s.5): Nibble = 4 bit (0–3), Bayt = 8 bit (0–7), Word = 16 bit (0–15), Doubleword = 32 bit (0–31)."},
+    {"week": "dn-h5", "q": "İşlemci saat sinyali için aşağıdakilerden hangisi YANLIŞTIR?",
+     "options": ["Saat işaretinin yükselen ve alçalan kenarları vardır", "Frekans birimi Hertz'dir (Hz = 1/saniye)",
+                 "Periyot, frekansın karesine eşittir", "Frekans yükseldikçe sistem hızı artar ve modern işlemciler GHz mertebesinde çalışır"], "answer": 2,
+     "explain": "Periyot frekansın karesi değil **tersidir** ($T = 1 / f$)."},
+    {"week": "dn-h5", "q": "İşlemcinin kuzey köprüsü (Northbridge) ile iletişim hızını ifade eden FSB'de 1066 MHz ve 2000 MHz hızlara karşılık gelen bant genişlikleri sırasıyla hangisidir?",
+     "options": ["4,2 GB/s ve 8,0 GB/s", "8,5 GB/s ve 16,0 GB/s", "10,6 GB/s ve 12,8 GB/s", "1,0 GB/s ve 2,0 GB/s"], "answer": 1,
+     "explain": "Slayt s.9: 1066 MHz → **8,5 GB/s** · 1333 MHz → 10,6 GB/s · 1600 MHz → 12,8 GB/s · 2000 MHz → **16,0 GB/s**."},
+    {"week": "dn-h5", "q": "16 bitlik adres hattına sahip bir mikroişlemcinin doğrudan adresleyebileceği bellek büyüklüğü ne kadardır?",
+     "options": ["16 KB", "32 KB", "64 KB (65.536 adres)", "128 KB"], "answer": 2,
+     "explain": "Slayt s.10: $2^{16} = 65.536$ bellek gözü → $65.536 / 1024 = \\mathbf{64\\text{ KB}}$."},
+    {"week": "dn-h5", "q": "Aşağıdakilerden hangisi slaytta sayılan işlemci adresleme modlarından biri DEĞİLDİR?",
+     "options": ["Acil (Immediate) adresleme", "Dolaylı (Indirect) adresleme", "Bağıl (Relative) adresleme", "Optik (Optical) adresleme"], "answer": 3,
+     "explain": "Slayt s.12–13'teki 6 mod: Acil, Kaydedici, Doğrudan, Dolaylı, Sıralı ve Bağıl adresleme."},
+    {"week": "dn-h5", "q": "Çok çekirdekli (multi-core) işlemciler ve önbellek yapısı için slayta göre hangisi doğrudur?",
+     "options": ["Tüm çekirdekler yalnızca L1 önbelleğini ortak kullanır", "L1/L2/L3 önbellekler sabit disk içinde yer alır",
+                 "Tüm çekirdekler L3 önbelleğini ortak kullanır ve erişim sırası L1 → L2 → L3 → RAM şeklindedir", "Önbellekler RAM'den daha yavaştır"], "answer": 2,
+     "explain": "Slayt s.14–15: Önbellekler CPU içindedir, RAM'den hızlıdır (`L1 → L2 → L3 → RAM`) ve tüm çekirdekler **L3 önbelleğini ortak** kullanır."},
+    {"week": "dn-h5", "q": "Tek bir fiziksel çekirdeğin iç yürütme kaynaklarını aynı anda iki iş akışını (İşlem 1 ve İşlem 2) besleyecek biçimde kullanmasını sağlayan teknoloji hangisidir?",
+     "options": ["Overclocking", "Hyper-Threading (HT)", "BIOS POST", "ECC"], "answer": 1,
+     "explain": "Slayt s.17 diyagramı: Hyper-Threading (HT) teknolojisi kullanan işlemci tek çekirdek üzerinde iki iş dizisini eş zamanlı besler."},
+    {"week": "dn-h5", "q": "İşlemci paket yapılarından PGA ve LGA arasındaki fark nedir?",
+     "options": ["PGA'da pinler işlemci üzerindedir; LGA'da pinler anakart soketindedir ve işlemci altı düz temas yüzeylidir",
+                 "PGA sadece RAM modüllerinde, LGA sadece sabit disklerde kullanılır",
+                 "LGA'da pinler işlemci üzerindedir; PGA'da hiç temas noktası yoktur",
+                 "İkisi de aynı fiziksel sokettir"], "answer": 0,
+     "explain": "Slayt s.19: PGA (Pin Grid Array) iğne bacaklı işlemci paketidir; LGA (Land Grid Array) ise bacakların anakart soketinde olduğu düz temaslı pakettir."},
+    {"week": "dn-h5", "q": "İşlemcilerde 'mikron' kavramı neyi ifade eder?",
+     "options": ["İşlemcinin saniyedeki saat darbesi sayısını", "İşlemci çipi içerisindeki en küçük iletkenin kalınlığını",
+                 "İşlemci fanının dönüş hızını", "Kasa yüksekliğini"], "answer": 1,
+     "explain": "Slayt s.20: Mikron, çip içindeki en küçük iletkenin kalınlığıdır (Intel 8080 ~6 mikron, Itanium 0,18 mikron, Core i9 0,010 mikron)."},
+    {"week": "dn-h5", "q": "Slayttaki verilere göre Intel 8080, Pentium 4 ve Core i9 işlemcilerindeki transistör sayıları sırasıyla hangi seçenekte doğru verilmiştir?",
+     "options": ["600 – 42 bin – 4,2 milyon", "6.000 – 42 milyon – 4,2 milyar", "60.000 – 4,2 milyon – 420 milyon", "6.000 – 420 bin – 42 milyon"], "answer": 1,
+     "explain": "Slayt s.21: Intel 8080 → **6.000**, Pentium 4 → **42 milyon**, Intel i9 → **4,2 milyar**."},
+    {"week": "dn-h5", "q": "Mikroişlemci yol (bus) sistemlerinden ADRES YOLU için hangisi doğrudur?",
+     "options": ["Çift yönlüdür, hem veri hem komut taşır",
+                 "Tek yönlüdür; okunacak veya yazılacak bellek adresini işlemciden bellek/arabirim elemanlarına taşır",
+                 "Sadece güç kaynağından elektrik taşır", "Yalnızca bellekten işlemciye doğru tek yönlüdür"], "answer": 1,
+     "explain": "Slayt s.23: Adres yolu **tek yönlüdür** ve yönü **İşlemciden → Bellek / arabirim elemanlarına** doğrudur."},
+    {"week": "dn-h5", "q": "Mikroişlemcili sistemde birimler arasındaki ilişkiyi ve zamanlamayı düzenleyen sinyallerin iletildiği hat hangisidir?",
+     "options": ["Adres yolu", "Veri yolu", "Kontrol yolu", "AGP yolu"], "answer": 2,
+     "explain": "Slayt s.25: Birimler arası ilişkiyi düzenleyen sinyalleri **kontrol yolu** taşır; komut/veri aktarımını ise çift yönlü **veri yolu** yapar."},
+    {"week": "dn-h5", "q": "Slayttaki 'Kesintisiz İş Akışı' (Pipeline) tablosuna göre 4 aşamalı (F–D–E–WB) bir işlemcide Pipeline OLMADAN 3 komut kaç saat darbesinde biterken, Pipeline İLE 4 komut kaç saat darbesinde biter?",
+     "options": ["12 saat ve 16 saat", "12 saat ve 7 saat", "9 saat ve 4 saat", "6 saat ve 12 saat"], "answer": 1,
+     "explain": "Slayt s.26: Pipeline olmayan yapıda her komut 4 saat sürer → 3 komut = **12 saat**. Pipeline yapıda aşamalar örtüşür → 4 komut **7 saatte** (`4 + 3`) tamamlanır."},
+    {"week": "dn-h5", "q": "İçinde çok çabuk buharlaşabilen ve yoğunlaşabilen özel bir sıvı bulunan; ısınan sıvının buharlaşıp yukarı çıktığı ve fanla soğuyup yoğunlaşarak aşağı indiği soğutma yöntemi hangisidir?",
+     "options": ["Standart alüminyum pasif soğutma", "Isıl boru (Heat pipe) ile soğutma", "Peltier vakum tüpü", "Sadece kasa fanı"], "answer": 1,
+     "explain": "Slayt s.27: Isıl boru (heat pipe) faz değişimi (buharlaşma → yükselme → fanla soğuyup yoğunlaşma → aşağı inme) döngüsüyle çalışır."},
+    {"week": "dn-h5", "q": "Hız aşırtma (Overclocking) işlemi ve olası sonuçları için hangisi doğrudur?",
+     "options": ["Yalnızca sabit disklere uygulanır ve ısınmayı azaltır",
+                 "İşlemci, veri yolu, RAM ve GPU hızını yükseltme işlemidir; aşırı ısınmaya ve işlemcinin işlere yetişemeyip kararsızlaşmasına yol açabilir",
+                 "İşlemci voltajını sıfırlayarak pil ömrünü uzatır", "Hiçbir donanımsal riski yoktur"], "answer": 1,
+     "explain": "Slayt s.29: Overclocking başta CPU olmak üzere veri yolu, RAM ve ekran kartı işlemcisine uygulanır; aşırı ısınma ve tepki verememe riski taşır."},
+    {"week": "dn-h5", "q": "Aşağıdakilerden hangisi slaytta belirtilen başlıca işlemci problemlerinden biridir?",
+     "options": ["Bilgisayarın açılmayıp uzun uzun bip sesi gelmesi veya çalışırken aniden donup kapanması",
+                 "Yazıcıda kâğıt sıkışması", "IP adresi çakışması", "Tarayıcı çerezlerinin silinmesi"], "answer": 0,
+     "explain": "Slayt s.30: 1) Açılmama + uzun uzun bip sesi, 2) Aniden donma/kapanma, 3) Kasa çalışırken ekrana görüntü gelmemesi (ekran kartı/kablo sağlamsa)."},
+    {"week": "dn-h5", "q": "DDR5 belleğin DDR3 ve DDR4'e göre slaytta vurgulanan temel üstünlüğü nedir?",
+     "options": ["Daha yüksek güç tüketimi ve daha düşük hız", "Daha düşük güç tüketimi ve daha yüksek bant genişliği",
+                 "Yalnızca 8 bit veri yolu kullanması", "Uçucu olmaması (kalıcı olması)"], "answer": 1,
+     "explain": "Slayt s.18: DDR5 daha düşük güç tüketimi ve daha yüksek bant genişliği sunar."},
+    {"week": "dn-h5", "q": "Aşağıdakilerden hangisi işlemcinin hızını artıran temel etmenler arasında SAYILMAZ?",
+     "options": ["CPU tasarım teknolojisi ve kelime uzunluğu", "İşlemci komut kümesi türü ve zamanlama/kontrol düzeni",
+                 "Belleğe ve G/Ç aygıtlarına erişim hızı", "Kasanın dış rengi ve optik sürücü bölme sayısı"], "answer": 3,
+     "explain": "Slayt s.8: Tasarım teknolojisi, kelime uzunluğu, komut kümesi, zamanlama/kontrol, kesme altyordamları ve bellek/G-Ç erişim hızı 6 temel etmendir."},
+    {"week": "dn-h5", "q": "20 bitlik adres yoluna sahip bir işlemci doğrudan kaç bayt (veya MB) bellek adresleyebilir?",
+     "options": ["64 KB", "512 KB", "1 MB (1.048.576 adres)", "4 GB"], "answer": 2,
+     "explain": "Her adres hattı kapasiteyi 2 katına çıkarır: 16 bit = 64 KB, 20 bit = $2^{20} = 1.048.576\\text{ B} = \\mathbf{1\\text{ MB}}$, 32 bit = 4 GB."},
+    # ───────────────────────── 6. Hafta · Bellek Düzeni ─────────────────────────
+    {"week": "dn-h6", "q": "Bilgisayardaki bellek birimlerinin HIZ açısından en hızlıdan en yavaşa doğru sıralaması hangisidir?",
+     "options": ["İkincil bellek > RAM > L3 > L2 > L1 > Yazmaçlar",
+                 "Yazmaçlar > L1 cache > L2 cache > L3 cache > RAM > İkincil bellek",
+                 "RAM > Yazmaçlar > L1 cache > L2 cache > L3 cache > İkincil bellek",
+                 "L1 cache > Yazmaçlar > RAM > L2 cache > L3 cache > İkincil bellek"], "answer": 1,
+     "explain": "Slayt s.2: Hız sıralaması `Yazmaçlar > L1 > L2 > L3 > RAM > İkincil bellek`; kapasite sıralaması ise bunun tam tersidir."},
+    {"week": "dn-h6", "q": "Bellek birimlerinin KAPASİTE açısından küçükten büyüğe doğru sıralaması hangisidir?",
+     "options": ["Yazmaçlar < L1 cache < L2 cache < L3 cache < RAM < İkincil bellek",
+                 "İkincil bellek < RAM < L3 cache < L2 cache < L1 cache < Yazmaçlar",
+                 "L1 cache < Yazmaçlar < RAM < İkincil bellek",
+                 "RAM < L3 cache < L2 cache < L1 cache < Yazmaçlar"], "answer": 0,
+     "explain": "Slayt s.2: En küçük kapasite işlemci içindeki yazmaçlarda, en büyük kapasite ikincil bellektedir (HDD/SSD)."},
+    {"week": "dn-h6", "q": "Bilgisayar ilk açıldığında gerçekleştirilen bellek ve sistem başlatma adımlarının doğru sırası hangisidir?",
+     "options": ["Uygulama RAM'e yüklenir → BIOS açılır → POST yapılır",
+                 "ROM'dan veriler alınıp POST yapılır ve bellek test edilir → BIOS yüklenir → İşletim sistemi diskten RAM'e yüklenir → Uygulamalar RAM'e yüklenir",
+                 "Sabit diskten POST yapılır → OS ROM'a yazılır → BIOS silinir",
+                 "RAM'den BIOS okunur → İşletim sistemi yalnızca L1 cache'e yüklenir"], "answer": 1,
+     "explain": "Slayt s.3: ROM'dan POST → bellek denetleyicisi okuma/yazma testi → BIOS → OS diskten RAM'e → çalıştırılan uygulama RAM'e."},
+    {"week": "dn-h6", "q": "Çalışmakta olan bir uygulama kullanıcı tarafından kapatıldığında bellekte ne olur?",
+     "options": ["Uygulama sonsuza kadar RAM'de kalır",
+                 "Gerçekleştirilen işlemler/dosyalar sabit diske yazılır ve uygulamanın RAM bellekteki kopyaları silinir",
+                 "RAM'deki tüm işletim sistemi silinir ve bilgisayar yeniden başlar",
+                 "Veriler yalnızca L1 önbelleğe taşınır"], "answer": 1,
+     "explain": "Slayt s.4: Kapatılan uygulamanın işlemleri diske kaydedilir ve RAM'deki kopyaları boşaltılır."},
+    {"week": "dn-h6", "q": "Tampon bellek / ön bellek (Cache Memory) için aşağıdakilerden hangisi YANLIŞTIR?",
+     "options": ["İşlemci tarafından sıkça tekrarlanan komut ve verileri saklar",
+                 "Programcılar tarafından doğrudan adreslenebilir",
+                 "Genellikle işlemcinin içinde, ALU'ya yakın yer alır ve RAM'den hızlıdır",
+                 "Pahalı ve küçük boyutludur ancak boyutunun büyük olması ciddi bir hız parametresidir"], "answer": 1,
+     "explain": "Slayt s.7: 'Programcılar tarafından **adreslenemezler**.' Cache yönetimi donanım tarafından otomatik yapılır."},
+    {"week": "dn-h6", "q": "Aşağıdakilerden hangisi slaytta sayılan işlemci yazmaç (register) türlerinden biri DEĞİLDİR?",
+     "options": ["Veri ve genel amaçlı yazmaçlar", "Ondalık ve sabit yazmaçlar", "Komut ve gösterici yazmaçları", "Optik disk yazmaçları"], "answer": 3,
+     "explain": "Slayt s.6: Veri, genel amaçlı, ondalık, sabit, özel amaçlı, komut ve gösterici yazmaçları."},
+    {"week": "dn-h6", "q": "Slayttaki bellek sınıflandırma ağacına (s.10) göre aşağıdakilerden hangisi KALICI RAM bellek grubunda yer alır?",
+     "options": ["SRAM, DRAM, SDRAM", "FPM, EDO, BEDO", "NVRAM, PRAM, FRAM", "PROM, EPROM, EEPROM"], "answer": 2,
+     "explain": "Sınıflandırma ağacı: RAM → Uçucu (SRAM, DRAM) ve **Kalıcı (NVRAM, PRAM, FRAM)**. PROM/EPROM/EEPROM ise Programlanabilir ROM grubundadır."},
+    {"week": "dn-h6", "q": "Rastgele erişimli bellek (RAM) için aşağıdakilerden hangisi doğrudur?",
+     "options": ["Sondaki hücreye erişim, baştaki hücreden çok daha uzundur",
+                 "Uçucudur (volatile), her birime doğrudan erişilir ve tüm hücrelerin erişim süresi aynıdır",
+                 "Elektrik kesildiğinde içindeki verileri korur",
+                 "Aynı değerde birden fazla bellek adresi bulunabilir"], "answer": 1,
+     "explain": "Slayt s.11–12: RAM uçucudur, hücrelerin hepsinin erişim süresi aynıdır ve aynı değerde iki farklı bellek adresi bulunmaz."},
+    {"week": "dn-h6", "q": "RAM'de Oku/Yaz (Read/Write) kontrol girişi yüksek değerde (`1`) ve düşük değerde (`0`) olduğunda sırasıyla hangi işlemler gerçekleşir?",
+     "options": ["1 → Yazma, 0 → Okuma", "1 → Okuma, 0 → Yazma", "1 → Silme, 0 → Tazeleme", "1 → POST, 0 → Uyku"], "answer": 1,
+     "explain": "Slayt s.13: Oku/Yaz kontrolü **1 (yüksek)** iken **okuma**, **0 (düşük)** iken **yazma** işlemi gerçekleştirilir."},
+    {"week": "dn-h6", "q": "Statik RAM (SRAM) hücresinin iç yapısı için hangisi doğrudur?",
+     "options": ["1 kondansatör ve 1 transistörden oluşur, sürekli tazelenir",
+                 "Flip-flop'lardan (VE kapıları, invertörler ve 6 adet MOSFET transistör) oluşur; çok hızlı ve pahalıdır",
+                 "Ultraviyole ışınla silinen kuvars pencereli yapıdadır",
+                 "Manyetik plakalar ve okuma kafasından oluşur"], "answer": 1,
+     "explain": "Slayt s.14: SRAM her bellek gözünde flip-flop (6 MOSFET transistör) kullanır; hızlı ve pahalı olduğu için önbelleklerde tercih edilir."},
+    {"week": "dn-h6", "q": "ASRAM, BSRAM ve PBSRAM kısaltmaları hangi bellek sınıfının alt türleridir?",
+     "options": ["Statik RAM (SRAM)", "Dinamik RAM (DRAM)", "ROM", "Flash bellek"], "answer": 0,
+     "explain": "Slayt s.14: Asynchronous SRAM (ASRAM), Burst SRAM (BSRAM), Pipeline Burst SRAM (PBSRAM)."},
+    {"week": "dn-h6", "q": "Dinamik RAM (DRAM) hücresinde 1 bitlik veri nasıl depolanır ve okunur?",
+     "options": ["6 transistörlü flip-flop ile depolanır",
+                 "1 yarıiletken kondansatör (şarj = 1, deşarj = 0) bilgiyi depolar; 1 MOSFET transistör kapasitörün içeriğini okumak için kullanılır",
+                 "Sigortaların yakılmasıyla kalıcı olarak yazılır",
+                 "Lityum pil ile beslenen sabit dirençte tutulur"], "answer": 1,
+     "explain": "Slayt s.15: DRAM'de her hafıza gözü 1 kondansatör + 1 MOSFET transistörden oluşur; SRAM'e göre daha ucuzdur."},
+    {"week": "dn-h6", "q": "DRAM kapasitör diyagramındaki $C = \\varepsilon \\frac{A}{d}$ formülünde $A$ ve $d$ neyi temsil eder?",
+     "options": ["A: Akım, d: Direnç", "A: Paralel levhanın yüzey alanı, d: Paralel levhalar arasındaki uzaklık",
+                 "A: Adres yolu, d: Veri yolu", "A: Saat frekansı, d: Gecikme"], "answer": 1,
+     "explain": "Slayt s.16: $\\varepsilon$ yalıtkan malzemenin dielektrik katsayısı, $A$ paralel levha yüzey alanı, $d$ levhalar arası uzaklıktır."},
+    {"week": "dn-h6", "q": "Aşağıdakilerden hangisi DRAM alt türlerinden biri DEĞİLDİR?",
+     "options": ["FPM DRAM ve EDO DRAM", "BEDO DRAM ve RDRAM", "SDRAM ve DDR4 SDRAM", "PBSRAM (Pipeline Burst SRAM)"], "answer": 3,
+     "explain": "PBSRAM bir **SRAM** türüdür. FPM, EDO, BEDO, RDRAM, SDRAM ve DDR–DDR5 ise DRAM ailesindedir (s.10, s.17)."},
+    {"week": "dn-h6", "q": "SDRAM, DDR SDRAM, DDR2 SDRAM ve DDR3 SDRAM'in prefetch (ön getirme) tampon değerleri sırasıyla hangisidir?",
+     "options": ["1n – 2n – 3n – 4n", "1n – 2n – 4n – 8n", "2n – 4n – 8n – 16n", "8n – 4n – 2n – 1n"], "answer": 1,
+     "explain": "Slayt s.22–25 diyagramları: SDRAM = **1n**, DDR = **2n**, DDR2 = **4n**, DDR3 = **8n prefetch**."},
+    {"week": "dn-h6", "q": "İşlemci çalışırken ihtiyaç duyduğu bir veriyi tampon belleklerde (L1/L2/L3 cache) bulamazsa ne yapar?",
+     "options": ["Bilgisayarı kapatır", "Ana belleğe (RAM) başvurarak veriyi oradan alır", "Doğrudan BIOS ROM'u siler", "Veriyi yazıcıdan okur"], "answer": 1,
+     "explain": "Slayt s.7: Cache miss durumunda işlemci bir alt bellek kademesi olan ana belleğe (RAM) yönelir."},
+    {"week": "dn-h6", "q": "DRAM matrisinde satır ve sütun seçimi için kullanılan kontrol sinyali çifti hangisidir?",
+     "options": ["PGA ve LGA", "RAS (Satırlar) ve CAS (Sütunlar)", "IRQ ve DMA", "tx ve rx"], "answer": 1,
+     "explain": "Slayt s.16 diyagramı: Satırlar **RAS** (Row Address Strobe), sütunlar **CAS** (Column Address Strobe) ile seçilir."},
+    {"week": "dn-h6", "q": "Önbelleklerde DRAM yerine SRAM tercih edilmesinin temel nedeni nedir?",
+     "options": ["SRAM'in çok daha ucuz ve yüksek kapasiteli olması",
+                 "SRAM'in flip-flop yapısı sayesinde tazeleme gerektirmemesi ve DRAM'den çok daha hızlı olması",
+                 "SRAM'in elektrik kesilince veriyi koruması",
+                 "SRAM'in sadece sabit disklerde çalışması"], "answer": 1,
+     "explain": "SRAM pahalı ve düşük yoğunlukludur ama çok hızlıdır; bu yüzden işlemci içindeki L1/L2/L3 cache'te kullanılır."},
+    {"week": "dn-h6", "q": "Sistem ana belleğinde (GB'larca RAM) SRAM yerine DRAM kullanılmasının temel nedeni nedir?",
+     "options": ["DRAM'in 1 transistör + 1 kapasitörlü basit hücre yapısıyla çok daha ucuz ve yüksek yoğunluklu olması",
+                 "DRAM'in yazmaçlardan daha hızlı olması", "DRAM'in kalıcı (non-volatile) olması", "DRAM'in hiç elektrik harcamaması"], "answer": 0,
+     "explain": "6 transistörlü SRAM'e kıyasla 1T+1C yapılı DRAM çip üzerinde çok az yer kaplar ve maliyeti düşüktür."},
+    {"week": "dn-h6", "q": "Bellek sınıflandırma şemasına göre aşağıdakilerden hangisi 'Programlanamayan ROM' grubundadır?",
+     "options": ["PROM", "EPROM", "Klasik mask ROM", "Flash bellek"], "answer": 2,
+     "explain": "Slayt s.10: ROM Bellekler → Programlanamayan (ROM) ve Programlanabilir (PROM, EPROM, EEPROM, Flash)."},
+    # ───────────────────────── 7. Hafta · Bellekler: RAM, ROM ve Sanal Bellek ─────────────────────────
+    {"week": "dn-h7", "q": "Bir RAM modülünün etiketinde yer alan `3-2-2-7` zamanlama (timing) değerleri sırasıyla hangi parametreleri gösterir?",
+     "options": ["tRAS – tRP – tRCD – CL", "CL – tRCD – tRP – tRAS", "Frekans – Voltaj – Kanal – Parite", "L1 – L2 – L3 – RAM"], "answer": 1,
+     "explain": "Slayt s.4 (Şekil 1): Timing sırası **CL (CAS Latency) – tRCD (RAS to CAS) – tRP (RAS Precharge) – tRAS (Active to Precharge)** şeklindedir."},
+    {"week": "dn-h7", "q": "`CL2` ve `CL3` (CAS Latency) ifadeleri karşılaştırıldığında hangisi doğrudur?",
+     "options": ["CL3 daha az saat darbesi beklediği için daha hızlıdır",
+                 "CL2 sütun erişiminde 2 saat darbesi gecikme demektir; aynı frekansta düşük çevrim sayısı daha düşük gecikme sağlar",
+                 "CL değeri kanal sayısını gösterir", "CL yalnızca ROM çiplerinde bulunur"], "answer": 1,
+     "explain": "Slayt s.2–3: CL2 = 2 darbe, CL3 = 3 darbe; düşük çevrim sayısı → düşük gecikme."},
+    {"week": "dn-h7", "q": "Slayttaki parite (eşlik) kuralına göre ('1 sayısı tek → parite 1, 1 sayısı çift → parite 0') `01101101` ve `10101100` veri baytlarının parite bitleri sırasıyla nedir?",
+     "options": ["0 ve 1", "1 ve 0", "1 ve 1", "0 ve 0"], "answer": 1,
+     "explain": "Slayt s.6 (Şekil 2): `01101101` içinde 5 adet 1 (tek) vardır → parite **1**. `10101100` içinde 4 adet 1 (çift) vardır → parite **0**."},
+    {"week": "dn-h7", "q": "RAM hata kontrolünde Parite (Parity) biti ile ECC arasındaki fark için hangisi doğrudur?",
+     "options": ["Parite hatayı düzeltir, ECC sadece tespit eder",
+                 "Parite biti (8+1 bit) yalnızca hatayı tespit eder ama düzeltemez; ECC ise hatayı hem tespit eder hem düzeltir",
+                 "İkisi de hataları düzeltemez", "Parite yalnızca sabit disklerde kullanılır"], "answer": 1,
+     "explain": "Slayt s.5–6: 'Hata tespiti ≠ hata düzeltme' — tek parite biti bozulmayı yakalar ancak hangi bitin bozulduğunu düzeltemez; düzeltmeyi ECC yapar."},
+    {"week": "dn-h7", "q": "SIMM ve DIMM bellek modülü yapıları arasındaki temel fark nedir?",
+     "options": ["SIMM iki yüzde bağımsız pinlere sahiptir, DIMM tek yüzlüdür",
+                 "SIMM'de karşılıklı pinler ortak bağlantı taşır; DIMM'de modülün iki yüzünde bağımsız bağlantılar vardır",
+                 "DIMM sadece ROM çipleri içindir", "SIMM DDR5 sistemlerde kullanılır"], "answer": 1,
+     "explain": "Slayt s.7: SIMM (Single In-line Memory Module) tek yüz / ortak karşılıklı pinler; DIMM (Dual In-line) iki yüzde bağımsız bağlantılar."},
+    {"week": "dn-h7", "q": "RAM modülü üzerindeki küçük bir EEPROM'da zamanlama, yapı ve frekans bilgilerini tutup açılışta BIOS/UEFI'nin `Auto` ayarları yapmasını sağlayan bileşen hangisidir?",
+     "options": ["ECC", "SPD (Serial Presence Detect)", "MCH", "PRAM"], "answer": 1,
+     "explain": "Slayt s.8: SPD (Serial Presence Detect), EEPROM üzerinde modül bilgilerini saklar ve BIOS/UEFI tarafından okunur."},
+    {"week": "dn-h7", "q": "RAM performans kavramlarından 'Bank' ve 'Bursting' ne anlama gelir?",
+     "options": ["Bank fan hızıdır, Bursting aşırı ısınmadır",
+                 "Bank bağımsız işlem/tazeleme yapılabilen bellek bölümüdür; Bursting ise ardışık verilerin hızlı aktarımıdır",
+                 "Bank sanal disk dosyasıdır, Bursting UV silmedir", "İkisi de ROM silme yöntemidir"], "answer": 1,
+     "explain": "Slayt s.9: Bank (bank + satır + sütun adresiyle bağımsız bellek bölümü), Bursting (ardışık veri aktarımı)."},
+    {"week": "dn-h7", "q": "Çoklu kanal (Dual / Triple / Quad Channel) bellek mimarisinin temel amacı ve Şekil 3'teki iki kanallı örnekte her kanalın bit genişliği nedir?",
+     "options": ["Güç tüketimini artırmak — her kanal 8 bit",
+                 "Bellek denetleyicisi (MCH) üzerinden paralel erişimle bant genişliğini artırmak — her kanal 64 bit",
+                 "RAM'i kalıcı yapmak — her kanal 16 bit", "Sadece tek modül çalıştırmak — her kanal 32 bit"], "answer": 1,
+     "explain": "Slayt s.10: MCH üzerinden her kanal 64 bittir (Dual Channel = 2 × 64 bit); amaç bant genişliğini artırmaktır."},
+    {"week": "dn-h7", "q": "Çoklu kanal çalışacak RAM modüllerini anakarta takarken aşağıdakilerden hangisine dikkat EDİLMEZ?",
+     "options": ["Eşleşen kanal slotlarına takılmasına", "Aynı üretici, hız ve kapasitede olmalarına",
+                 "Benzer bellek çipi sayısına sahip olmalarına", "Sabit diskin dönüş hızına (5200 / 7200 rpm)"], "answer": 3,
+     "explain": "Slayt s.11: Eşleşen slotlar, aynı üretici ve hız, aynı kapasite ve benzer bellek çipi sayısı önerilir."},
+    {"week": "dn-h7", "q": "RAM soğutma yapılarında 'pasif' ve 'aktif' soğutma nasıl ayırt edilir?",
+     "options": ["Pasif: sıvı nitrojen · Aktif: bakır plaka",
+                 "Pasif: ısı yayıcı plaka / kanatçık · Aktif: fan ile doğrudan hava akışı sağlama",
+                 "Pasif: fanlı · Aktif: fansız", "Pasif: yazılımsal · Aktif: BIOS ayarı"], "answer": 1,
+     "explain": "Slayt s.12 (Şekil 5a/5b): Pasif soğutucu metal ısı yayıcı/kanatçıktır; aktif soğutucu fan ile hava akışı üretir."},
+    {"week": "dn-h7", "q": "Genellikle lityum pil desteğiyle elektrik kesilse bile veriyi koruyan ve tıbbi cihazlar ile uzay araçlarında kullanılan kalıcı RAM örneği hangisidir?",
+     "options": ["SIMM", "NVRAM (Non-Volatile RAM)", "EDO DRAM", "PROM"], "answer": 1,
+     "explain": "Slayt s.13: Pil destekli NVRAM elektrik kesilse de veriyi korur; tıbbi cihazlar ve uzay araçlarında kullanılır."},
+    {"week": "dn-h7", "q": "Apple Macintosh sistemlerinde ekran çözünürlüğü, renk derinliği, saat dilimi ve başlatma sesi gibi sistem ayarlarını saklayan kalıcı RAM hangisidir?",
+     "options": ["PRAM (Parameter RAM)", "FRAM", "SDRAM", "EPROM"], "answer": 0,
+     "explain": "Slayt s.14: PRAM (Parameter RAM) Macintosh sistem parametrelerini saklar."},
+    {"week": "dn-h7", "q": "Ferroelektrik kristal/kapasitör kullanan, düşük voltajlı, periyodik tazeleme GEREKTİRMEYEN ve akıllı kartlar / kablosuz sistemler / PDA'larda kullanılan kalıcı RAM hangisidir?",
+     "options": ["DRAM", "FRAM (Ferroelektrik RAM)", "FPM DRAM", "SIMM"], "answer": 1,
+     "explain": "Slayt s.15: FRAM periyodik tazeleme gerektirmez, düşük voltajda yüksek performansla kalıcı veri saklar."},
+    {"week": "dn-h7", "q": "Sabit AND dizisi ile sigortalı programlanabilir OR dizisinden oluşan ve özel programlayıcıyla YALNIZCA BİR KEZ yazılıp bir daha silinemeyen bellek hangisidir?",
+     "options": ["PROM", "EPROM", "EEPROM", "Flash"], "answer": 0,
+     "explain": "Slayt s.17–18 (Şekil 10): PROM (Programmable ROM) tek seferlik yazılır, silme ve yeniden yazma yoktur."},
+    {"week": "dn-h7", "q": "Üzerinde şeffaf bir pencere bulunan ve ultraviyole (UV) ışınlarıyla silinip yeniden programlanabilen ROM türü hangisidir?",
+     "options": ["PROM", "EPROM", "EEPROM", "FRAM"], "answer": 1,
+     "explain": "Slayt s.19: EPROM (Erasable Programmable ROM) pencereli çip yapısına sahiptir ve UV ışınlarıyla silinir."},
+    {"week": "dn-h7", "q": "Aşağıdakilerden hangisi EPROM'un dezavantajlarından biri DEĞİLDİR?",
+     "options": ["Çipin sistemden (devreden) çıkarılması gerekir", "Silme işlemi dakikalar sürer ve ek donanım gerektirir",
+                 "Silme sırasında tüm içerik silinir (tek bayt seçilemez)", "Devre üzerinde yazılımla milisaniyede tek bayt silinebilir"], "answer": 3,
+     "explain": "Slayt s.20–21: Devre üzerinde yazılımla seçili veriyi elektriksel silmek EPROM'un değil **EEPROM**'un özelliğidir."},
+    {"week": "dn-h7", "q": "EEPROM neden sistemdeki normal RAM belleğin yerine kullanılamaz?",
+     "options": ["Elektrik kesilince silindiği için",
+                 "Yazma hızı yaklaşık 10 ms/byte mertebesinde sınırlı olduğundan sık veri değişiminde çok yavaş kaldığı ve ek transistör maliyeti olduğu için",
+                 "Yalnızca UV ışınıyla silinebildiği için", "Tek seferlik yazılabildiği için"], "answer": 1,
+     "explain": "Slayt s.22: EEPROM'da yazma (~10 ms/byte) nanosaniyeler mertebesindeki RAM'e göre çok yavaştır ve maliyeti yüksektir."},
+    {"week": "dn-h7", "q": "Flash bellekler için aşağıdakilerden hangisi doğrudur?",
+     "options": ["Uçucu DRAM ailesindendir, güç kesilince silinir",
+                 "EEPROM ailesindendir; elektriksel silme/yazma ve biçimlendirme yapılabilir ancak sınırlı yazma-silme ömrü vardır",
+                 "Ultraviyole ışıkla silinir", "Sadece bir kez yazılabilir"], "answer": 1,
+     "explain": "Slayt s.23: Flash bellekler EEPROM ailesindendir, elektriksel yazılıp silinir fakat yazma-silme döngüsü ömrü sınırlıdır."},
+    {"week": "dn-h7", "q": "Sanal bellek (Virtual Memory) için aşağıdakilerden hangisi doğrudur?",
+     "options": ["Yalnızca L1 önbellek içinde çalışır ve BIOS yönetir",
+                 "İşletim sistemi tarafından yönetilir; fiziksel RAM'e disk/SSD desteği sağlayarak çoklu süreç ve büyük uygulamaların çalışmasına imkân verir",
+                 "Sabit diski tamamen devre dışı bırakır", "Yalnızca Macintosh PRAM ayarlarını tutar"], "answer": 1,
+     "explain": "Slayt s.24: Sanal bellek OS tarafından yönetilir; fiziksel RAM hızlı erişim/tampon görevi görürken disk/SSD ek adres alanı desteği sunar."},
+    {"week": "dn-h7", "q": "Aşağıdaki C kodu 8 bitlik bir dizgenin çift eşlik (parite) bitini hesaplamaktadır. Çıktısı nedir?", "lang": "c",
+     "code": "const char *v = \"01101101\";\nint s = 0;\nfor (int i = 0; v[i]; i++)\n    if (v[i] == '1') s++;\nprintf(\"%d %d\\n\", s, s % 2);",
+     "options": ["5 1", "4 0", "5 0", "3 1"], "answer": 0,
+     "explain": "`01101101` içinde **5** adet `'1'` vardır (`s = 5`, tek sayı); `5 % 2 = 1` olduğundan parite biti **1** olur (Şekil 2 alt örnek).",
+     "run": "#include <stdio.h>\nint main() {\n    const char *v = \"01101101\";\n    int s = 0;\n    for (int i = 0; v[i]; i++)\n        if (v[i] == '1') s++;\n    printf(\"%d %d\\n\", s, s % 2);\n    return 0;\n}\n",
+     "expect": "5 1"},
 ]

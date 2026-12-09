@@ -135,6 +135,8 @@ def _run_local(lang: str, code: str, stdin: str, timeout: int) -> RunResult:
         if lang == "c":
             exe = os.path.join(wd, "main.exe" if os.name == "nt" else "main")
             compile_cmd = [tool["compiler"], "-Wall", "-O0", src_name, "-o", exe, "-lm"]
+            if "pthread.h" in code and os.name != "nt":
+                compile_cmd.append("-pthread")
             run_cmd = [exe]
         else:
             exe = os.path.join(wd, "Program.exe")

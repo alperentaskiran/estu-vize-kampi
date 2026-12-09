@@ -1,9 +1,10 @@
-"""İşletim Sistemleri ve Güvenliği — C ile Giriş (Hafta 1 & 2) + İşletim Sistemine Giriş ve Derleme Zinciri (Hafta 3) + Process (Hafta 4).
+"""İşletim Sistemleri ve Güvenliği — C ile Giriş (Hafta 1 & 2) + İşletim Sistemine Giriş ve Derleme Zinciri (Hafta 3)
++ Process (Hafta 4) + Threads / İş Parçacıkları (Hafta 5) + CPU Scheduling / Zamanlama (Hafta 6).
 
-Kaynaklar: Hafta01_C_Giris.pdf, Hafta02_C_Giris_II.pdf, Hafta03_OS.pdf, Process.pdf, C_Programlamaya_Giris_Kapsamli.pdf (çalışma fasikülü),
-output.pdf (Hafta 1–2 kapsamlı ders notu) (diyagram sayfaları görsel olarak okundu).
+Kaynaklar: Hafta01_C_Giris.pdf, Hafta02_C_Giris_II.pdf, Hafta03_OS.pdf, Process.pdf, BBO103_Threads.pdf, BBO103_CPU_Sche.pdf,
+C_Programlamaya_Giris_Kapsamli.pdf (çalışma fasikülü), output.pdf (Hafta 1–2 kapsamlı ders notu) (diyagram sayfaları görsel olarak okundu).
 Kod soruları `run` alanında tam program ve `expect` alanında beklenen çıktıyla saklanır;
-tests/verify_questions.py bunları gerçek derleyicide doğrular.
+tests/verify_content.py bunları gerçek derleyicide doğrular.
 """
 
 
@@ -21,7 +22,8 @@ COURSE = {
     "icon": "⚙️",
     "color": "#f59e0b",
     "teacher": "",
-    "sources": ["Hafta01_C_Giris.pdf", "Hafta02_C_Giris_II.pdf", "Hafta03_OS.pdf", "Process.pdf", "C_Programlamaya_Giris_Kapsamli.pdf", "output.pdf"],
+    "sources": ["Hafta01_C_Giris.pdf", "Hafta02_C_Giris_II.pdf", "Hafta03_OS.pdf", "Process.pdf",
+                "BBO103_Threads.pdf", "BBO103_CPU_Sche.pdf", "C_Programlamaya_Giris_Kapsamli.pdf", "output.pdf"],
     "weeks": [
         {
             "id": "c-h1",
@@ -1055,6 +1057,377 @@ Web sunucusu: `accept` → `fork()`; child `close(server)`, `handle_client`, `ex
                        ("c_shell_modeli.jpg", "fork + exec + wait: klasik shell modeli (s.23)")],
             "templates": ["c_fork_basit", "c_fork_pid", "c_fork_bellek", "c_wait", "c_exec", "c_fork_exec_wait", "c_fork_sayma"],
         },
+        {
+            "id": "c-h5",
+            "title": "Hafta 5 — Threads / İş Parçacıkları (pthread, Bellek Modeli, Concurrency, Paralel Toplam, Race Condition)",
+            "sources": ["BBO103_Threads.pdf"],
+            "summary": """
+**Geçen hafta:** Process kavramı, PCB, process durumları, `fork()`, `wait()`, `exec()`, zombi ve yetim process'ler.
+**Bu hafta:** Neden thread? · Process vs Thread bellek modeli · Concurrency vs Parallelism · POSIX `pthread` API'si (`pthread_create`, `pthread_join`, `pthread_self`, `pthread_detach`, `pthread_exit`) · `struct` ile çoklu argüman · döngüde thread ve `&i` tuzağı · fork-join paralel toplam · **Race Condition** ve thread-safe (`_r`) fonksiyonlar.
+
+#### 1. Neden Thread? Process'in sınırları ve Thread tanımı
+* **Process (hatırlatma):** çalışan programın bellekteki izole örneği; kendi adres alanı (kod, veri, heap, stack), PID'i, dosya tanımlayıcıları ve sinyal handler'ları vardır.
+  * `fork()` ile yeni process oluşturmak **pahalıdır (~ms mertebesi)**.
+  * İki process arasında veri paylaşımı zordur: **pipe, shared memory, socket** gibi IPC mekanizmaları gerekir.
+* **Thread (iş parçacığı):** bir process'in **içinde** çalışan **hafif (lightweight)** yürütme birimidir — **"işletim sisteminin planladığı en küçük birim"**.
+  * Her process başladığında içinde **en az bir thread** vardır: **`main thread`**.
+  * Thread oluşturmak çok hızlıdır: **`pthread_create` ~µs (mikrosaniye)** mertebesindedir.
+
+#### 2. Thread'lerin bellek modeli: ne paylaşılır, ne özeldir?
+| Bölge / Kaynak | Durum | Sonuç |
+|---|---|---|
+| **Kod (`.text`)** | **PAYLAŞILAN** | Tüm thread'ler aynı fonksiyon kodlarını çalıştırabilir |
+| **Veri (`.data`, `.bss`)** | **PAYLAŞILAN** | **Global ve `static` değişkenleri tüm thread'ler doğrudan görür ve değiştirebilir** |
+| **Heap (`malloc`)** | **PAYLAŞILAN** | Pointer'ı bilen her thread dinamik belleğe erişebilir |
+| **Açık dosyalar (fd)** | **PAYLAŞILAN** | Bir thread'in açtığı dosyayı diğeri okuyup yazabilir |
+| **Stack (yığın)** | **HER THREAD'E ÖZEL** | Her thread'in **yerel değişkenleri** ve fonksiyon çağrı zinciri kendine özeldir |
+| **CPU Register'ları & PC** | **HER THREAD'E ÖZEL** | Her thread hangi komutta kaldığını (**Program Counter**) ayrı tutar |
+
+> **Kritik sınav sorusu:** *Bir process içindeki tek bir thread çökerse (örneğin geçersiz pointer ile Segmentation Fault üretirse) ne olur?*
+> Aynı adres alanını paylaştıkları ve hata izolasyonu düşük olduğu için **tüm process (içindeki bütün thread'lerle birlikte) çöker!**
+
+#### 3. Process vs Thread karşılaştırma tablosu (s.26)
+| Özellik | Process | Thread |
+|---|---|---|
+| **Adres alanı** | Ayrı (izole) | **Paylaşılan** |
+| **Oluşturma hızı** | Yavaş (**~ms**, `fork`) | Hızlı (**~µs**, `pthread_create`) |
+| **Bellek tüketimi** | Ağır | Hafif (yalnız ek stack, tipik ~8 MB sanal) |
+| **İletişim** | Pipe, shared memory, socket | **Doğrudan bellek** (global / heap) |
+| **Hata izolasyonu** | **Yüksek** (biri çökerse diğeri yaşar) | **Düşük** (biri çökerse tüm process çöker) |
+| **Context switch** | Pahalı (sayfa tablosu/TLB değişir) | **Ucuz** (aynı adres alanı korunur) |
+
+#### 4. Concurrency vs Parallelism ve Thread yaşam döngüsü
+* **Concurrency (Eş zamanlılık):** birden fazla işin **aynı zaman aralığında ilerlemesi**. Tek çekirdekte de hızlı geçişlerle (interleaving: `T1 → T2 → T1 → T2`) gerçekleşir.
+* **Parallelism (Paralellik):** birden fazla işin **farklı çekirdeklerde gerçekten aynı anda** çalışmasıdır. Thread'ler concurrency sağlar; paralellik donanıma (çok çekirdek) ve tasarıma bağlıdır.
+* **Thread yaşam döngüsü (s.8):** **`Yeni (create) → Çalışır (runnable) ⇄ Bekliyor (join / block / kilit bekliyor) → Bitti (terminated)`**.
+
+#### 5. POSIX Threads (`pthread`) kütüphanesi
+* Başlık dosyası: **`#include <pthread.h>`**
+* Derleme komutu: **`gcc program.c -o program -pthread`**
+  * **`-pthread`** hem derleme hem bağlama (linker) seçeneğidir; unutulursa bağlama aşamasında `undefined reference to 'pthread_create'` hatası alınır.
+* **Thread fonksiyonunun zorunlu imzası:** **`void *fonksiyon_adi(void *arg)`**
+  * `void *` tipinde tek bir genel pointer alır, `void *` döndürür (`return NULL;` veya bir adres ya da `pthread_exit(deger);`).
+```c
+int pthread_create(
+    pthread_t *thread,              // 1) oluşturulan thread'in kimliği buraya yazılır (çıktı)
+    const pthread_attr_t *attr,     // 2) öznitelikler (NULL = varsayılan ayarlar)
+    void *(*start_routine)(void *), // 3) thread'in çalıştıracağı fonksiyon
+    void *arg                       // 4) fonksiyona gönderilecek argüman (yoksa NULL)
+);  // Dönüş: 0 = BAŞARILI, 0 dışı = hata kodu (strerror(rc) ile metne çevrilir)
+```
+* **`pthread_join(pthread_t thread, void **retval)`:** belirtilen thread bitene kadar çağıran thread'i **bloke eder** (process'teki `wait()`'in karşılığı).
+  * Dönüş değeri istenmiyorsa ikinci parametreye `NULL` verilir.
+  * **`join` çağrılmazsa:** `main` fonksiyonu `return 0` ile bittiği anda **tüm process sonlanır**, çalışan thread'ler yarıda kesilir! Ya da uzun çalışan programlarda biten ama `join` edilmeyen thread kaynak sızıntısına ("zombie thread") yol açar.
+* **`pthread_detach(t)` ve `pthread_exit(NULL)`:**
+  * `pthread_detach(t)`: thread'i "ayrık (detached)" yapar; bitince kaynakları **otomatik** serbest bırakılır, artık ona `pthread_join` yapılmaz.
+  * `pthread_exit(deger)`: thread fonksiyonunun içinden erken çıkış sağlar.
+* **`pthread_self()` ve `pthread_equal(t1, t2)`:**
+  * `pthread_self()` çağıran thread'in kendi `pthread_t` kimliğini döndürür (`main` thread'in de kimliği vardır).
+  * `pthread_t` opak bir tiptir (**`int` sanılmamalıdır!**); iki kimlik `==` ile değil **`pthread_equal(t1, t2)`** ile karşılaştırılır (eşitse sıfırdan farklı döner).
+
+#### 6. Argüman geçirme, `struct` paketi ve döngüde `&i` tuzağı
+* **Tek argüman:** `int sayi = 42; pthread_create(&t, NULL, yazdir, &sayi);` → içeride `int deger = *(int *)arg;`.
+* **Birden fazla argüman:** `pthread_create` tek `void *` aldığı için veriler bir **`struct`** içinde paketlenir ve struct'ın adresi (`&g`) gönderilir.
+* **Döngüde thread oluşturma — iki altın kural (s.17, s.33):**
+```c
+pthread_t t[N];
+int id[N];
+for (int i = 0; i < N; i++) {
+    id[i] = i;                                // KURAL 1: her thread'e AYRI bellek gözü (&id[i]) ver!
+    pthread_create(&t[i], NULL, is, &id[i]);  // YANLIŞ: &i geçirmek -> tüm thread'ler değişen aynı i'yi okur!
+}
+for (int i = 0; i < N; i++) {                 // KURAL 2: join AYRI döngüde yapılır!
+    pthread_join(t[i], NULL);                 // Aynı döngüde create+join yapılırsa sırayla çalışırlar.
+}
+```
+* *Not:* Döngüyle açılan 10 thread'in ekrana yazma sırası (`Ben T0`, `Ben T3`, `Ben T1`…) **her çalıştırmada değişebilir**; zamanlayıcıya bağlıdır ve bu normaldir.
+
+#### 7. Thread sayısını sınırlamak ve Fork-Join paralel hesaplama
+* Her thread kendi stack'ini ayırır (Linux'ta varsayılan **~8 MB sanal bellek** → 1000 thread = **8 GB sanal bellek**).
+* Pratik ideal thread sayısı: **`çekirdek sayısı × 2`** civarıdır (`nproc` komutu Linux'ta çekirdek sayısını gösterir). Çok sayıda küçük iş için sürekli thread açıp kapatmak yerine **thread havuzu (thread pool)** kullanılır.
+* **Fork-Join modeli (Paralel Toplam, s.22–23, s.31):** `1.000.000` elemanlı diziyi `T = 4` parçaya böl (`bas = i*(N/T)`, `son = (i+1)*(N/T)`), her thread kendi `p[i].top` alanına yazsın (**farklı bellek gözleri → yarış yok!**), `main` tüm thread'leri `pthread_join` ile bekleyip `p[i].top` değerlerini birleştirsin.
+* **Matris çarpımı (`C = A × B`, s.24):** `N×N` matriste her thread bir satırı hesaplar; her hücre bağımsız olduğu için **veri yarışı oluşmaz**.
+
+#### 8. Race Condition (Veri Yarışı), Thread-Safe fonksiyonlar, I/O ve Debug
+* **Race Condition (s.6, s.21, s.34):** İki thread paylaşılan global `int x = 0;` değişkenini döngüde `1.000.000` kez `x++` yaparsa sonuç her zaman `2.000.000` **çıkmaz**, çoğu zaman **2.000.000'den az** çıkar!
+  * Nedeni: `x++` makine dilinde tek adım (atomik) değildir; **1) `x`'i oku → 2) `1` ekle → 3) `x`'e yaz** adımlarından oluşur. İki thread aynı anda eski değeri okursa **bir güncelleme kaybolur**. *(Çözüm: kilit / **mutex**.)*
+* **Thread-Safe ve Reentrant (`_r`) fonksiyonlar (s.36):**
+  * Kendi içinde gizli `static` tampon tutan **`strtok`, `localtime`, `asctime`** fonksiyonları **thread-safe değildir**!
+  * Çok thread'li kodda **`_r` (reentrant)** son ekli güvenli karşılıkları kullanılır: **`strtok_r`, `localtime_r`, `asctime_r`**.
+  * `printf` genellikle thread-safe'tir (çökmez) ancak farklı thread'lerin çıktıları satır bazında iç içe karışabilir.
+* **I/O ve Async farkı (s.27, s.37, s.39):** Disk/ağ I/O CPU harcamaz; bir thread I/O beklerken diğer thread'ler CPU'da çalışmaya devam eder (web sunucusu, duyarlı UI). **Async / event loop** (Node.js, Python `asyncio`) ise tek thread içinde olay döngüsü kullanır; OS thread'lerinden farklı olarak her işin ayrı OS stack'i yoktur.
+* **Debug ipuçları (s.32):** loglara `pthread_self()` eklemek, **`gcc -g -fsanitize=thread`** (ThreadSanitizer) ile yarış yakalamak, `gdb` içinde **`info threads`** komutu.
+
+#### ⚠️ Sınav Tuzakları & Dikkat Edilecekler
+| Tuzak | Doğrusu |
+|---|---|
+| "Her thread'in kendi heap'i / global verisi vardır" | **Yanlış!** Kod, global/static veri ve heap **ortaktır**; yalnız **stack, register ve PC** thread'e özeldir |
+| "Bir thread segfault alırsa sadece o thread ölür" | **Tüm process çöker** (aynı adres alanı paylaşılır) |
+| `gcc a.c -o a` ile pthread derlemek | Bağlama hatası (`undefined reference`); **`-pthread`** şart |
+| Döngüde `pthread_create(..., &i)` geçirmek | Tüm thread'ler aynı `i` adresini paylaşır → **`id[i] = i; &id[i]`** kullan |
+| Aynı `for` içinde `create` ve hemen `join` | Thread'ler sırayla (seri) çalışır; paralellik için **iki ayrı döngü** gerekir |
+| `pthread_create` dönüşünü `fork` gibi sanmak | `pthread_create` başarıda **0**, hatada hata kodu döndürür (`strerror(rc)`) |
+| `2` thread × `1.000.000` kez `x++` → hep `2.000.000` | **Race condition!** Bazen `2.000.000`'den **az** çıkar |
+| `strtok` / `localtime` thread-safe sanmak | Değildir; **`strtok_r` / `localtime_r` / `asctime_r`** (reentrant) kullan |
+""",
+            "concepts": [
+                ("Thread", "Process içinde çalışan hafif iş parçacığı; OS'in planladığı en küçük birim."),
+                ("Paylaşılan vs Özel", "Paylaşılan: kod, veri (.data/.bss), heap, dosyalar · Özel: stack, register'lar, PC."),
+                ("-pthread", "POSIX thread kodlarını derlerken ve bağlarken zorunlu gcc bayrağı."),
+                ("pthread_create", "Yeni thread başlatır; 0 döndürürse başarılı, aksi hâlde hata kodudur."),
+                ("void *fn(void *)", "Thread fonksiyonunun zorunlu imzası: void* alır, void* döndürür."),
+                ("pthread_join", "Belirtilen thread bitene kadar bekler ve kaynaklarını toplar (wait karşılığı)."),
+                ("pthread_detach", "Thread'i ayrık yapar; join gerekmez, bitince kaynakları otomatik temizlenir."),
+                ("pthread_self / equal", "Çağıran thread'in kimliğini verir / iki pthread_t kimliğini karşılaştırır."),
+                ("&i tuzağı", "Döngü değişkeninin adresini thread'lere vermek veri yarışına yol açar; id[i] dizisi kullanılır."),
+                ("Fork-Join modeli", "İşi N parçaya bölüp N thread'e dağıtma, join sonrası kısmi sonuçları birleştirme."),
+                ("Race Condition", "Paylaşılan veriye eş zamanlı korumasız yazmada güncellemelerin kaybolması (x++)."),
+                ("Reentrant (_r)", "strtok_r, localtime_r, asctime_r — aynı anda birden çok thread'in güvenle çağırabileceği sürümler."),
+            ],
+            "must": [
+                "Thread'ler kod (.text), veri (.data/.bss) ve heap'i PAYLAŞIR; her thread'in STACK, register ve PC'si kendine özeldir",
+                "Process oluşturma ~ms (fork), thread oluşturma ~µs (pthread_create); bir thread çökerse TÜM process çöker",
+                "Derleme: #include <pthread.h> ve gcc prog.c -o prog -pthread (-pthread hem derleme hem bağlama)",
+                "Thread fonksiyonu imzası: void *fonk(void *arg); pthread_create başarıda 0 döndürür",
+                "pthread_join(t, NULL) çağrılmazsa main erken çıkıp tüm thread'leri sonlandırabilir veya kaynak sızıntısı olur",
+                "Döngüde thread'e &i değil &id[i] geçirilir; create ve join iki ayrı döngüde yazılır",
+                "Çoklu argüman struct içine paketlenip &gorev adresi olarak gönderilir",
+                "Her thread ~8 MB sanal stack ayırır (1000 thread ≈ 8 GB sanal); ideal sayı ≈ çekirdek × 2 (nproc), fazlası için thread pool",
+                "Paylaşılan global x++ atomik değildir (oku → +1 → yaz): 2 thread ile sonuç bazen 2.000.000'den AZ çıkar (race condition)",
+                "pthread_t int değildir; pthread_self() ile alınır, pthread_equal(t1, t2) ile karşılaştırılır",
+                "strtok, localtime, asctime thread-safe değildir → strtok_r, localtime_r, asctime_r (_r = reentrant)",
+                "Debug: -g -fsanitize=thread ve gdb'de info threads",
+            ],
+            "cheat": [
+                {"title": "Process vs Thread", "columns": ["Özellik", "Process", "Thread"], "rows": [
+                    ["Adres alanı", "Ayrı (izole)", "Paylaşılan (kod, veri, heap)"],
+                    ["Özel alan", "Tüm bellek", "Yalnız stack (~8 MB sanal), register, PC"],
+                    ["Oluşturma hızı", "Yavaş (~ms, fork)", "Hızlı (~µs, pthread_create)"],
+                    ["İletişim", "Pipe, shm, socket", "Doğrudan global / heap bellek"],
+                    ["Hata izolasyonu", "Yüksek", "Düşük (biri çökerse tümü çöker)"],
+                    ["Context switch", "Pahalı", "Ucuz"],
+                ]},
+                {"title": "Temel pthread fonksiyonları", "columns": ["Fonksiyon", "Görevi / Dönüşü"], "rows": [
+                    ["pthread_create(&t, NULL, fn, arg)", "Yeni thread başlatır (0 = başarı, !=0 hata kodu)"],
+                    ["pthread_join(t, &ret)", "Thread bitene kadar bekler, kaynakları toplar"],
+                    ["pthread_detach(t)", "Ayrık yapar; bitince kaynaklar otomatik silinir (join yapılmaz)"],
+                    ["pthread_exit(val)", "Thread içinden erken çıkış"],
+                    ["pthread_self()", "Çağıran thread'in kendi pthread_t kimliği"],
+                    ["pthread_equal(t1, t2)", "İki thread kimliği eşit mi? (eşitse != 0)"],
+                ]},
+                {"title": "Thread-safe olmayan vs Reentrant (_r)", "columns": ["Güvensiz", "Thread-Safe (_r)", "Neden?"], "rows": [
+                    ["strtok", "strtok_r", "İçeride gizli static konum pointer'ı tutar"],
+                    ["localtime", "localtime_r", "Paylaşılan tek static struct tm döndürür"],
+                    ["asctime", "asctime_r", "Paylaşılan static karakter tamponu kullanır"],
+                ]},
+                {"title": "Yaygın thread hataları", "columns": ["Hata", "Sonucu", "Çözüm"], "rows": [
+                    ["join unutmak", "main erken çıkar, thread'ler yarıda kesilir", "Her create için join (veya detach)"],
+                    ["Döngüde &i geçirmek", "Tüm thread'ler aynı değişen i'yi okur", "id[i] = i dizisiyle &id[i] geçir"],
+                    ["Paylaşılan x++ (kilitsiz)", "Race condition: güncelleme kaybolur", "Ayrı parça toplamı veya mutex"],
+                    ["-pthread unutmak", "undefined reference to pthread_create", "gcc ... -pthread"],
+                    ["Yanlış fonksiyon imzası", "Derleme uyarısı / tanımsız davranış", "void *fn(void *arg)"],
+                ]},
+                {"title": "İnceleme ve sınır komutları", "columns": ["Komut / Seçenek", "Ne işe yarar?"], "rows": [
+                    ["nproc", "Sistemdeki mantıksal CPU çekirdeği sayısını gösterir"],
+                    ["gcc -g -fsanitize=thread", "ThreadSanitizer ile veri yarışlarını yakalar"],
+                    ["gdb -> info threads", "Çalışan tüm thread'leri listeler"],
+                ]},
+            ],
+            "images": [
+                ("c_thread_bellek.jpg", "Process (ayrı bellek) vs Thread (paylaşılan kod/veri/heap, ayrı stack) (BBO103_Threads s.5)"),
+                ("c_thread_concurrency.jpg", "Concurrency (tek çekirdek hızlı geçiş) vs Parallelism (çok çekirdek aynı anda) (s.7)"),
+                ("c_thread_yasam.jpg", "Thread yaşam döngüsü: Yeni → Çalışır ⇄ Bekliyor → Bitti (s.8)"),
+                ("c_thread_create_join.jpg", "pthread_create() → paralel çalışma → pthread_join() akışı (s.14)"),
+                ("c_thread_artilar_eksiler.jpg", "Thread kullanmanın avantajları ve dezavantajları (s.19)"),
+                ("c_thread_race.jpg", "Race condition'ın doğuşu: oku → sayac+1 → yaz adımlarının çakışması (s.21)"),
+                ("c_thread_paralel_toplam.jpg", "Fork-join iş bölümü: main → N thread → sonuçları birleştir (s.22)"),
+            ],
+            "templates": ["c_thread_merhaba", "c_thread_arguman_struct", "c_thread_dongu",
+                          "c_thread_paralel_toplam", "c_thread_race_condition", "c_thread_faktoriyel"],
+        },
+        {
+            "id": "c-h6",
+            "title": "Hafta 6 — CPU Scheduling / Zamanlama (Gantt, Metrikler, FCFS, SJF/SRTF, Priority, Round Robin)",
+            "sources": ["BBO103_CPU_Sche.pdf"],
+            "summary": """
+**Geçen hafta:** Thread kavramı, paylaşılan bellek modeli, `pthread_create` / `pthread_join`, concurrency ve race condition.
+**Bu hafta:** Hazır kuyrukta (Ready Queue) birden fazla process/thread beklerken **CPU'yu hangisine ve ne kadar süreyle vereceğiz?** — Context switch maliyeti · Gantt şeması · Turnaround / Waiting / Response / Throughput formülleri · Preemptive vs Non-preemptive · **FCFS, SJF, SRTF, Priority, Round Robin** algoritmaları ve adım adım sayısal çözümleri · Açlık (Starvation) & Yaşlandırma (Aging) · Gerçek sistemler (Linux CFS, Windows, macOS, RTOS).
+
+#### 1. CPU Scheduling nedir ve karar ne zaman verilir?
+* **Scheduler (Zamanlayıcı):** işletim sisteminin **"trafik polisi"**dir. Üç temel hedefi dengelemeye çalışır: **Adalet + Verimlilik + Duyarlılık**.
+* **Kuyruk yapısı (s.5):** Çalışmaya hazır işler **Ready Queue**'da bekler; scheduler birini seçip CPU'ya verir. İş **I/O isterse** **I/O Queue**'ya geçer ve I/O bitince tekrar **Ready Queue**'ya döner; zaman dilimi (quantum) dolan iş de Ready Queue'ya geri konur.
+* **Scheduling kararının verildiği 4 durum (s.7):**
+  1. Çalışan process **bittiğinde** (exit)
+  2. Çalışan process **I/O için bloklandığında** (RUNNING → WAITING)
+  3. Yeni bir process **Ready Queue'ya eklendiğinde** *(yalnızca Preemptive ise)*
+  4. Donanım/saat **kesmesi (interrupt)** geldiğinde *(yalnızca Preemptive ise)*
+
+| Yaklaşım | Çalışma biçimi | Algoritmalar |
+|---|---|---|
+| **Non-Preemptive (Kesintisiz)** | CPU'yu alan iş, **kendi bırakana** (bitene veya I/O isteyene) kadar kesilmez | **FCFS**, **SJF (klasik)**, **Non-Preemptive Priority** |
+| **Preemptive (Kesintili)** | Scheduler daha öncelikli/kısa iş geldiğinde veya süre dolduğunda çalışan işi **zorla kesebilir** | **SRTF**, **Preemptive Priority**, **Round Robin (RR)** *(modern OS'lerin tercihi)* |
+
+#### 2. Context Switch — Bedava Değil! (s.6)
+CPU bir işten diğerine geçerken: **`P1 çalışıyor → P1 context kaydet (PCB'ye) → scheduler (kernel) → P2 context yükle → P2 çalışıyor`**.
+* **Maliyet:** CPU register'ları + Program Counter (PC) + stack pointer + sayfa tablosu değişimi. Bu süre boyunca **hiçbir kullanıcı işi yapılmaz** (saf ek yük / overhead). Çok sık geçiş sistemi yavaşlatır.
+
+#### 3. Gantt şeması ve 4 temel metrik (s.8–11)
+* **Gantt şeması:** yatay eksende zaman (`0, 1, 2… ms`), kutularda hangi zaman aralığında hangi işin CPU'da çalıştığını gösteren çizelgedir (boşluklar = CPU `idle`).
+* **Sınavda kesin çıkacak 4 metrik ve formülleri:**
+  1. **Turnaround (Dönüş / Tamamlanma) Süresi** = **`Bitiş Zamanı − Geliş Zamanı`** *(işin sistemde kuyruk + CPU dahil toplam kaldığı süre)*
+  2. **Bekleme (Waiting) Süresi** = **`Turnaround Süresi − Burst (CPU) Süresi`** *(işin Ready Queue'da bekleyerek geçirdiği toplam süre; kesintisiz algoritmalarda `Başlama − Geliş`'e eşittir)*
+  3. **Response (Yanıt) Süresi** = **`İlk CPU'ya Giriş Zamanı − Geliş Zamanı`** *(etkileşimli sistemlerde kullanıcının ilk tepkiyi ne kadar beklediği)*
+  4. **Throughput (İş Hacmi)** = **`Birim zamanda tamamlanan iş sayısı`**
+
+#### 4. Dersin ortak iş yükü ile tüm algoritmaların adım adım çözümü (s.13–34)
+Tüm algoritmaları karşılaştırmak için slaytlarda kullanılan ortak tablo (**Önemli kural: Öncelikte küçük sayı = yüksek öncelik, yani `1 > 2 > 3`!**):
+
+| Process | Geliş Zamanı | Burst (CPU Süresi) | Öncelik (`1` en yüksek) |
+|---|---|---|---|
+| **P1** | 0 | 8 | 3 |
+| **P2** | 1 | 4 | 2 |
+| **P3** | 2 | 7 | 1 |
+
+##### A) FCFS (First-Come First-Served — İlk Gelen İlk Hizmet Alır, Non-Preemptive)
+* **Gantt:** `| P1 (0–8) | P2 (8–12) | P3 (12–19) |`
+* **Bekleme:** `P1 = 0−0 = 0` · `P2 = 8−1 = 7` · `P3 = 12−2 = 10` → **Ortalama Bekleme = `(0 + 7 + 10) / 3 = 5,67`**
+* **Turnaround:** `P1 = 8−0 = 8` · `P2 = 12−1 = 11` · `P3 = 19−2 = 17` → **Ortalama Turnaround = `36 / 3 = 12,00`**
+* **En büyük zayıflığı — Convoy (Konvoy) Etkisi:** CPU burst'ü çok uzun bir iş (`burst=100`) sıranın başına geçerse, arkasındaki kısa işler (`burst=1`) onun bitmesini bekler ve ortalama bekleme süresi fırlar.
+
+##### B) SJF (Shortest Job First — En Kısa İş Önce, Klasik = Non-Preemptive)
+> *Slayt notu (s.24): Bu derste ve sınavlarda **"SJF"** denildiğinde aksi belirtilmedikçe **Non-preemptive** anlaşılır; kesintili hâline **SRTF** denir.*
+* **Durum 1 — Geliş zamanları `0, 1, 2` iken (s.19–20):** `t=0`'da kuyrukta yalnız `P1` olduğu için `P1` başlar ve kesilmez (`0–8`). `t=8`'de hazır bekleyen `P2(burst=4)` ve `P3(burst=7)` arasından kısa olan **`P2`** seçilir (`8–12`), sonra `P3` (`12–19`).
+  * Gantt: `| P1 (0–8) | P2 (8–12) | P3 (12–19) |` → **Ort. Bekleme = `5,67`** (bu örnekte FCFS ile aynı çıkar).
+* **Durum 2 — Tüm işler `t=0`'da hazır varsayılırsa (s.21–22):** Sıra doğrudan `P2(4) → P3(7) → P1(8)` olur:
+  * Gantt: `| P2 (0–4) | P3 (4–11) | P1 (11–19) |` → Bekleme: `P2=0, P3=4, P1=11` → **Ort. Bekleme = `15 / 3 = 5,00`**, **Ort. Turnaround = `(4+11+19)/3 = 11,33`**.
+* **Artı / Eksi:** Ortalama bekleme süresini **minimize eden optimal** yaklaşımdır; fakat **gelecekteki burst süresi kesin bilinemez** (tahmin gerekir) ve sürekli kısa iş gelirse uzun işler **açlık (starvation)** yaşar.
+
+##### C) SRTF (Shortest Remaining Time First — Preemptive SJF, s.23)
+Yeni iş geldiğinde **kalan süresi (remaining time)** çalışan işin kalan süresinden **daha kısaysa** çalışan iş kesilir:
+* `t=0`: `P1(8)` başlar.
+* `t=1`: `P2(4)` gelir → `P2 kalan (4) < P1 kalan (7)` → **P1 kesilir, P2 başlar!**
+* `t=2`: `P3(7)` gelir → `P3 kalan (7) > P2 kalan (3)` → `P2` devam eder ve `t=5`'te biter.
+* `t=5`: Kuyrukta `P3(7)` ve `P1(kalan 7)` var → `P3` çalışır (`5–12`), ardından `P1` kalan 7 birimi tamamlar (`12–19`).
+* **Gantt:** `| P1 (0–1) | P2 (1–5) | P3 (5–12) | P1 (12–19) |`
+* **Bekleme (`Turnaround − Burst`):** `P1 = (19−0)−8 = 11` · `P2 = (5−1)−4 = 0` · `P3 = (12−2)−7 = 3` → **Ort. Bekleme = `14 / 3 = 4,67`** *(tüm algoritmalar içinde en düşük!)*.
+
+##### D) Priority (Öncelikli Zamanlama — `P3(1) > P2(2) > P1(3)`, s.25–29)
+* **Non-Preemptive Priority (s.26–27):** `t=0`'da `P1` başlar, kesilmez (`0–8`). `t=8`'de hazır olan `P2(pri=2)` ve `P3(pri=1)` içinden en yüksek öncelikli **`P3`** seçilir (`8–15`), en son `P2` çalışır (`15–19`).
+  * Gantt: `| P1 (0–8) | P3 (8–15) | P2 (15–19) |` → Bekleme: `P1=0, P3=8−2=6, P2=15−1=14` → **Ort. Bekleme = `20 / 3 = 6,67`**.
+* **Preemptive Priority (s.28):** `t=0` `P1(pri=3)` başlar → `t=1` `P2(pri=2)` gelince `P1`'i keser → `t=2` `P3(pri=1)` gelince `P2`'yi keser ve `t=9`'a dek biter → sonra `P2` kalan 3 birimini (`9–12`), en son `P1` kalan 7 birimini (`12–19`) tamamlar.
+  * Gantt: `| P1 (0–1) | P2 (1–2) | P3 (2–9) | P2 (9–12) | P1 (12–19) |`
+  * Bekleme: `P1 = (19−0)−8 = 11` · `P2 = (12−1)−4 = 7` *(slaytta 1+7=8 yazılmış; formülle `(12-1)-4 = 7`, slayt özeti P1=11, P2=8, P3=0 → 6,33 notunu da aklında tut)* · `P3 = 0`.
+* **Sorun ve Çözüm — Starvation & Aging (s.29):** Sürekli yüksek öncelikli iş gelirse düşük öncelikli iş hiç CPU alamaz (**açlık / starvation**). Çözüm: **Yaşlandırma (Aging)** — kuyrukta bekleyen işin önceliğini bekleme süresi arttıkça kademeli yükseltmek (örn. her 10 birimde öncelik kademesini +1 artırmak).
+
+##### E) Round Robin (RR — Zaman Dilimli, Preemptive, `q = 4`, s.30–33)
+Her işe eşit bir **zaman dilimi (quantum `q`)** verilir; `q` sürede bitmeyen iş CPU'dan alınıp Ready Queue'nun **en arkasına** konur.
+* **`q = 4` ile Gantt:** `| P1 (0–4) | P2 (4–8) | P3 (8–12) | P1 (12–16) | P3 (16–19) |`
+  * `P1` 4 birim çalışır (`kalan=4`), `P2` 4 birim çalışıp **biter** (`t=8`), `P3` 4 birim çalışır (`kalan=3`), `P1` kalan 4 birimini bitirir (`t=16`), `P3` kalan 3 birimini bitirir (`t=19`).
+* **Bekleme (`Turnaround − Burst`):** `P1 = (16−0)−8 = 8` · `P2 = (8−1)−4 = 3` · `P3 = (19−2)−7 = 10` → **Ort. Bekleme = `21 / 3 = 7,00`**.
+* **Response (`İlk CPU − Geliş`):** `P1 = 0−0 = 0` · `P2 = 4−1 = 3` · `P3 = 8−2 = 6` → **Ort. Response = `9 / 3 = 3,00`** *(etkileşimli sistemler için harika!)*.
+* **Quantum (`q`) seçimi dengesi (s.33):**
+  * **`q` çok küçükse (örn. 1 ms):** duyarlılık yüksek ama **çok fazla context switch** olur, overhead sistemi boğar.
+  * **`q` çok büyükse (örn. 1000 ms):** az context switch olur ama algoritma **FCFS gibi davranır**, duyarlılık düşer.
+  * **Pratik kural:** **`q = 10–100 ms`** arası (veya `q ≥ 2 × context switch maliyeti`).
+
+#### 5. Genel karşılaştırma ve gerçek işletim sistemleri (s.34–36)
+| Algoritma | Slayt Örneği Ort. Bekleme | Açlık (Starvation) | Duyarlılık | En Uygun Kullanım |
+|---|---|---|---|---|
+| **FCFS** | 5,67 | **Yok** | Kötü | Basit / toplu (batch) işler |
+| **SJF (Non-Pre)** | 5,67 *(t=0 ise 5,00)* | **Var** | Kötü | Optimum ortalama bekleme |
+| **SRTF (Pre SJF)** | **4,67** *(en düşük)* | **Var** | Orta | Kısa işlere anında öncelik |
+| **Priority (Non-Pre / Pre)** | 6,67 / 6,33 | **Var** *(çözüm: Aging)* | Orta / İyi | Önem derecesi farklı işler |
+| **Round Robin (`q=4`)** | 7,00 | **Yok** | **Çok İyi** | **Etkileşimli (interactive)** sistemler |
+
+* **Gerçek sistemlerde zamanlayıcılar (s.36):**
+  * **Linux:** **CFS (Completely Fair Scheduler)** — sanal çalışma süresini (`vruntime`) **kırmızı-siyah ağaç (red-black tree)** veri yapısında tutar.
+  * **Windows:** **Priority-based preemptive** (çok seviyeli öncelik kuyrukları).
+  * **macOS:** **Mach scheduler + QoS (Quality of Service)** sınıfları.
+  * **Gerçek zamanlı (Real-Time) sistemler:** **RM** (Rate Monotonic) ve **EDF** (Earliest Deadline First).
+
+#### ⚠️ Sınav Tuzakları & Dikkat Edilecekler
+| Tuzak | Doğrusu |
+|---|---|
+| Kesintili işte `Bekleme = Son Başlama − Geliş` yapmak | Yanlış! Kesilen işin önceki çalıştığı süreleri de düşmelisin: en güvenlisi **`Bekleme = (Bitiş − Geliş) − Burst`** |
+| Öncelikte büyük sayıyı yüksek öncelik sanmak | Slayt kuralı: **küçük sayı = yüksek öncelik** (`1 > 2 > 3`); soru metnindeki notu mutlaka oku |
+| Sınavda "SJF" yazarken preemptive çözmek | Aksi belirtilmedikçe **SJF = Non-preemptive**, kesintili hâli **SRTF**'dir |
+| "Round Robin ort. bekleme süresini minimize eder" | Yanlış! Ort. beklemeyi **SJF / SRTF** minimize eder; RR **response süresini ve adaleti** iyileştirir |
+| "`q` sonsuza giderse RR hızlanır" | `q` çok büyürse Round Robin **FCFS'e dönüşür** |
+""",
+            "concepts": [
+                ("Scheduler", "Hazır kuyruktaki (Ready Queue) işlerden hangisinin CPU'yu alacağına karar veren OS bileşeni."),
+                ("Context Switch", "Çalışan işin durumunu PCB'ye kaydedip yeni işin durumunu yükleme; saf zaman maliyetidir."),
+                ("Preemptive / Non-Preemptive", "CPU zorla geri alınabilir (SRTF, RR) / iş kendi bırakana dek çalışır (FCFS, klasik SJF)."),
+                ("Turnaround Süresi", "Bitiş − Geliş: işin kabulden tamamlanana kadar sistemde geçirdiği toplam süre."),
+                ("Waiting (Bekleme) Süresi", "Turnaround − Burst: işin Ready Queue'da CPU bekleyerek geçirdiği toplam süre."),
+                ("Response (Yanıt) Süresi", "İlk CPU'ya Giriş − Geliş: ilk tepkiye kadar geçen süre."),
+                ("Throughput", "Birim zamanda tamamlanan toplam iş sayısı."),
+                ("Convoy Etkisi", "FCFS'te uzun bir işin önde olup arkasındaki tüm kısa işleri bekletmesi."),
+                ("SJF / SRTF", "En kısa burst'lü işi seçen optimal algoritma (kesintisiz SJF / kesintili kalan süre SRTF)."),
+                ("Starvation & Aging", "Düşük öncelikli/uzun işin hiç sıra alamaması (açlık) ve bekledikçe önceliğini artırma çözümü (yaşlandırma)."),
+                ("Round Robin (Quantum q)", "Her işe q süre verip bitmeyeni kuyruk sonuna atan adil, etkileşimli zamanlayıcı."),
+                ("CFS (Linux)", "Completely Fair Scheduler; kırmızı-siyah ağaç (red-black tree) kullanan Linux zamanlayıcısı."),
+            ],
+            "must": [
+                "Turnaround = Bitiş − Geliş · Bekleme = Turnaround − Burst · Response = İlk CPU − Geliş · Throughput = birim zamanda biten iş",
+                "Non-preemptive: FCFS, klasik SJF · Preemptive: SRTF, Round Robin (Priority her iki modda olabilir)",
+                "Context switch maliyeti: register + PC + stack pointer + sayfa tablosu kaydet/yükle (faydalı iş yapılmaz)",
+                "FCFS'in temel zayıflığı: Convoy (Konvoy) etkisi — uzun iş öndeyse kısa işler yığılır, açlık yoktur",
+                "Ortalama bekleme süresini minimize eden optimal algoritma: SJF / SRTF (dezavantaj: burst bilinemez + açlık riski)",
+                "Sınavda 'SJF' denince Non-preemptive, kesintili hâli için 'SRTF' (Shortest Remaining Time First) anlaşılır",
+                "Priority'de genellikle küçük sayı = yüksek öncelik (1 > 5); açlık (starvation) çözümü Yaşlandırma (Aging)",
+                "Round Robin: her işe q quantum verilir; açlık yoktur, response (duyarlılık) çok iyidir",
+                "RR'de q çok küçük → aşırı context switch overhead · q çok büyük → FCFS gibi davranır (pratik: 10–100 ms)",
+                "Slayt örneği (P1:0,8,3 · P2:1,4,2 · P3:2,7,1): Ort. bekleme SRTF 4,67 < FCFS/SJF 5,67 < Pri-Pre 6,33 < Pri-NP 6,67 < RR(q=4) 7,00",
+                "Linux: CFS (kırmızı-siyah ağaç) · Windows: priority-based preemptive · macOS: Mach + QoS · Gerçek zamanlı: RM, EDF",
+            ],
+            "cheat": [
+                {"title": "Scheduling metrik formülleri", "columns": ["Metrik", "Formül", "Anlamı"], "rows": [
+                    ["Turnaround", "Bitiş − Geliş", "Sistemde toplam kalış süresi"],
+                    ["Waiting (Bekleme)", "Turnaround − Burst", "Ready Queue'da beklenen toplam süre"],
+                    ["Response (Yanıt)", "İlk CPU − Geliş", "İlk kez CPU alana dek geçen süre"],
+                    ["Throughput", "Tamamlanan iş / Zaman", "Birim zamanda biten iş sayısı"],
+                ]},
+                {"title": "Algoritma özellikleri", "columns": ["Algoritma", "Kesinti", "Açlık", "Duyarlılık", "Öne Çıkan Not"], "rows": [
+                    ["FCFS", "Non-preemptive", "Yok", "Kötü", "En basit; Convoy etkisi var"],
+                    ["SJF (Klasik)", "Non-preemptive", "Var", "Kötü", "Ort. beklemeyi minimize eder"],
+                    ["SRTF", "Preemptive", "Var", "Orta", "Kalan süresi en kısa olan keser"],
+                    ["Priority", "Her ikisi", "Var (Aging çözer)", "Orta / İyi", "Küçük sayı = yüksek öncelik"],
+                    ["Round Robin", "Preemptive", "Yok", "Çok iyi", "Quantum q; etkileşimli sistemler"],
+                ]},
+                {"title": "Slayt iş yükü (P1:0,8,3 · P2:1,4,2 · P3:2,7,1) sonuçları", "columns": ["Algoritma", "Gantt Sırası", "Ort. Bekleme"], "rows": [
+                    ["FCFS", "P1(0-8) → P2(8-12) → P3(12-19)", "5,67 (TA: 12,00)"],
+                    ["SJF (geliş 0,1,2)", "P1(0-8) → P2(8-12) → P3(12-19)", "5,67"],
+                    ["SJF (hepsi t=0'da)", "P2(0-4) → P3(4-11) → P1(11-19)", "5,00 (TA: 11,33)"],
+                    ["SRTF", "P1(0-1) → P2(1-5) → P3(5-12) → P1(12-19)", "4,67 (en iyi)"],
+                    ["Priority (Non-Pre)", "P1(0-8) → P3(8-15) → P2(15-19)", "6,67"],
+                    ["Priority (Pre)", "P1(0-1) → P2(1-2) → P3(2-9) → P2(9-12) → P1(12-19)", "6,33 (slayt)"],
+                    ["Round Robin (q=4)", "P1(0-4) → P2(4-8) → P3(8-12) → P1(12-16) → P3(16-19)", "7,00 (Resp: 3,00)"],
+                ]},
+                {"title": "Round Robin quantum (q) seçimi", "columns": ["Durum", "Etkisi"], "rows": [
+                    ["q çok küçük (örn. 1 ms)", "Duyarlılık yüksek ama çok fazla context switch → yüksek overhead"],
+                    ["q çok büyük (örn. 1000 ms)", "Context switch az ama FCFS'e dönüşür → duyarlılık düşer"],
+                    ["İdeal pratik aralık", "10–100 ms arası (veya q ≥ 2 × context switch maliyeti)"],
+                ]},
+                {"title": "Gerçek sistemlerde zamanlama", "columns": ["Sistem", "Zamanlayıcı"], "rows": [
+                    ["Linux", "CFS (Completely Fair Scheduler) — kırmızı-siyah ağaç"],
+                    ["Windows", "Priority-based preemptive"],
+                    ["macOS", "Mach scheduler + QoS sınıfları"],
+                    ["Gerçek zamanlı (RTOS)", "RM (Rate Monotonic), EDF (Earliest Deadline First)"],
+                ]},
+            ],
+            "images": [
+                ("c_sche_ready_queue.jpg", "Ready Queue, CPU ve I/O Queue — zamanlayıcının sahnesi (BBO103_CPU_Sche s.5)"),
+                ("c_sche_context_switch.jpg", "Context switch adımları ve maliyeti: kaydet → scheduler → yükle (s.6)"),
+                ("c_sche_metrikler.jpg", "Dört temel zamanlama metriği: Bekleme, Turnaround, Response, Throughput (s.10)"),
+                ("c_sche_fcfs.jpg", "FCFS Gantt şeması: P1(0–8), P2(8–12), P3(12–19) → ort. bekleme 5,67 (s.15)"),
+                ("c_sche_srtf.jpg", "SRTF (Preemptive SJF) Gantt şeması: P2, t=1'de P1'i keser (s.23)"),
+                ("c_sche_rr_gantt.jpg", "Round Robin (q = 4) Gantt şeması (s.31)"),
+                ("c_sche_rr_quantum.jpg", "Round Robin'de q küçük vs q büyük dengesi (s.33)"),
+                ("c_sche_karsilastirma.jpg", "Zamanlama algoritmalarının genel karşılaştırma tablosu (s.35)"),
+            ],
+            "templates": ["c_sche_fcfs_sjf", "c_sche_srtf_rr"],
+        },
     ],
     "flashcards": [
         ("int/int sonucu?", "int — ondalık kısım atılır (10/3 = 3)."),
@@ -1120,6 +1493,39 @@ Web sunucusu: `accept` → `fork()`; child `close(server)`, `handle_client`, `ex
         ("wait ile sleep farkı?", "sleep süreye bağlı kör bekleme; wait child bitince döner ve çıkış kodunu verir."),
         ("Parent'ta wait'i unutmanın sonucu?", "Zombi process."),
         ("Process ağacını gösteren komut?", "ps -ef --forest (veya pstree)."),
+        # ── Hafta 5: Threads ──
+        ("İşletim sisteminin planladığı en küçük yürütme birimi?", "Thread (iş parçacığı)."),
+        ("Aynı process'teki thread'ler hangi bellek bölgelerini paylaşır?", "Kod (.text), veri (.data/.bss) ve heap (açık dosyalar dahil)."),
+        ("Her thread'in kendine özel olan kaynakları nelerdir?", "Stack (yerel değişkenler), CPU register'ları ve Program Counter (PC)."),
+        ("Bir process içindeki tek bir thread çökerse (segfault) ne olur?", "Aynı adres alanını paylaştıkları için tüm process çöker."),
+        ("Process ve thread oluşturma hız mertebeleri?", "Process (fork): ~ms · Thread (pthread_create): ~µs."),
+        ("POSIX thread programı gcc ile nasıl derlenir?", "gcc program.c -o program -pthread"),
+        ("Thread fonksiyonunun zorunlu C imzası nedir?", "void *fonksiyon(void *arg)"),
+        ("pthread_create başarılı olduğunda ne döndürür?", "0 (hata varsa 0'dan farklı hata kodu)."),
+        ("pthread_join çağrılmazsa ne olur?", "main erken çıkıp tüm thread'leri yarıda kesebilir veya kaynak sızıntısı olur."),
+        ("Döngüde thread oluştururken neden &i yerine &id[i] verilir?", "Tüm thread'ler aynı değişen i adresini okumasın (veri yarışı olmasın) diye."),
+        ("Her thread varsayılan olarak yaklaşık ne kadar sanal stack ayırır?", "Yaklaşık 8 MB sanal bellek (1000 thread ≈ 8 GB sanal)."),
+        ("Pratik ideal thread sayısı ve çekirdek sayısını gösteren komut?", "Çekirdek sayısı × 2 civarı; Linux'ta nproc komutu."),
+        ("Paylaşılan global x değişkenini 2 thread 1.000.000 kez x++ yaparsa sonuç?", "Race condition nedeniyle bazen 2.000.000'den AZ çıkar."),
+        ("pthread_detach(t) ne işe yarar?", "Thread'i ayrık yapar; join gerekmez, bitince kaynakları otomatik temizlenir."),
+        ("İki pthread_t kimliği nasıl karşılaştırılır?", "pthread_equal(t1, t2) ile (== kullanılmaz)."),
+        ("strtok ve localtime'ın thread-safe (reentrant) sürümleri?", "strtok_r ve localtime_r (ayrıca asctime_r)."),
+        ("gcc'de veri yarışlarını (race condition) yakalayan derleme seçeneği?", "-fsanitize=thread (gdb'de thread listesi: info threads)."),
+        # ── Hafta 6: CPU Scheduling ──
+        ("Turnaround süresi formülü?", "Bitiş Zamanı − Geliş Zamanı (sistemde toplam kalış süresi)."),
+        ("Waiting (bekleme) süresi formülü?", "Turnaround Süresi − Burst Süresi (Ready Queue'da beklenen süre)."),
+        ("Response (yanıt) süresi formülü?", "İlk CPU'ya Giriş Zamanı − Geliş Zamanı."),
+        ("Throughput nedir?", "Birim zamanda tamamlanan iş sayısı."),
+        ("Preemptive ve Non-preemptive zamanlama farkı?", "Preemptive'de CPU çalışan işten zorla alınabilir; Non-preemptive'de iş kendi bırakır."),
+        ("FCFS algoritmasının en büyük zayıflığı nedir?", "Convoy (konvoy) etkisi: öndeki uzun işin arkasındaki kısa işleri bekletmesi."),
+        ("Ortalama bekleme süresini minimize eden optimal algoritma?", "SJF (kesintisiz) / SRTF (kesintili kalan süre)."),
+        ("SJF ve Priority zamanlamadaki açlık (starvation) sorunu nasıl çözülür?", "Yaşlandırma (Aging): bekleyen işin önceliğini zamanla artırmak."),
+        ("Round Robin'de zaman dilimi (quantum q) çok büyük seçilirse ne olur?", "FCFS gibi davranır ve duyarlılık düşer."),
+        ("Round Robin'de quantum q çok küçük (örn. 1 ms) seçilirse ne olur?", "Çok fazla context switch olur ve overhead (ek yük) artar."),
+        ("Round Robin için pratik quantum (q) aralığı nedir?", "10–100 ms arası (veya q ≥ 2 × context switch maliyeti)."),
+        ("Hangi zamanlama algoritmalarında açlık (starvation) YOKTUR?", "FCFS ve Round Robin."),
+        ("Linux çekirdeğinin varsayılan zamanlayıcısı ve veri yapısı?", "CFS (Completely Fair Scheduler) — kırmızı-siyah ağaç (red-black tree)."),
+        ("Gerçek zamanlı (Real-Time) işletim sistemlerinde kullanılan algoritmalar?", "RM (Rate Monotonic) ve EDF (Earliest Deadline First)."),
     ],
 }
 
@@ -1521,4 +1927,199 @@ QUESTIONS = [
     {"week": "c-h4", "q": "wait() ve WEXITSTATUS makrosu hangi başlık dosyasında tanımlıdır?",
      "options": ["<stdio.h>", "<unistd.h>", "<sys/wait.h>", "<string.h>"], "answer": 2,
      "explain": "wait/waitpid, WIFEXITED, WEXITSTATUS → <sys/wait.h>. fork, getpid, exec, sleep → <unistd.h>; pid_t → <sys/types.h>."},
+    # ── Hafta 5: Threads (BBO103_Threads.pdf) ──
+    {"week": "c-h5", "q": "Aynı process içinde çalışan thread'ler (iş parçacıkları) aşağıdaki kaynaklardan hangisini PAYLAŞMAZ?",
+     "options": ["Global değişkenler (.data / .bss)", "Heap alanı (malloc ile ayrılan bellek)", "Stack (yerel değişkenler) ve CPU register'ları", "Makine kodu (.text)"], "answer": 2,
+     "explain": "Kod (.text), veri (.data/.bss), heap ve açık dosyalar tüm thread'ler arasında **ortaktır**; her thread'in **stack'i, register'ları ve Program Counter'ı** kendine özeldir."},
+    {"week": "c-h5", "q": "Bir process içindeki dört thread'den biri geçersiz bellek erişimi (Segmentation Fault) nedeniyle çökerse ne olur?",
+     "options": ["Sadece çöken thread sonlanır, diğer üçü devam eder", "Tüm process (içindeki tüm thread'lerle birlikte) çöker",
+                 "Kernel çöken thread'i otomatik yeniden başlatır", "Sadece main thread etkilenir, diğerleri yetim kalır"], "answer": 1,
+     "explain": "Thread'ler aynı adres alanını paylaştığı için hata izolasyonu düşüktür: bir thread çökerse **tüm process çöker**."},
+    {"week": "c-h5", "q": "Process ve Thread karşılaştırması için aşağıdakilerden hangisi YANLIŞTIR?",
+     "options": ["Thread oluşturma (~µs), process oluşturmadan (~ms) çok daha hızlıdır",
+                 "Thread'ler arası context switch, process'ler arası context switch'ten daha ucuzdur",
+                 "Thread'ler arası iletişim için mutlaka pipe veya socket kullanmak zorunludur",
+                 "Process'lerin hata izolasyonu thread'lere göre daha yüksektir"], "answer": 2,
+     "explain": "Thread'ler aynı adres alanını (global veri ve heap) paylaştıkları için **doğrudan bellek** üzerinden iletişim kurabilir; pipe/socket zorunlu değildir."},
+    {"week": "c-h5", "q": "POSIX thread (`#include <pthread.h>`) kullanan `program.c` dosyasını derlemek ve bağlamak için doğru komut hangisidir?",
+     "options": ["gcc program.c -o program", "gcc program.c -o program -pthread", "gcc -E program.c -o program", "gcc -static-fork program.c -o program"], "answer": 1,
+     "explain": "`-pthread` hem derleme hem bağlama (linker) seçeneğidir; yazılmazsa `undefined reference to pthread_create` hatası alınabilir."},
+    {"week": "c-h5", "q": "`pthread_create` fonksiyonuna geçirilecek bir thread başlangıç fonksiyonunun doğru C imzası hangisidir?",
+     "options": ["void fonk(int arg)", "int fonk(void)", "void *fonk(void *arg)", "pthread_t fonk(char *arg)"], "answer": 2,
+     "explain": "POSIX standardında her thread fonksiyonu `void *` tipinde tek bir argüman alır ve `void *` döndürür: `void *fonksiyon_adi(void *arg)`."},
+    {"week": "c-h5", "q": "`int rc = pthread_create(&t, NULL, is, NULL);` çağrısı başarılı olduğunda `rc` değişkeninin değeri nedir?",
+     "options": ["Oluşturulan thread'in TID numarası (> 0)", "0", "1", "-1"], "answer": 1,
+     "explain": "`fork()`'un aksine `pthread_create` başarı durumunda **0**, hata durumunda pozitif bir hata kodu döndürür (kimliği `&t` parametresine yazar)."},
+    {"week": "c-h5", "q": "`main` fonksiyonunda thread oluşturulduktan sonra `pthread_join` çağrılmazsa ve `main` hemen `return 0;` yaparsa ne olur?",
+     "options": ["main otomatik olarak tüm thread'lerin bitmesini bekler", "Ana program çıktığı için process sonlanır ve çalışan thread yarıda kesilebilir",
+                 "Derleyici hata verir", "Thread başka bir process'e taşınır"], "answer": 1,
+     "explain": "`main` fonksiyonundan `return` etmek tüm process'i sonlandırır; `pthread_join` çağrılmazsa thread işini bitiremeden kapanabilir."},
+    {"week": "c-h5", "q": "Aşağıdaki programın ekran çıktısı nedir?", "lang": "c",
+     "code": "#include <stdio.h>\n#include <pthread.h>\n\nvoid *iki_kati(void *arg) {\n    int *p = (int *)arg;\n    *p = (*p) * 2;\n    return NULL;\n}\n\nint main() {\n    int sayi = 21;\n    pthread_t t;\n    pthread_create(&t, NULL, iki_kati, &sayi);\n    pthread_join(t, NULL);\n    printf(\"%d\\n\", sayi);\n    return 0;\n}",
+     "options": ["21", "42", "0", "Derleme hatası"], "answer": 1,
+     "explain": "Thread aynı adres alanında çalışır ve kendisine `&sayi` adresi geçirilmiştir; `*p = (*p) * 2` doğrudan `sayi` değişkenini 42 yapar ve `join` sonrası güvenli şekilde yazdırılır.",
+     "run": "#include <stdio.h>\n#include <pthread.h>\n\nvoid *iki_kati(void *arg) {\n    int *p = (int *)arg;\n    *p = (*p) * 2;\n    return NULL;\n}\n\nint main() {\n    int sayi = 21;\n    pthread_t t;\n    pthread_create(&t, NULL, iki_kati, &sayi);\n    pthread_join(t, NULL);\n    printf(\"%d\\n\", sayi);\n    return 0;\n}\n",
+     "expect": "42"},
+    {"week": "c-h5", "q": "Bir thread fonksiyonuna hem `id`, hem `baslangic`, hem `bitis` değerlerini göndermek için standart yöntem nedir?",
+     "options": ["pthread_create'e 6 parametre geçirmek", "Değerleri bir struct içinde toplayıp struct'ın adresini (void *) olarak geçirmek",
+                 "Thread fonksiyonuna 3 ayrı parametre yazmak", "scanf ile thread içinden okumak"], "answer": 1,
+     "explain": "`pthread_create` tek bir `void *arg` argümanı kabul eder; birden çok veri `struct gorev` içine konup `&g` adresi olarak geçirilir."},
+    {"week": "c-h5", "q": "Döngü içinde 4 thread oluştururken yapılan aşağıdaki hatanın sonucu nedir?", "lang": "c",
+     "code": "for (int i = 0; i < 4; i++) {\n    pthread_create(&t[i], NULL, is, &i);   // <-- Dikkat!\n}",
+     "options": ["Her thread garantili olarak sırasıyla 0, 1, 2, 3 değerini alır",
+                 "Tüm thread'ler aynı i değişkeninin adresini paylaşır; i değiştikçe aynı veya hatalı değeri okuyabilirler",
+                 "Derleme hatası oluşur", "Sadece 1 thread çalışır"], "answer": 1,
+     "explain": "Yaygın thread hatası #2: `&i` geçirilirse tüm thread'ler aynı bellek adresine bakar. Doğrusu `int id[4]; id[i] = i;` ile `&id[i]` geçirmektir."},
+    {"week": "c-h5", "q": "Aşağıdaki kod neden paralel çalışmanın avantajını KAYBEDER?", "lang": "c",
+     "code": "for (int i = 0; i < 4; i++) {\n    id[i] = i;\n    pthread_create(&t[i], NULL, is, &id[i]);\n    pthread_join(t[i], NULL);\n}",
+     "options": ["id[i] kullanıldığı için", "Her thread oluşturulur oluşturulmaz bitmesi beklendiği için thread'ler sırayla (seri) çalışır",
+                 "NULL öznitelik verildiği için", "4 thread çok fazla olduğu için"], "answer": 1,
+     "explain": "Aynı döngü içinde `create` ardından hemen `join` yapılırsa `T0` bitmeden `T1` başlatılmaz. Paralellik için `create` ve `join` **iki ayrı döngüde** yazılmalıdır."},
+    {"week": "c-h5", "q": "Aşağıdaki paralel toplam programının çıktısı nedir?", "lang": "c",
+     "code": "#include <stdio.h>\n#include <pthread.h>\n\nstruct parca { int *d; int bas, son, top; };\n\nvoid *topla(void *arg) {\n    struct parca *p = (struct parca *)arg;\n    p->top = 0;\n    for (int i = p->bas; i < p->son; i++) p->top += p->d[i];\n    return NULL;\n}\n\nint main() {\n    int d[6] = {1, 2, 3, 4, 5, 6};\n    pthread_t th[2];\n    struct parca p[2] = {{d, 0, 3, 0}, {d, 3, 6, 0}};\n    for (int i = 0; i < 2; i++) pthread_create(&th[i], NULL, topla, &p[i]);\n    int toplam = 0;\n    for (int i = 0; i < 2; i++) { pthread_join(th[i], NULL); toplam += p[i].top; }\n    printf(\"%d %d %d\\n\", p[0].top, p[1].top, toplam);\n    return 0;\n}",
+     "options": ["6 15 21", "3 6 9", "21 21 42", "0 0 0"], "answer": 0,
+     "explain": "1. thread `d[0..2] = 1+2+3 = 6`, 2. thread `d[3..5] = 4+5+6 = 15` toplar; `join` sonrası `main` ikisini birleştirir: `6 + 15 = 21`.",
+     "run": "#include <stdio.h>\n#include <pthread.h>\n\nstruct parca { int *d; int bas, son, top; };\n\nvoid *topla(void *arg) {\n    struct parca *p = (struct parca *)arg;\n    p->top = 0;\n    for (int i = p->bas; i < p->son; i++) p->top += p->d[i];\n    return NULL;\n}\n\nint main() {\n    int d[6] = {1, 2, 3, 4, 5, 6};\n    pthread_t th[2];\n    struct parca p[2] = {{d, 0, 3, 0}, {d, 3, 6, 0}};\n    for (int i = 0; i < 2; i++) pthread_create(&th[i], NULL, topla, &p[i]);\n    int toplam = 0;\n    for (int i = 0; i < 2; i++) { pthread_join(th[i], NULL); toplam += p[i].top; }\n    printf(\"%d %d %d\\n\", p[0].top, p[1].top, toplam);\n    return 0;\n}\n",
+     "expect": "6 15 21"},
+    {"week": "c-h5", "q": "Aşağıdaki kod 2 ayrı thread ile çalıştırılıp ikisi de `join` edildiğinde global `x` değişkeninin son değeri için hangisi doğrudur?", "lang": "c",
+     "code": "int x = 0;\nvoid *arttir(void *a) {\n    for (int i = 0; i < 1000000; i++) x++;\n    return NULL;\n}",
+     "options": ["Her zaman tam 2000000 olur", "Race condition nedeniyle bazen 2000000'den az çıkabilir",
+                 "Her zaman 0 kalır çünkü x yerel kopyadır", "Her zaman tam 1000000 olur"], "answer": 1,
+     "explain": "Slayt s.34 küçük sınav sorusu: `x++` (`oku → +1 → yaz`) atomik değildir; iki thread aynı anda okuduğunda güncellemeler kaybolur (**race condition**). Çözüm mutex kilididir."},
+    {"week": "c-h5", "q": "Paralel toplam (`struct parca p[T]`) ve paralel matris çarpımı (her thread ayrı bir satırı hesaplar) örneklerinde neden race condition OLUŞMAZ?",
+     "options": ["Thread sayısı 4'ten az olduğu için", "Her thread bellekte yalnızca kendine ayrılmış farklı elemanlara/alanlara yazdığı için",
+                 "malloc otomatik kilit koyduğu için", "printf kullanılmadığı için"], "answer": 1,
+     "explain": "Veri yarışı birden fazla thread **aynı bellek adresine** eş zamanlı yazarken oluşur. Her thread kendi `p[i].top` alanına veya matrisin kendi satırına yazdığında çakışma olmaz."},
+    {"week": "c-h5", "q": "Linux'ta her thread için varsayılan ~8 MB sanal stack ayrıldığı düşünüldüğünde 1000 thread açmak yaklaşık ne kadar sanal bellek tüketir ve pratik sınır nedir?",
+     "options": ["8 MB — sınır yoktur", "8 GB sanal bellek — pratik sınır çekirdek sayısı × 2 civarıdır (fazlası için thread pool)",
+                 "1 KB — en fazla 4 thread açılabilir", "800 GB fiziksel RAM — tek thread zorunludur"], "answer": 1,
+     "explain": "Slayt s.18: 1000 × 8 MB = 8 GB sanal bellek. Pratik sınır `çekirdek sayısı × 2` (`nproc` ile görülür); daha fazla görev için thread havuzu (thread pool) kullanılır."},
+    {"week": "c-h5", "q": "Concurrency (eş zamanlılık) ve Parallelism (paralellik) arasındaki fark hangisinde doğru açıklanmıştır?",
+     "options": ["İkisi tamamen aynı kavramdır",
+                 "Concurrency birden fazla işin aynı zaman diliminde ilerlemesidir (tek çekirdekte hızlı geçişle de olur); paralellik çok çekirdekte gerçekten aynı anda çalışmadır",
+                 "Concurrency sadece çok çekirdekte, paralellik sadece tek çekirdekte olur",
+                 "Thread'ler yalnızca paralellik sağlar, tek çekirdekte çalışamaz"], "answer": 1,
+     "explain": "Tek çekirdekte `T1 → T2 → T1 → T2` hızlı geçişi concurrency'dir; `T1` Çekirdek 1'de ve `T2` Çekirdek 2'de aynı anda koşuyorsa gerçek paralelliktir."},
+    {"week": "c-h5", "q": "Bir thread'in bitmesini `pthread_join` ile beklemek istemiyorsak ve bittiğinde kaynaklarının otomatik temizlenmesini istiyorsak hangi fonksiyon kullanılır?",
+     "options": ["pthread_self(t)", "pthread_detach(t)", "pthread_equal(t, t)", "free(&t)"], "answer": 1,
+     "explain": "`pthread_detach(t)` thread'i ayrık (detached) duruma alır; sonlandığında kaynakları OS tarafından otomatik serbest bırakılır."},
+    {"week": "c-h5", "q": "Çağıran thread'in kendi kimliğini öğrenmek ve iki `pthread_t` kimliğinin aynı olup olmadığını kontrol etmek için hangi fonksiyon çifti kullanılır?",
+     "options": ["getpid() ve ==", "pthread_self() ve pthread_equal(t1, t2)", "gettid() ve strcmp()", "pthread_id() ve memcmp()"], "answer": 1,
+     "explain": "`pthread_t` `int` sanılmamalıdır; kimlik `pthread_self()` ile alınır ve `pthread_equal(t1, t2)` ile karşılaştırılır."},
+    {"week": "c-h5", "q": "Aşağıdaki standart C fonksiyonlarından hangisi çok thread'li ortamda GÜVENLİ (thread-safe / reentrant) sürümdür?",
+     "options": ["strtok()", "localtime()", "asctime()", "strtok_r()"], "answer": 3,
+     "explain": "`strtok`, `localtime`, `asctime` içeride paylaşılan `static` veri tutar ve thread-safe değildir. `_r` (reentrant) son ekli `strtok_r`, `localtime_r`, `asctime_r` güvenlidir."},
+    {"week": "c-h5", "q": "Bir web sunucusunda bir thread disk veya ağ I/O beklerken diğer thread'lerin çalışmaya devam etmesi thread'lerin hangi avantajını gösterir?",
+     "options": ["Disk hızını artırması", "I/O beklerken CPU'nun boş kalmaması ve duyarlılığın korunması",
+                 "Bellek kullanımını sıfırlaması", "Derleme süresini kısaltması"], "answer": 1,
+     "explain": "Disk/ağ I/O CPU kullanmaz; bloklanan thread beklerken OS diğer hazır thread'leri CPU'da çalıştırır."},
+    {"week": "c-h5", "q": "Thread hatalarını ve veri yarışlarını (race condition) yakalamak için slaytta önerilen gcc seçeneği ve gdb komutu hangisidir?",
+     "options": ["-Wall ve break main", "-g -fsanitize=thread ve gdb'de 'info threads'", "-E ve ldd", "-static ve nm"], "answer": 1,
+     "explain": "Slayt s.32: `-g -fsanitize=thread` (ThreadSanitizer) veri yarışlarını tespit eder; gdb'de `info threads` aktif thread'leri listeler."},
+    {"week": "c-h5", "q": "`pthread_create` hata döndürdüğünde hata kodunu okunabilir metne çevirmek için slaytta kullanılan fonksiyon ve başlık dosyası hangisidir?",
+     "options": ["WEXITSTATUS — <sys/wait.h>", "strerror(rc) — <string.h>", "atoi(rc) — <stdlib.h>", "printf — <unistd.h>"], "answer": 1,
+     "explain": "Slayt s.42: `if (rc != 0) fprintf(stderr, \"pthread_create: %s\\n\", strerror(rc));` — `strerror` için `<string.h>` gerekir."},
+    {"week": "c-h5", "q": "Node.js ve Python `asyncio` gibi yapıların kullandığı 'Async / event loop' modelinin OS thread modelinden temel farkı nedir?",
+     "options": ["Her görev için ayrı bir process açması", "Tek thread içinde olay döngüsüyle çalışması (OS'in planladığı ayrı thread stack'leri olmaması)",
+                 "Sadece kernel mode'da çalışması", "Hiç I/O yapamaması"], "answer": 1,
+     "explain": "Slayt s.39: Thread modelinde OS planlama yapar ve her thread'in kendi stack'i vardır; async/event loop modeli tek thread üzerinde olay döngüsü çalıştırır."},
+    {"week": "c-h5", "q": "Aşağıdaki kod neden derleme hatası verir?", "lang": "c",
+     "code": "#include <stdio.h>\n#include <pthread.h>\n\nvoid *selam(void *arg) { return NULL; }\n\nint main() {\n    pthread_t t;\n    pthread_create(&t, selam);\n    return 0;\n}",
+     "options": ["stdio.h gereksiz olduğu için", "pthread_create 4 parametre (&t, attr, fonk, arg) beklerken yalnızca 2 parametre verildiği için",
+                 "pthread_t global tanımlanmadığı için", "selam fonksiyonu NULL döndürdüğü için"], "answer": 1,
+     "explain": "`pthread_create(&t, NULL, selam, NULL)` çağrısında öznitelik (`attr`, varsayılan `NULL`) ve fonksiyon argümanı (`arg`, yoksa `NULL`) dahil **4 parametre** zorunludur (`error: too few arguments to function 'pthread_create'`).",
+     "run": "#include <stdio.h>\n#include <pthread.h>\n\nvoid *selam(void *arg) { (void)arg; return NULL; }\n\nint main() {\n    pthread_t t;\n    pthread_create(&t, selam);\n    return 0;\n}\n",
+     "expect_error": True},
+    # ── Hafta 6: CPU Scheduling (BBO103_CPU_Sche.pdf) ──
+    {"week": "c-h6", "q": "Bir işin sisteme geliş anından tamamen bitiş anına kadar geçen toplam süreye (Bitiş Zamanı − Geliş Zamanı) ne ad verilir?",
+     "options": ["Waiting (Bekleme) süresi", "Turnaround süresi", "Response (Yanıt) süresi", "Throughput"], "answer": 1,
+     "explain": "**Turnaround = Bitiş − Geliş** · **Waiting = Turnaround − Burst** · **Response = İlk CPU'ya Giriş − Geliş** · **Throughput = birim zamanda biten iş**."},
+    {"week": "c-h6", "q": "Geliş zamanı 2 ms, CPU burst süresi 7 ms olan bir iş kesintili bir sistemde 8. ms'de ilk kez CPU'ya girip 19. ms'de tamamen bitmiştir. Turnaround, Bekleme ve Response süreleri sırasıyla kaçtır?",
+     "options": ["17, 10, 6", "19, 12, 8", "17, 6, 10", "10, 17, 6"], "answer": 0,
+     "explain": "Turnaround = `19 − 2 = 17` · Bekleme = `Turnaround − Burst = 17 − 7 = 10` · Response = `İlk CPU − Geliş = 8 − 2 = 6` (Slayt s.32'deki P3 örneği)."},
+    {"week": "c-h6", "q": "Context Switch (bağlam değişimi) sırasında aşağıdakilerden hangisi gerçekleşir?",
+     "options": ["İki process aynı çekirdekte aynı anda çalıştırılır",
+                 "Çalışan process'in register, PC ve bellek bağlamı kaydedilip seçilen yeni process'in bağlamı yüklenir; bu süre saf ek yüktür (overhead)",
+                 "Process'in kaynak kodu yeniden derlenir", "RAM tamamen sıfırlanır"], "answer": 1,
+     "explain": "Slayt s.6: P1 context kaydet → scheduler → P2 context yükle. Register + PC + stack pointer + sayfa tablosu değişimi zaman alır ve bu sırada faydalı iş yapılmaz."},
+    {"week": "c-h6", "q": "Aşağıdaki algoritmalardan hangisi NON-PREEMPTIVE (kesintisiz) bir zamanlama algoritmasıdır?",
+     "options": ["Round Robin (RR)", "SRTF (Shortest Remaining Time First)", "FCFS (First-Come First-Served)", "Preemptive Priority"], "answer": 2,
+     "explain": "FCFS ve klasik SJF **non-preemptive**'dir (iş bitene veya I/O isteyene dek CPU'yu bırakmaz). Round Robin ve SRTF **preemptive**'dir."},
+    {"week": "c-h6", "q": "Non-preemptive (kesintisiz) bir zamanlayıcı aşağıdaki durumların hangisinde yeni bir zamanlama kararı VERMEZ?",
+     "options": ["Çalışan process sonlandığında", "Çalışan process I/O beklemek için bloklandığında",
+                 "Ready Queue'ya yeni ve daha kısa bir iş eklendiğinde (çalışan iş devam ederken)", "Hiçbiri"], "answer": 2,
+     "explain": "Slayt s.7: Yeni iş geldiğinde veya saat kesmesi olduğunda çalışan işi kesip karar vermek **yalnızca preemptive** zamanlayıcılarda olur."},
+    {"week": "c-h6", "q": "FCFS algoritmasında CPU süresi çok uzun bir işin kuyruğun başına geçerek arkasındaki tüm kısa işleri bekletmesine ne ad verilir?",
+     "options": ["Starvation (Açlık)", "Convoy (Konvoy) etkisi", "Aging (Yaşlandırma)", "Thrashing"], "answer": 1,
+     "explain": "Convoy etkisi FCFS'in temel zayıflığıdır (örn. `P1 burst=100`, `P2..P10 burst=1`). FCFS'te açlık yoktur çünkü her iş sonunda sırasını alır."},
+    {"week": "c-h6", "q": "`P1(geliş=0, burst=8)`, `P2(geliş=1, burst=4)`, `P3(geliş=2, burst=7)` iş yükü için FCFS algoritmasında ortalama bekleme ve ortalama turnaround süreleri kaçtır?",
+     "options": ["5,67 ve 12,00", "5,00 ve 11,33", "4,67 ve 11,00", "7,00 ve 13,33"], "answer": 0,
+     "explain": "Gantt: `P1(0–8), P2(8–12), P3(12–19)`. Bekleme: `0, 7, 10` → `17/3 = 5,67`. Turnaround: `8, 11, 17` → `36/3 = 12,00` (Slayt s.16)."},
+    {"week": "c-h6", "q": "Ortalama bekleme süresini matematiksel olarak minimize eden en optimal algoritma ve pratikteki temel zorluğu hangisidir?",
+     "options": ["FCFS — uygulanması zordur", "SJF — bir işin gelecekteki CPU burst süresinin önceden kesin bilinememesi ve açlık riski",
+                 "Round Robin — yanıt süresinin kötü olması", "Priority — hiç context switch yapmaması"], "answer": 1,
+     "explain": "Slayt s.18: SJF ortalama bekleme süresini minimize eder ancak burst süresi önceden bilinemez (tahmin gerekir) ve uzun işler açlık (starvation) yaşayabilir."},
+    {"week": "c-h6", "q": "Tüm işlerin `t = 0` anında hazır olduğu varsayılırsa `P1(burst=8)`, `P2(burst=4)`, `P3(burst=7)` için klasik SJF çalışma sırası ve ortalama bekleme süresi nedir?",
+     "options": ["P1 → P2 → P3 | 5,67", "P2 → P3 → P1 | 5,00", "P2 → P1 → P3 | 4,00", "P3 → P2 → P1 | 6,33"], "answer": 1,
+     "explain": "Slayt s.22: En kısadan uzuna `P2(0–4) → P3(4–11) → P1(11–19)`. Beklemeler: `P2=0, P3=4, P1=11` → `(0+4+11)/3 = 5,00`."},
+    {"week": "c-h6", "q": "`P1(geliş=0, burst=8)`, `P2(geliş=1, burst=4)`, `P3(geliş=2, burst=7)` iş yükü klasik (Non-Preemptive) SJF ile çalıştırılırsa ortalama bekleme süresi neden 5,67 çıkar?",
+     "options": ["SJF geliş zamanını hiç dikkate almadığı için",
+                 "t=0 anında hazırda yalnız P1 olduğu için P1 başlar ve non-preemptive olduğundan t=8'e dek kesilmez; t=8'de P2(4) < P3(7) seçilir",
+                 "P1'in burst süresi en kısa olduğu için", "Quantum süresi 8 olduğu için"], "answer": 1,
+     "explain": "Slayt s.20: `t=0`'da tek hazır iş `P1`'dir; klasik SJF kesintisiz olduğundan `P1` bitene (`t=8`) kadar devam eder, sonra `P2`, sonra `P3` çalışır."},
+    {"week": "c-h6", "q": "Aynı iş yükü (`P1:0,8 · P2:1,4 · P3:2,7`) SRTF (Preemptive SJF) ile çalıştırıldığında `t = 1` anında ne olur ve ortalama bekleme süresi kaçtır?",
+     "options": ["P1 kesilmez; ort. bekleme 5,67",
+                 "P2'nin kalan süresi (4), P1'in kalan süresinden (7) kısa olduğu için P1 kesilir ve P2 çalışır; ort. bekleme 4,67 olur",
+                 "P3 hemen çalışır; ort. bekleme 3,00", "CPU boş kalır; ort. bekleme 7,00"], "answer": 1,
+     "explain": "Slayt s.23: Gantt `P1(0–1) | P2(1–5) | P3(5–12) | P1(12–19)`. Bekleme: `P1=11, P2=0, P3=3` → `14/3 = 4,67`."},
+    {"week": "c-h6", "q": "SJF ve SRTF arasındaki fark için aşağıdakilerden hangisi doğrudur?",
+     "options": ["SJF kesintilidir, SRTF kesintisizdir",
+                 "Klasik SJF non-preemptive'dir; SRTF onun preemptive hâlidir ve kalan süresi daha kısa iş geldiğinde çalışan işi keser",
+                 "SRTF yalnızca eşit öncelikli işlerde Round Robin çalıştırır", "İkisi her iş yükünde aynı Gantt şemasını üretir"], "answer": 1,
+     "explain": "Slayt s.24: Sınavlarda 'SJF' denildiğinde Non-preemptive, 'SRTF' denildiğinde Preemptive (Shortest Remaining Time First) anlaşılır."},
+    {"week": "c-h6", "q": "`P1(geliş=0, burst=8, öncelik=3)`, `P2(1, 4, öncelik=2)`, `P3(2, 7, öncelik=1)` (küçük sayı = yüksek öncelik) için Non-Preemptive Priority Gantt sırası ve ortalama bekleme süresi nedir?",
+     "options": ["P3 → P2 → P1 | 4,67", "P1(0–8) → P3(8–15) → P2(15–19) | 6,67", "P1(0–8) → P2(8–12) → P3(12–19) | 5,67", "P2 → P3 → P1 | 6,00"], "answer": 1,
+     "explain": "Slayt s.27: `t=0`'da yalnız `P1` var (`0–8`). `t=8`'de hazır olan `P3(pri=1)` ve `P2(pri=2)` içinden önceliği yüksek olan `P3` seçilir (`8–15`), sonra `P2` (`15–19`). Bekleme: `P1=0, P3=6, P2=14` → `20/3 = 6,67`."},
+    {"week": "c-h6", "q": "Öncelikli (Priority) zamanlamada sürekli yüksek öncelikli işlerin gelmesi yüzünden düşük öncelikli işlerin hiç CPU alamaması sorununa ve çözümüne ne ad verilir?",
+     "options": ["Convoy etkisi — Quantum artırma", "Starvation (Açlık) — Aging (Yaşlandırma: bekledikçe önceliği yükseltme)",
+                 "Deadlock — Reboot", "Race condition — Mutex"], "answer": 1,
+     "explain": "Slayt s.25 & s.29: Sorun **Açlık (Starvation)**, çözümü ise bekleyen işin önceliğini zamanla artıran **Yaşlandırma (Aging)** tekniğidir."},
+    {"week": "c-h6", "q": "`P1(0, burst=8)`, `P2(1, burst=4)`, `P3(2, burst=7)` iş yükü `q = 4` Round Robin ile çalıştırıldığında Gantt şeması hangisidir?",
+     "options": ["P1(0–8) | P2(8–12) | P3(12–19)", "P1(0–4) | P2(4–8) | P3(8–12) | P1(12–16) | P3(16–19)",
+                 "P1(0–4) | P1(4–8) | P2(8–12) | P3(12–19)", "P2(0–4) | P3(4–8) | P1(8–16) | P3(16–19)"], "answer": 1,
+     "explain": "Slayt s.31–32: Her işe en fazla `q=4` verilir. `P1(0–4, kalan 4)`, `P2(4–8, bitti)`, `P3(8–12, kalan 3)`, `P1(12–16, bitti)`, `P3(16–19, bitti)`."},
+    {"week": "c-h6", "q": "Yukarıdaki `q = 4` Round Robin örneğinde (`P1(0–4), P2(4–8), P3(8–12), P1(12–16), P3(16–19)`) ortalama Bekleme ve ortalama Response süreleri kaçtır?",
+     "options": ["Bekleme: 7,00 | Response: 3,00", "Bekleme: 5,67 | Response: 5,67", "Bekleme: 4,67 | Response: 2,00", "Bekleme: 8,00 | Response: 4,00"], "answer": 0,
+     "explain": "Slayt s.32: Bekleme `P1=(16−0)−8=8`, `P2=(8−1)−4=3`, `P3=(19−2)−7=10` → ort `21/3 = 7,00`. Response `P1=0−0=0`, `P2=4−1=3`, `P3=8−2=6` → ort `9/3 = 3,00`."},
+    {"week": "c-h6", "q": "Round Robin algoritmasında zaman dilimi (quantum `q`) aşırı büyük (örn. 1000 ms) seçilirse ne olur?",
+     "options": ["Context switch sayısı aşırı artar", "Algoritma FCFS gibi davranmaya başlar ve etkileşimli duyarlılık düşer",
+                 "Açlık (starvation) oluşur", "SRTF'ye dönüşür"], "answer": 1,
+     "explain": "Slayt s.30 & s.33: Her iş tek quantum içinde bitireceği için kuyruk FCFS sırasıyla ilerler ve response süresi kötüleşir."},
+    {"week": "c-h6", "q": "Round Robin algoritmasında quantum `q` aşırı küçük (örn. 1 ms veya context switch süresine yakın) seçilirse ne olur?",
+     "options": ["Sistem hiç context switch yapmaz", "Duyarlılık artsa da çok sık context switch yüzünden overhead (ek yük) çok yükselir",
+                 "FCFS gibi davranır", "Uzun işler hiç çalışamaz"], "answer": 1,
+     "explain": "Slayt s.33: `q` çok küçük olursa CPU zamanının büyük kısmı bağlam değişimine (overhead) harcanır. Pratikte `q = 10–100 ms` seçilir."},
+    {"week": "c-h6", "q": "Aşağıdaki zamanlama algoritması çiftlerinden hangisinde AÇLIK (starvation) riski YOKTUR?",
+     "options": ["SJF ve SRTF", "SJF ve Priority", "FCFS ve Round Robin", "SRTF ve Preemptive Priority"], "answer": 2,
+     "explain": "Slayt s.34–35 karşılaştırma tablosu: FCFS ve Round Robin'de her iş sırası geldiğinde garantili CPU alır, açlık **yoktur**. SJF, SRTF ve Priority'de açlık **vardır**."},
+    {"week": "c-h6", "q": "Etkileşimli (interactive) çok kullanıcılı sistemlerde yanıt (response) süresi ve adalet açısından en uygun algoritma hangisidir?",
+     "options": ["FCFS", "Klasik SJF", "Round Robin", "Non-Preemptive Priority"], "answer": 2,
+     "explain": "Slayt s.35: Round Robin kuantum tabanlıdır, açlık yoktur, duyarlılığı çok iyidir ve etkileşimli sistemler için idealdir."},
+    {"week": "c-h6", "q": "Linux çekirdeğinde kullanılan varsayılan süreç zamanlayıcısı ve kullandığı temel veri yapısı hangisidir?",
+     "options": ["CFS (Completely Fair Scheduler) — kırmızı-siyah ağaç (red-black tree)", "FIFO — bağlı liste",
+                 "Mach QoS — yığın", "EDF — yalnızca statik dizi"], "answer": 0,
+     "explain": "Slayt s.36: Linux **CFS (Completely Fair Scheduler)** kullanır ve görevleri **kırmızı-siyah ağaçta** tutar."},
+    {"week": "c-h6", "q": "Gerçek zamanlı (Real-Time) sistemlerde kullanılan zamanlama algoritmaları slaytta hangi ikiliyle örneklenmiştir?",
+     "options": ["FCFS ve SJF", "RM (Rate Monotonic) ve EDF (Earliest Deadline First)", "CFS ve Mach", "LRU ve FIFO"], "answer": 1,
+     "explain": "Slayt s.36: Gerçek zamanlı sistemler → **RM, EDF**. (Windows: priority-based preemptive, macOS: Mach scheduler + QoS.)"},
+    {"week": "c-h6", "q": "Bir Gantt şemasında iki process kutusu arasında kalan boş bölge neyi ifade eder?",
+     "options": ["Deadlock oluştuğunu", "CPU'nun o zaman aralığında boş kaldığını (idle — hazır iş olmadığını)",
+                 "İki işin aynı anda çalıştığını", "Belleğin dolduğunu"], "answer": 1,
+     "explain": "Slayt s.8: Kutunun başı CPU'ya giriş, sonu çıkış zamanıdır; kutular arasındaki boşluklar CPU'nun **idle (boş)** kaldığı zamanlardır."},
+    {"week": "c-h6", "q": "Aşağıdaki C kodu 3 işin FCFS bekleme sürelerini hesaplamaktadır. Çıktısı nedir?", "lang": "c",
+     "code": "int gelis[3] = {0, 2, 5};\nint burst[3] = {6, 3, 4};\nint t = 0, toplam_bek = 0;\nfor (int i = 0; i < 3; i++) {\n    int bek = t - gelis[i];\n    toplam_bek += bek;\n    t += burst[i];\n}\nprintf(\"%d %d\\n\", toplam_bek, t);",
+     "options": ["8 13", "6 13", "0 13", "13 8"], "answer": 0,
+     "explain": "`i=0`: `t=0, bek=0, t=6` · `i=1`: `bek=6−2=4, t=9` · `i=2`: `bek=9−5=4, t=13`. Toplam bekleme = `0+4+4 = 8`, bitiş zamanı = `13`.",
+     "run": c_prog('int gelis[3] = {0, 2, 5};\nint burst[3] = {6, 3, 4};\nint t = 0, toplam_bek = 0;\nfor (int i = 0; i < 3; i++) {\n    int bek = t - gelis[i];\n    toplam_bek += bek;\n    t += burst[i];\n}\nprintf("%d %d\\n", toplam_bek, t);'),
+     "expect": "8 13"},
 ]
