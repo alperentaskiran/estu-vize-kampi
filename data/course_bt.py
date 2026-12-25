@@ -2,6 +2,7 @@
 
 Kaynaklar: 1.hafta.pdf, 2.hafta.pdf, 3.hafta.pdf, 4.hafta-ag.pdf, 5.Hafta-html.pdf (4.hafta 159 sayfa, görüntü tabanlı;
 slaytlar görsel olarak okunup aktarıldı).
+Final dönemi eklemeleri: 8.Hafta-word.pdf, 9.hafta-excel.pdf, İLERİ_EXCEL_GELİŞTİRME_VE_UYUM_EĞİTİMİ_NOTLARI.pdf, 12.hafta.pdf.
 """
 
 COURSE = {
@@ -11,7 +12,8 @@ COURSE = {
     "icon": "🖥️",
     "color": "#38bdf8",
     "teacher": "Öğr. Gör. Erkut BÖLÜKBAŞ",
-    "sources": ["1.hafta.pdf", "2.hafta.pdf", "3.hafta.pdf", "4.hafta-ag.pdf", "5.Hafta-html.pdf"],
+    "sources": ["1.hafta.pdf", "2.hafta.pdf", "3.hafta.pdf", "4.hafta-ag.pdf", "5.Hafta-html.pdf",
+                "8.Hafta-word.pdf", "9.hafta-excel.pdf", "İLERİ_EXCEL_GELİŞTİRME_VE_UYUM_EĞİTİMİ_NOTLARI.pdf", "12.hafta.pdf"],
     "weeks": [
         {
             "id": "bt-h1",
@@ -569,6 +571,374 @@ Dikkat: yanlışlıkla **index.html.txt** olarak kaydedilirse tarayıcıda bekle
                        ("bt_html_colspan.jpg", "colspan=\"2\": başlık iki sütuna yayılır (s.59)")],
             "templates": [],
         },
+        {
+            "id": "bt-h8",
+            "title": "8. Hafta — MS Word 2016 (sekmeler, kısayollar, biçimlendirme, rapor hazırlama)",
+            "sources": ["8.Hafta-word.pdf"],
+            "summary": """
+**Microsoft Word** bir **kelime işlemci** programıdır; dosya uzantısı **.docx**. Dilekçe, mektup, rapor, tez, özgeçmiş, etiket, toplu mektup hazırlanır.
+
+**Sekmeler — hangi iş nerede?**
+
+| Sekme | Ne yapılır? |
+|---|---|
+| **Dosya** | Yeni, Aç, Kaydet, Yazdır, Dışa Aktar, **Seçenekler** |
+| **Giriş** | Pano, Yazı Tipi, Paragraf, Stiller, Düzenleme (Bul/Değiştir) |
+| **Ekle** | Kapak sayfası, tablo, resim, şekil, SmartArt, grafik, üst/alt bilgi, sayfa numarası, metin kutusu, WordArt, denklem, simge |
+| **Tasarım** | Temalar, renkler, filigran, sayfa rengi, sayfa kenarlığı |
+| **Sayfa Düzeni** | Kenar boşlukları, yönlendirme, boyut, sütunlar, girinti/aralık, nesne hizalama |
+| **Başvurular** | İçindekiler tablosu, dipnot, alıntı ve kaynakça, resim yazısı, dizin |
+| **Postalar** | Zarf, etiket, **adres mektup birleştirme** |
+| **Gözden Geçir** | Yazım ve dilbilgisi, çeviri, açıklama, **değişiklikleri izle**, karşılaştır, koruma |
+| **Görünüm** | Belge görünümleri, cetvel, kılavuz çizgileri, yakınlaştır, pencereler, **makrolar** |
+
+**Temel kavramlar:** **Karakter** harf, rakam, noktalama, özel karakter ve **boşluk**tur. **Kelime** iki boşluk arasında kalan karakterlerdir.
+**Paragraf** **iki Enter arasında kalan her şeydir**; satır sonunda Enter'a basılmaz, Word kendiliğinden alt satıra geçer.
+
+**Kaydet / Farklı Kaydet:** ilk kayıtta **Kaydet**; adı, konumu veya **dosya türü** değişecekse **Farklı Kaydet**. Belge OneDrive'a da kaydedilebilir.
+
+**Metinde hareket:** Home/End → satır başı/sonu · **Ctrl+Home / Ctrl+End** → belgenin başı/sonu · Ctrl+Sağ/Sol → bir kelime · Ctrl+Yukarı → aktif paragrafın başı ·
+Ctrl+Aşağı → sonraki paragrafın başı · PageUp/PageDown → bir sayfa.
+
+**Fareyle seçim:** çift tık → **kelime** · satır başına tek tık → **satır** · **Ctrl** basılıyken cümleye tık → **cümle** · üç tık → **paragraf** · Ctrl+A → tüm belge.
+**Klavyeyle seçim:** Shift + yön tuşları; satır başındayken Shift+End, satır sonundayken Shift+Home.
+
+**Silme:** **Backspace** imlecin **solundaki**, **Delete** **sağındaki** karakteri siler.
+**Kes** taşır, **Kopyala** çoğaltır. **Geri Al** Ctrl+Z, **Yeniden/Yinele** Ctrl+Y.
+
+**Listeler:** sırasız öğeler → **madde işaretli** · sıralı öğeler → **numaralı** · alt liste → **Girintiyi Artır / Azalt** (Giriş – Paragraf).
+**Biçim Boyacısı** (Giriş – **Pano**): bir metnin biçimini başka metne aktarır. **Birden fazla yere uygulamak için çift tıkla**, bitirmek için **ESC**.
+
+**Ekle sekmesi:** Dosyadan resim · **Çevrimiçi Resimler** (Bing araması) · Şekil · **SmartArt** (bilgiyi görsel ifade eder) · **WordArt** (süslü yazı) ·
+Metin kutusu · Simge (klavyede olmayan karakter) · Tablo. Nesne seçilince **sekmelerin en sağında** ilgili araç sekmesi (Biçim, Tasarım, Düzen) açılır.
+**Üst bilgi / alt bilgi** kenar boşluklarında yer alır ve **tüm sayfalarda aynen** görünür.
+**Filigran**, metnin **arkasına** yerleştirilen metin veya resimdir.
+
+> ⚠️ Slaytlar filigran, sayfa rengi ve kenarlığı bir yerde **Tasarım** sekmesinde, adımlarda ise "Sayfa Düzeni" altında gösterir. Word 2016'da yeri **Tasarım – Sayfa Arka Planı**'dır.
+
+**Sayfa Düzeni:** varsayılan yön **dikey**. Kenar Boşlukları · Yönlendirme (dikey/yatay) · Boyut · Sütunlar (tüm belge veya sadece seçili bölge; araya çizgi konabilir).
+
+**Denetleme (Gözden Geçir):** yazım ve dilbilgisi kısayolu **F7** · **Yoksay** geçer, **Ekle** kelimeyi Word sözlüğüne ekler, **Tümünü Değiştir** bütün belgede düzeltir ·
+**Sözcük Sayısı** karakter, sözcük, paragraf, satır ve sayfa sayısını gösterir · Eş Anlamlılar · Açıklama ekleme · **Değişiklikleri İzle** (değişiklikler kırmızı gösterilir).
+
+**5 belge görünümü:** **Sayfa Düzeni** (varsayılan, yazıcı çıktısı gibi) · **Okuma Modu** · **Web Düzeni** · **Anahat** · **Taslak** (yalnız metin).
+**Pencere grubu:** Yeni Pencere · Tümünü Yerleştir · **Böl** (aynı belgenin iki bölümü) · **Yan Yana Görüntüle** · Zaman Uyumlu Kaydırma · Pencere Konumunu Sıfırla · Pencerelerde Geçiş Yap.
+
+**İçindekiler tablosu nasıl yapılır?**
+1. Başlıklara düzey ver: Giriş – **Stiller** → Başlık 1, Başlık 2, Başlık 3
+2. Numaralandır: Giriş – Paragraf → **Çok Düzeyli Liste** (1., 1.1., 1.1.1.)
+3. **Başvurular – İçindekiler Tablosu** → hazır biçim veya Özel İçindekiler Tablosu
+4. Belge değişince **Tabloyu Güncelleştir**
+
+**Dipnot:** Başvurular – Dipnotlar; numara metnin sağ üstünde, not sayfanın altında. **Resim Yazısı** ile etiketlenen nesnelerden **Şekiller Tablosu** oluşturulur.
+""",
+            "concepts": [
+                ("Kelime işlemci", "Metin yazma ve biçimlendirme programı; Word'ün uzantısı .docx."),
+                ("Paragraf", "İki Enter arasında kalan her şey."),
+                ("Biçim Boyacısı", "Biçimi kopyalar; çift tık → çoklu kullanım, ESC → çıkış."),
+                ("Filigran", "Belge metninin arkasındaki metin veya resim."),
+                ("Üst/alt bilgi", "Kenar boşluğunda, tüm sayfalarda aynen görünen alan."),
+                ("SmartArt / WordArt", "Bilgiyi görselleştiren grafik / süslü yazı."),
+                ("Çok Düzeyli Liste", "Başlıkları 1., 1.1., 1.1.1. diye numaralar."),
+                ("Değişiklikleri İzle", "Belgedeki düzeltmeleri işaretleyerek gösterir (Gözden Geçir)."),
+                ("Makro", "Sık yapılan işlemleri otomatikleştirir (Görünüm sekmesi)."),
+            ],
+            "must": [
+                "Uzantı .docx; hangi komut hangi sekmede",
+                "Ctrl+N yeni, Ctrl+O aç, Ctrl+S kaydet, Ctrl+F4 kapat, Ctrl+F bul, F7 dilbilgisi",
+                "Ctrl+C kopyala, Ctrl+X kes, Ctrl+V yapıştır, Ctrl+Z geri al, Ctrl+Y yeniden, Ctrl+A tümünü seç",
+                "Backspace solu, Delete sağı siler",
+                "Çift tık kelime, üç tık paragraf, Ctrl+tık cümle seçer",
+                "Biçim Boyacısı'na çift tık: birden fazla yere uygula, ESC ile çık",
+                "İçindekiler: önce başlık stilleri, sonra Başvurular sekmesi, değişince Tabloyu Güncelleştir",
+                "5 görünüm: Sayfa Düzeni (varsayılan), Okuma Modu, Web Düzeni, Anahat, Taslak",
+                "Ad veya tür değişecekse Farklı Kaydet",
+            ],
+            "cheat": [
+                {"title": "Word kısayolları", "columns": ["Kısayol", "İşlev"], "rows": [
+                    ["Ctrl+N / Ctrl+O", "Yeni belge / Belge aç"], ["Ctrl+S / Ctrl+F4", "Kaydet / Belgeyi kapat"],
+                    ["Ctrl+C / X / V", "Kopyala / Kes / Yapıştır"], ["Ctrl+Z / Ctrl+Y", "Geri al / Yeniden"],
+                    ["Ctrl+A / Ctrl+F", "Tümünü seç / Bul"], ["Ctrl+Home / Ctrl+End", "Belgenin başı / sonu"],
+                    ["Home / End", "Satır başı / sonu"], ["F7", "Yazım ve dilbilgisi denetimi"]]},
+                {"title": "Fareyle seçim", "columns": ["Seçilecek", "Hareket"], "rows": [
+                    ["Kelime", "Çift tık"], ["Satır", "Satırın başına tek tık"], ["Cümle", "Ctrl + tek tık"], ["Paragraf", "Üç tık"]]},
+                {"title": "Hangi sekme?", "columns": ["İş", "Sekme"], "rows": [
+                    ["İçindekiler, dipnot, resim yazısı", "Başvurular"], ["Zarf, etiket, mektup birleştirme", "Postalar"],
+                    ["Yazım denetimi, açıklama, değişiklik izleme", "Gözden Geçir"], ["Makro, görünüm, pencere bölme", "Görünüm"],
+                    ["Kenar boşluğu, yönlendirme, sütun", "Sayfa Düzeni"], ["Tablo, resim, sayfa numarası", "Ekle"]]},
+            ],
+            "images": [("bt_word_pencere.jpg", "Word 2016 penceresi ve bölümleri (8.Hafta-word s.5)")],
+            "templates": [],
+        },
+        {
+            "id": "bt-h9",
+            "title": "9. Hafta — MS Excel 2016 (hücreler, temel formüller, grafik, sıralama, filtreleme)",
+            "sources": ["9.hafta-excel.pdf"],
+            "summary": """
+**Microsoft Excel** bir **tablo işlemci** programıdır; dosya uzantısı **.xlsx**. Veriyi tablo ve liste hâlinde tutar, hesaplar ve analiz eder.
+
+**Temel kavramlar**
+* **Çalışma Kitabı** = Excel dosyasının kendisi · **Çalışma Sayfası** = kitabın içindeki sayfalar
+* **Sütunlar harfle**, **satırlar rakamla** adlandırılır; kesiştikleri kutucuk **hücre**dir
+* **Hücre adresi = sütun harfi + satır numarası** (H7). Hücre metin, sayı veya formül içerebilir
+
+**Sekmeler:** Dosya · Giriş (Pano, Yazı Tipi, Hizalama, Sayı, Stiller, Hücreler, Düzenleme) · **Ekle** (tablo, resim, grafik) · **Sayfa Düzeni** (sayfa ve yazdırma ayarları) ·
+**Formüller** (İşlev Kitaplığı, Tanımlı Adlar, Formül Denetleme, Hesaplama) · **Veri** (dış veri, sırala/filtrele, doğrulama, hedef ara, alt toplam) ·
+**Gözden Geçir** (yazım, açıklama, koruma) · **Görünüm** (görünümler, pencere, makrolar). **Göster** kutucuğu, yerini unuttuğun komutu yazarak bulmanı sağlar.
+
+**Çalışma sayfası işlemleri** (sayfa sekmesine **sağ tık** veya Giriş – Hücreler): Ekle · **Yeniden Adlandır** (sekmeye **çift tık** da olur) · Sil · Gizle/Göster · Taşı veya Kopyala · Sekme Rengi.
+⚠️ **Sayfa silmenin geri dönüşü yoktur**; sayfada veri varsa Excel önce uyarır.
+
+> Slaytta çalışma kitabının varsayılan olarak **üç** sayfa içerdiği yazar. Bu eski sürümlerin davranışıdır; Excel 2016 varsayılan kurulumda **bir** sayfayla açılır (aynı PDF'in 4. sayfasındaki ekran görüntüsünde de yalnız "Sayfa1" var). Sınavda slayttaki ifade sorulabilir.
+
+**Hücrelerde hareket:** Tab → sağa · Enter → aşağı · **Ctrl+Home → A1** · **Ctrl+End → veri içeren son hücre** · **F5 → istenen hücreye git**.
+**Seçim:** satır numarasına tık → tüm satır · sütun harfine tık → tüm sütun · köşeye tık → tüm sayfa · Ctrl+Shift+Aşağı → sütunda verinin sonuna kadar.
+**Delete** seçili hücrelerin **içeriğini** temizler; biçimi de silmek için Giriş – Düzenleme – **Temizle**.
+
+**Satır / sütun:** Ekle ve Sil Giriş – **Hücreler** grubunda. Boyutu elle girebilir, sınırdan sürükleyebilir veya **sınıra çift tıklayarak en uygun genişliği** verebilirsin.
+Gizli sütunu geri getirmek için **iki yanındaki sütunları seç** → sağ tık → **Göster**.
+
+**Formüller:** **Tüm formüller `=` ile başlar.** İki nokta `:` **aralık**, noktalı virgül `;` **ayrı ayrı hücreler** demektir.
+
+| İşlev | Örnek | Ne yapar? |
+|---|---|---|
+| TOPLA | `=TOPLA(A1:A100)` · `=TOPLA(A1;B5;F11)` | Aralığı / yalnız sayılan üç hücreyi toplar |
+| ORTALAMA | `=ORTALAMA(B1:B10)` | Ortalama |
+| MAK / MİN | `=MAK(C1:C100)` · `=MİN(D1:D100)` | En büyük / en küçük |
+| BUGÜN | `=BUGÜN()` | Yalnız **tarih** (parantez içi boş) |
+| ŞİMDİ | `=ŞİMDİ()` | **Tarih ve saat** (parantez içi boş) |
+| EĞER | `=EĞER(B2>=50;"Geçti";"Kaldı")` | Sınama; doğruysa değer; yanlışsa değer |
+
+**Uygulama (oyun satış tablosu):** Toplam Gelir `=B2*C2` · Toplam Satış `=TOPLA(B2:B6)` → 6.050 · Ortalama Puan `=ORTALAMA(E2:E6)` → 81,6 ·
+En Yüksek `=MAK(B2:B6)` → 2.100 · En Düşük `=MİN(B2:B6)` → 400 · Oyun Sayısı `=SAY(B2:B6)` → 5 (SAY yalnız **sayı** içeren hücreleri sayar).
+Durum, **iç içe EĞER** ile: `=EĞER(E2>=85;"Başarılı";EĞER(E2>=70;"Orta";"Geliştirilmeli"))`
+
+> ⚠️ Slayttaki tabloda City Builder'ın puanı **84** ve durumu "Başarılı" yazılmış. Verilen formüle göre 84 ≥ 85 yanlış, 84 ≥ 70 doğru olduğundan sonuç **"Orta"** olmalıdır.
+
+**Grafik:** başlıklarla birlikte veriyi seç → **Ekle – Grafikler**. Tür değiştirmek: Grafik Araçları – **Tasarım** – Grafik Türünü Değiştir.
+**Sütun grafiği** kategorileri **karşılaştırır**; **çizgi grafiği** **zaman içindeki değişimi** gösterir.
+
+**Sıralama** (Giriş – Düzenleme – Sırala ve Filtre Uygula): artan A→Z, azalan Z→A, birden çok sütuna göre **Özel Sıralama**.
+**Filtreleme:** ölçüte uyan kayıtlar görünür, uymayanlar **gizlenir (silinmez)**.
+
+**Otomatik doldurma** (hücrenin sağ alt köşesinde imleç **ince siyah artı** olunca sürükle):
+* **Sabit:** **tek** hücreyi sürükle → aynı veri kopyalanır
+* **Sıralı:** ilk **iki** hücreyi doldur, ikisini seç, sürükle → seri devam eder (1, 2 → 3, 4, 5…)
+""",
+            "concepts": [
+                ("Çalışma kitabı / sayfası", "Excel dosyası / dosyanın içindeki sayfa."),
+                ("Hücre adresi", "Sütun harfi + satır numarası, örn. H7."),
+                ("Formül", "Daima = ile başlar."),
+                (": ve ;", "A1:A10 aralık; A1;A10 yalnız iki hücre."),
+                ("BUGÜN / ŞİMDİ", "Yalnız tarih / tarih + saat."),
+                ("EĞER", "Mantıksal sınama; doğruysa; yanlışsa."),
+                ("Filtre", "Ölçüte uymayan satırları gizler, silmez."),
+                ("Özel Sıralama", "Birden çok sütuna göre sıralar."),
+                ("Doldurma tutamacı", "Hücrenin sağ alt köşesi; ince siyah artı ile sürüklenir."),
+            ],
+            "must": [
+                "Uzantı .xlsx; dosya = çalışma kitabı, içindeki = çalışma sayfası",
+                "Sütun harf, satır rakam; hücre adresi önce harf sonra rakam",
+                "Bütün formüller = ile başlar",
+                "A1:A5 aralık (5 hücre), A1;A5 iki hücre",
+                "BUGÜN() tarih, ŞİMDİ() tarih + saat; parantez içi boş",
+                "EĞER'in 3 bölümü ve iç içe EĞER",
+                "Çalışma sayfası silme geri alınamaz",
+                "Filtreleme gizler, silmez",
+                "Tek hücre sürükle = kopya; iki hücre seçip sürükle = seri",
+                "Sütun grafiği karşılaştırma, çizgi grafiği zaman içindeki değişim",
+            ],
+            "cheat": [
+                {"title": "Temel formüller", "columns": ["Formül", "Sonuç"], "rows": [
+                    ["=TOPLA(B2:B6)", "Aralığın toplamı"], ["=ORTALAMA(E2:E6)", "Aralığın ortalaması"], ["=MAK(B2:B6) / =MİN(B2:B6)", "En büyük / en küçük"],
+                    ["=SAY(B2:B6)", "Sayı içeren hücre adedi"], ["=BUGÜN() / =ŞİMDİ()", "Tarih / tarih ve saat"],
+                    ["=EĞER(sınama;doğruysa;yanlışsa)", "Koşula göre iki sonuçtan biri"]]},
+                {"title": "Klavye ile hareket", "columns": ["Tuş", "Nereye?"], "rows": [
+                    ["Tab / Enter", "Sağa / aşağı"], ["Ctrl+Home", "A1 hücresi"], ["Ctrl+End", "Veri içeren son hücre"],
+                    ["Ctrl+yön tuşu", "Satır veya sütunun başı/sonu"], ["F5", "İstenen hücreye git"]]},
+            ],
+            "images": [("bt_excel_pencere.jpg", "Excel 2016 penceresi ve bölümleri (9.hafta-excel s.4)"),
+                       ("bt_excel_uygulama.jpg", "Temel formüller uygulaması; City Builder satırındaki 'Başarılı' formüle göre 'Orta' olmalı (s.55)"),
+                       ("bt_excel_sutun_grafik.jpg", "Sütun grafiği: ürünleri karşılaştırma (s.62)"),
+                       ("bt_excel_cizgi_grafik.jpg", "Çizgi grafiği: zaman içindeki değişim (s.63)")],
+            "templates": [],
+        },
+        {
+            "id": "bt-h9b",
+            "title": "9. Hafta (Ek) — İleri Excel Fonksiyonları (koşullu, arama, metin ve veritabanı)",
+            "sources": ["İLERİ_EXCEL_GELİŞTİRME_VE_UYUM_EĞİTİMİ_NOTLARI.pdf"],
+            "summary": """
+**Metin fonksiyonları** (B2 = `ANKARA` olsun)
+
+| Formül | Sonuç | Açıklama |
+|---|---|---|
+| `=SOLDAN(B2;2)` | AN | Soldan 2 karakter |
+| `=SAĞDAN(B2;3)` | ARA | Sağdan 3 karakter |
+| `=PARÇAAL(B2;3;2)` | KA | **3. karakterden başla, 2 karakter al** |
+| `=UZUNLUK(B2)` | 6 | Karakter sayısı |
+| `=KÜÇÜKHARF(B2)` / `=BÜYÜKHARF(B2)` | ankara / ANKARA | Harf dönüşümü |
+| `=YAZIM.DÜZENİ(B2)` | Ankara | Baş harfleri büyütür |
+| `=BİRLEŞTİR(B2;A2)` | B2 ve A2 yan yana | Metin birleştirir |
+| `=METNEÇEVİR(B2;"GGGG")` | — | Hücre tarihse **haftanın gününü** yazar; `"000"` başa sıfır ekler |
+
+**Sayısal ve yuvarlama:** `=ÇARPIM(B2:B8)` · `=KÜÇÜK(B2:B8;2)` en küçük **2.** değer · `=BÜYÜK(B2:B8;3)` en büyük **3.** değer ·
+`=TAMSAYI(7,9)` → 7 · `=YUVARLA(3,14159;2)` → 3,14 · `=YUKARIYUVARLA(3,2;0)` → 4 · `=AŞAĞIYUVARLA(3,9;0)` → 3 ·
+`=BÖLÜM(17;5)` → **3** (kalan yok) · `=MOD(17;5)` → **2** (yalnız kalan) · `=TOPLA.ÇARPIM(B2:B8;C2:C8)` → B2·C2 + B3·C3 + …
+
+**Mantıksal:** `=VE(B2="KADIN";C2>50)` ikisi de doğruysa DOĞRU · `=YADA(...)` en az biri doğruysa DOĞRU ·
+`=EĞER(B2>50;"GEÇTİ";"KALDI")` → **50 için sonuç KALDI** (büyüktür, eşit değil!) · `=EĞERHATA(B2/C2;"İŞLEMDE HATA VAR")` hata çıkarsa mesajı yazar.
+
+**Sayma**
+
+| Formül | Neyi sayar? |
+|---|---|
+| `BAĞ_DEĞ_SAY` | **Sayı** içeren hücreler |
+| `BAĞ_DEĞ_DOLU_SAY` | **Dolu** hücreler (metin + sayı) |
+| `BOŞLUKSAY` | **Boş** hücreler |
+| `EĞERSAY` / `ÇOKEĞERSAY` | Bir / birden çok koşula uyanlar |
+
+**Tek koşul mu, çok koşul mu?** Örnek: *kadınların maaş toplamı* tek koşul (ETOPLA); *evli kadınların maaş toplamı* iki koşul (ÇOKETOPLA).
+
+| İş | Tek koşul | Çok koşul |
+|---|---|---|
+| Say | `EĞERSAY(nerede; ne)` | `ÇOKEĞERSAY(nerede; ne; nerede; ne…)` |
+| Topla | `ETOPLA(nerede; ne; neyi topla)` | `ÇOKETOPLA(neyi topla; nerede; ne; …)` |
+| Ortalama | `EĞERORTALAMA(nerede; ne; neyin ort.)` | `ÇOKEĞERORTALAMA(neyin ort.; nerede; ne; …)` |
+| En büyük/küçük | — | `ÇOKEĞERMAK` / `ÇOKEĞERMİN(neyin; nerede; ne)` |
+
+🔑 **En çok düşülen tuzak:** toplanacak aralık **ETOPLA'da en sonda, ÇOKETOPLA'da en baştadır.**
+
+**Arama:** `=DÜŞEYARA("KADIN";A1:F8;4;YANLIŞ)` değeri tablonun **ilk sütununda** arar, aynı satırın **4. sütununu** getirir ·
+`=YATAYARA(...;5;YANLIŞ)` **ilk satırda** arar, **5. satırı** getirir · son parametre **YANLIŞ = tam eşleşme** ·
+`=KAÇINCI("KADIN";B2:B8;0)` değerin **sırasını** verir (0 = tam eşleşme) · `=İNDİS(A1:F8;4;5)` 4. satır, 5. sütundaki değeri verir.
+
+**Veritabanı fonksiyonları:** hepsinin yapısı **(veritabanı; alan; ölçüt)**.
+* **Veritabanı:** tablo **başlıklarıyla birlikte** seçilir
+* **Alan:** başlığın hücresi (C1), tırnak içinde adı ("MAAŞ") veya **sütun numarası** (3) olabilir
+* **Ölçüt:** başlığıyla birlikte seçilir (K1:K2); başlık tablodakiyle **birebir aynı** olmalıdır
+
+`VSEÇTOPLA` toplam · `VSEÇORT` ortalama · `VSEÇMAK` / `VSEÇMİN` en büyük / en küçük · `VSEÇSAY` sayı içerenler · `VSEÇSAYDOLU` dolu hücreler.
+Örnek: kadın personelin maaş toplamı → `=VSEÇTOPLA(A1:H10;C1;K1:K2)`
+
+> ⚠️ **Nottaki yazım hataları:** VSEÇTOPLA satırında formül yanlışlıkla `=VSEÇORT(...)` yazılmış, doğrusu `=VSEÇTOPLA(...)`.
+> YATAYARA örneğinde formül 5. satırı getirirken açıklamada "4. satır" deniyor. İNDİS örneğinde tablo A1:F8 iken açıklamada "B2'den B8'e" yazıyor.
+""",
+            "concepts": [
+                ("PARÇAAL", "(metin; başlangıç; adet) — ortadan karakter alır."),
+                ("BÖLÜM / MOD", "Bölümü verir / kalanı verir."),
+                ("ETOPLA", "(nerede; ne; neyi topla) — tek koşul."),
+                ("ÇOKETOPLA", "(neyi topla; nerede; ne; …) — çok koşul, toplanan başta."),
+                ("DÜŞEYARA", "İlk sütunda arar, istenen sütunu getirir; YANLIŞ = tam eşleşme."),
+                ("KAÇINCI / İNDİS", "Değerin sırası / konumdaki değer."),
+                ("EĞERHATA", "Formül hata verirse gösterilecek değeri belirler."),
+                ("VSEÇ… ailesi", "(veritabanı; alan; ölçüt); başlıklar seçime dahildir."),
+                ("BAĞ_DEĞ_SAY / DOLU_SAY", "Yalnız sayılar / tüm dolu hücreler."),
+            ],
+            "must": [
+                "ETOPLA'da toplanacak aralık sonda, ÇOKETOPLA'da başta",
+                "Tek koşul: EĞERSAY, ETOPLA, EĞERORTALAMA; çok koşul: ÇOK… ile başlayanlar",
+                "DÜŞEYARA ilk sütunda, YATAYARA ilk satırda arar; YANLIŞ tam eşleşme",
+                "PARÇAAL(B2;3;2): 3. karakterden itibaren 2 karakter",
+                "MOD kalan, BÖLÜM bölüm verir",
+                "BAĞ_DEĞ_SAY sayı, BAĞ_DEĞ_DOLU_SAY dolu, BOŞLUKSAY boş hücre sayar",
+                "VE: hepsi doğru; YADA: en az biri doğru",
+                "Veritabanı fonksiyonları: (veritabanı; alan; ölçüt), başlıklarla birlikte",
+                "EĞER(B2>50;…): 50 koşulu sağlamaz → KALDI",
+            ],
+            "cheat": [
+                {"title": "Koşullu fonksiyonların sırası", "columns": ["Fonksiyon", "Parametre sırası"], "rows": [
+                    ["EĞERSAY", "nerede; ne"], ["ETOPLA", "nerede; ne; neyi topla"], ["EĞERORTALAMA", "nerede; ne; neyin ortalaması"],
+                    ["ÇOKEĞERSAY", "nerede; ne; nerede; ne…"], ["ÇOKETOPLA", "neyi topla; nerede; ne…"], ["ÇOKEĞERORTALAMA", "neyin ortalaması; nerede; ne…"]]},
+                {"title": "Arama fonksiyonları", "columns": ["Fonksiyon", "Ne verir?"], "rows": [
+                    ["DÜŞEYARA", "Eşleşen satırın istenen sütunu"], ["YATAYARA", "Eşleşen sütunun istenen satırı"],
+                    ["KAÇINCI", "Değerin sıra numarası"], ["İNDİS", "Satır ve sütun numarası verilen hücre"]]},
+            ],
+            "images": [],
+            "templates": [],
+        },
+        {
+            "id": "bt-h12",
+            "title": "12. Hafta — Sayı Sistemleri ve Mantık Kapıları",
+            "sources": ["12.hafta.pdf"],
+            "summary": """
+**Dönüşüm yöntemleri**
+
+| Dönüşüm | Yöntem | Slayt örnekleri |
+|---|---|---|
+| 10 → 2 | 2'ye böl, kalanları **tersten** oku | 19 = 10011₂ · 35 = 100011₂ · 84 = 1010100₂ |
+| 10 → 8 | 8'e böl, kalanları tersten oku | 50 = 62₈ · 125 = 175₈ |
+| 10 → 16 | 16'ya böl, kalanları tersten oku | 78 = 4E₁₆ · 254 = FE₁₆ |
+| 2 → 10 | Basamak değerleriyle çarp, topla | 1101₂ = 13 · 101011₂ = 43 · 11100₂ = 28 |
+| 2 → 8 | **Sağdan 3'lü** grupla | 111010₂ = 72₈ · 110101011₂ = 653₈ |
+| 2 → 16 | **Sağdan 4'lü** grupla | 10101111₂ = AF₁₆ · 11000101₂ = C5₁₆ |
+| 8 → 10 / 16 → 10 | 8'in / 16'nın kuvvetleriyle çarp | 157₈ = 111 · 73₈ = 59 · 2A₁₆ = 42 · 7F₁₆ = 127 |
+| 8 → 2 / 16 → 2 | Her basamağı 3 / 4 bit yaz | 157₈ = 001101111₂ · 3B₁₆ = 00111011₂ · A9₁₆ = 10101001₂ |
+| 8 ↔ 16 | **Önce ikiliye çevir**, sonra yeniden grupla | 4F₁₆ = 117₈ · A9₁₆ = 251₈ |
+
+**Hex harfleri:** A=10, B=11, C=12, D=13, E=14, F=15.
+
+> ⚠️ **Slaytta iki sonuç hatalı; doğrularını öğren:**
+> * **157₈ → 16'lık:** slaytta 1B7₁₆ yazıyor. Doğrusu 157₈ = 001101111₂ → sağdan 4'lü: 0000 0110 1111 → **6F₁₆**. Sağlama: 6·16 + 15 = 111 ve 157₈ = 111 ✔ (1B7₁₆ ise 439 eder.)
+> * **73₈ → 16'lık:** slaytta 7B₁₆ yazıyor. Doğrusu 73₈ = 111011₂ → 0011 1011 → **3B₁₆**. Sağlama: 3·16 + 11 = 59 ve 73₈ = 59 ✔ (7B₁₆ ise 123 eder.)
+>
+> Hatanın nedeni gruplamaya **soldan** başlamak. Gruplama daima **sağdan** yapılır, eksik kalan en sol gruba sıfır eklenir.
+
+**Mantık kapıları:** 0 ve 1 girişlerine göre çıktı üreten yapılardır (1 = Doğru, 0 = Yanlış). İşlemciler, bellekler ve sensör sistemleri bu kapılardan oluşur.
+Kullanıldığı yerler: **ALU**, karar/kontrol devreleri, şifreleme, programlamadaki koşullar, robotik, oyun motorları.
+**Temel üçlü:** AND, OR, NOT.
+
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+* **AND (VE):** ikisi de 1 ise 1. *Sınıfa girmek için hem öğrenci kartı hem kimlik.*
+* **OR (VEYA):** en az biri 1 ise 1. *Okula otobüs veya metro.*
+* **NOT (DEĞİL):** **tek girişli**, tersini alır.
+* **NAND:** AND'in tersi; yalnız 1-1'de 0. · **NOR:** OR'un tersi; yalnız 0-0'da 1.
+* **NAND ve NOR evrensel kapıdır:** tek başlarına diğer bütün kapıları kurabilirler.
+* **XOR (özel veya):** girişler **farklıysa** 1. *Aynı lambayı kontrol eden iki anahtar.* · **XNOR (eşitlik):** girişler **aynıysa** 1.
+
+**Karma ifadeler** (önce parantez içi, sonra NOT, AND, OR):
+* (A OR B) AND NOT C, A=1 B=0 C=1 → 1 AND 0 = **0**
+* (A XOR B) OR (A AND C), A=1 B=1 C=0 → 0 OR 0 = **0**
+* NOT(A AND B) OR C, A=0 B=1 C=1 → 1 OR 1 = **1**
+* (A OR C) AND (B XOR C), A=0 B=1 C=1 → 1 AND 0 = **0**
+* NOT(A AND (B OR C)), A=1 B=0 C=1 → NOT 1 = **0**
+* (A XOR B) OR (NOT C AND B), A=0 B=1 C=0 → 1 OR 1 = **1**
+""",
+            "concepts": [
+                ("Kalanları tersten okuma", "10'luktan dönüşümde son kalan en soldaki basamaktır."),
+                ("3'lü / 4'lü gruplama", "2→8 için 3 bit, 2→16 için 4 bit; sağdan başlanır."),
+                ("Hex A–F", "10–15 değerleri."),
+                ("AND / OR", "İkisi de 1 / en az biri 1."),
+                ("XOR / XNOR", "Girişler farklı / aynı ise 1."),
+                ("NAND / NOR", "AND'in / OR'un tersi; evrensel kapılar."),
+                ("NOT", "Tek girişli, tersleyici kapı."),
+                ("Doğruluk tablosu", "Bütün giriş kombinasyonları için çıktıyı gösterir (n giriş → 2ⁿ satır)."),
+            ],
+            "must": [
+                "10'luktan dönüşümde kalanlar tersten okunur",
+                "2→8 üçlü, 2→16 dörtlü grup; daima sağdan başla",
+                "8↔16 dönüşümünde ikiliden geç",
+                "157₈ = 6F₁₆ ve 73₈ = 3B₁₆ (slaytta hatalı yazılmış)",
+                "NAND yalnız 1-1'de 0; NOR yalnız 0-0'da 1",
+                "NAND ve NOR evrensel kapıdır",
+                "XOR farklıysa 1, XNOR aynıysa 1",
+                "Karma ifadede önce parantez, sonra NOT, AND, OR",
+            ],
+            "cheat": [
+                {"title": "Kapıların kısa kuralı", "columns": ["Kapı", "Çıktı ne zaman 1?"], "rows": [
+                    ["AND", "İki giriş de 1"], ["OR", "En az bir giriş 1"], ["NOT", "Giriş 0"], ["NAND", "Girişlerden en az biri 0"],
+                    ["NOR", "İki giriş de 0"], ["XOR", "Girişler farklı"], ["XNOR", "Girişler aynı"]]},
+                {"title": "4 bit ↔ hex", "columns": ["İkili", "Hex", "İkili", "Hex"], "rows": [
+                    ["1000", "8", "1100", "C"], ["1001", "9", "1101", "D"], ["1010", "A", "1110", "E"], ["1011", "B", "1111", "F"]]},
+            ],
+            "images": [("bt_mantik_kapilari.jpg", "Mantık kapılarının sembolleri (12.hafta s.75–87)")],
+            "templates": [],
+        },
     ],
     "flashcards": [
         ("Veri mi, enformasyon mu? 'Ortalama 70,8; en yüksek 92'", "Enformasyon — işlenmiş, bağlama oturtulmuş veri."),
@@ -619,188 +989,203 @@ Dikkat: yanlışlıkla **index.html.txt** olarak kaydedilirse tarayıcıda bekle
         ("placeholder ile value farkı?", "placeholder sadece ipucu; value gerçek başlangıç değeri."),
         ("Radio butonlarında tek seçim şartı?", "Aynı gruptakilerin name değeri aynı olmalı."),
         ("GET ile POST farkı?", "GET veriyi URL sorgusuna ekler; POST HTTP isteğinin gövdesinde gönderir."),
+        ("Word ve Excel dosya uzantıları?", "Word .docx, Excel .xlsx."),
+        ("Word'de yazım/dilbilgisi denetimi kısayolu?", "F7."),
+        ("Biçim Boyacısı birden çok yere nasıl uygulanır?", "Fırçaya çift tıklanır; bitince ESC."),
+        ("Backspace ile Delete farkı?", "Backspace imlecin solunu, Delete sağını siler."),
+        ("İçindekiler tablosunun ön şartı?", "Başlıklara stil/düzey vermek (Başlık 1, 2, 3)."),
+        ("Ctrl+Z ve Ctrl+Y?", "Geri al ve yeniden/yinele."),
+        ("Word'ün varsayılan görünümü?", "Sayfa Düzeni."),
+        ("Excel formülleri hangi işaretle başlar?", "= (eşittir)."),
+        ("A1:A5 ile A1;A5 farkı?", "İlki A1'den A5'e aralık, ikincisi yalnız iki hücre."),
+        ("BUGÜN() ile ŞİMDİ() farkı?", "BUGÜN tarih, ŞİMDİ tarih + saat verir."),
+        ("Excel'de seri doldurma nasıl yapılır?", "İlk iki hücre doldurulup birlikte seçilir ve sürüklenir."),
+        ("ETOPLA ile ÇOKETOPLA parametre farkı?", "Toplanacak aralık ETOPLA'da sonda, ÇOKETOPLA'da baştadır."),
+        ("DÜŞEYARA'da YANLIŞ ne demek?", "Tam eşleşme ara."),
+        ("PARÇAAL(\"ANKARA\";3;2)?", "KA."),
+        ("MOD(17;5) ve BÖLÜM(17;5)?", "2 ve 3."),
+        ("Veritabanı fonksiyonlarının yapısı?", "(veritabanı; alan; ölçüt), başlıklarla birlikte."),
+        ("Evrensel kapılar?", "NAND ve NOR."),
+        ("XOR ne zaman 1 verir?", "Girişler farklı olduğunda."),
+        ("157₈ onaltılıkta kaçtır?", "6F₁₆ (= 111)."),
+        ("2'likten 8'liğe ve 16'lığa gruplama?", "Sağdan 3'lü ve 4'lü."),
     ],
 }
 
 QUESTIONS = [
     {"week": "bt-h1", "q": "Bir sınavdan elde edilen '45, 60, 72, 85, 92' puanları için 'Bu beş öğrencinin not ortalaması 70,8'dir' ifadesi hangi kavrama örnektir?",
-     "options": ["Veri", "Enformasyon", "Bilgi", "Bilgelik"], "answer": 1,
+     "options": ["Enformasyon", "Veri", "Bilgi", "Bilgelik"], "answer": 0,
      "explain": "Ham puanlar veridir. Veriler işlenip özetlenerek bağlama oturtulduğunda (ortalama, en yüksek, en düşük) **enformasyon** olur. 'Genel başarı orta, konu tekrarı gerekebilir' gibi yorum ise bilgidir."},
-    {"week": "bt-h1", "q": "Felsefede 'bilgi' genellikle nasıl tanımlanır?",
-     "options": ["İşlenmemiş ham gerçek", "Haklı çıkarılmış doğru inanç", "Bağlama oturtulmuş veri", "Toplumdan bağımsız nesnel gerçek"], "answer": 1,
-     "explain": "1. hafta slaytı: Bilgi, eğitim/deneyim/yorumla edinilen içeriktir; felsefede *haklı çıkarılmış doğru inanç* olarak tanımlanır."},
-    {"week": "bt-h1", "q": "Babbage'ın Analytical Engine (1837) tasarımında 'Mill' bileşeni bugünkü hangi birime karşılık gelir?",
-     "options": ["RAM", "Sabit disk", "CPU (işlem birimi)", "Ekran kartı"], "answer": 2,
-     "explain": "Store = hafıza, **Mill = sayısal işlemleri yapan işlem birimi (bugünkü CPU)**, delikli kartlar = giriş, basılı kâğıt = çıktı."},
-    {"week": "bt-h1", "q": "Tarihteki ilk bilgisayar programı kabul edilen Bernoulli sayıları algoritmasını kim yazmıştır?",
-     "options": ["Charles Babbage", "Ada Lovelace", "Alan Turing", "Herman Hollerith"], "answer": 1,
-     "explain": "Ada Lovelace 1842'de Menabrea'nın notlarına Bernoulli sayılarını hesaplayan algoritmayı ekledi; ilk programcı kabul edilir."},
-    {"week": "bt-h1", "q": "Herman Hollerith'in 1890 ABD nüfus sayımı için kurduğu Tabulating Machine Company hangi şirketin temelidir?",
-     "options": ["Intel", "Microsoft", "IBM", "Apple"], "answer": 2,
-     "explain": "Elektrikli delikli kart sistemi sayımı aylara indirdi; şirket zamanla **IBM**'e dönüştü."},
-    {"week": "bt-h1", "q": "Programlanabilirlik kavramının temelini oluşturan delikli kartlı dokuma tezgâhı kime aittir?",
-     "options": ["Joseph Jacquard (1801)", "Blaise Pascal (1642)", "Tommy Flowers (1943)", "Gutenberg (1450)"], "answer": 0,
-     "explain": "Jacquard tezgâhı her desen için delikli kart kullanıyordu; desenleri otomatik dokuma fikri programlanabilirliğin temelidir."},
-    {"week": "bt-h1", "q": "ENIAC ile ilgili aşağıdakilerden hangisi YANLIŞTIR?",
-     "options": ["Yaklaşık 18.000 vakum tüpü vardı", "İkili (binary) sistem kullanıyordu", "Programlama elle kablo takarak yapılıyordu", "Top mermisi hesapları için geliştirildi"], "answer": 1,
-     "explain": "ENIAC **onluk (desimal)** sistem kullanıyordu. İkili sistem kullanan Colossus'tu. Yeniden programlama = fiziksel yeniden kablolama."},
-    {"week": "bt-h1", "q": "Transistörlerin kullanılmaya başlandığı, COBOL/FORTRAN dillerinin ortaya çıktığı kuşak hangisidir?",
-     "options": ["1. kuşak", "2. kuşak", "3. kuşak", "4. kuşak"], "answer": 1,
-     "explain": "1: vakum tüpü · **2: transistör** (Assembly, COBOL, FORTRAN, ferrit çekirdek, IBM 1401) · 3: entegre devre · 4: mikroişlemci."},
-    {"week": "bt-h1", "q": "ARPANET'in UCLA–Stanford arasındaki ilk bağlantısında (29 Ekim 1969) karşı tarafa hangi metin ulaşabildi?",
-     "options": ["LOGIN", "LO", "QWERTYUIOP", "HELLO"], "answer": 1,
-     "explain": "'LOGIN' yazılırken sistem çöktü, sadece **'LO'** gitti. QWERTYUIOP ise Ray Tomlinson'ın ilk e-postasının içeriğidir (1971)."},
-    {"week": "bt-h1", "q": "World Wide Web'i CERN'de tasarlayan kişi kimdir?",
-     "options": ["Ray Tomlinson", "Tim Berners-Lee", "Vint Cerf", "Linus Torvalds"], "answer": 1,
-     "explain": "Tim Berners-Lee 1989'da CERN'de bilimsel makalelere erişimi kolaylaştırmak için WWW'yi tasarladı; ilk web sayfası 1991, info.cern.ch."},
-    {"week": "bt-h1", "q": "Bir doktorun hasta takip yazılımını hastane ağı üzerinden 'önceden belirlenmiş adımlarla' kullanması senaryosunda 'önceden belirlenmiş adımlar' hangi BT bileşenidir?",
-     "options": ["Donanım", "Yazılım", "İnsan (Humanware)", "Süreç (Process)"], "answer": 3,
-     "explain": "Süreç; iş akışları, otomasyon, güvenlik politikaları gibi adım ve kurallar dizisidir. 'Süreç olmadan BT karmaşa yaratır.'"},
+    {"week": "bt-h1", "q": "Hava durumunu tesadüfen doğru tahmin eden biri \"biliyordum\" diyor. Klasik felsefi tanıma göre bunun bilgi sayılması için eksik olan nedir?",
+     "options": ["Kişisel inanç", "Doğru olması", "Gerekçelendirme", "Ölçülebilirlik ve kesinlik"], "answer": 2,
+     "explain": "Klasik tanım: bilgi = **gerekçelendirilmiş (haklı çıkarılmış) doğru inanç**. Tahmin doğru, kişi buna inanıyor; ama dayanağı yok."},
+    {"week": "bt-h1", "q": "Babbage'ın Analytical Engine tasarımında sayılar \"Store\"da bekler, işlem için \"Mill\"e taşınırdı. Bugünkü bir bilgisayarda bu ikili sırasıyla neye karşılık gelir?",
+     "options": ["CPU ve bellek", "Disk ve ekran kartı", "Klavye ve bellek", "Bellek ve CPU"], "answer": 3,
+     "explain": "**Store** bellek, **Mill** ise işlem birimidir (CPU)."},
+    {"week": "bt-h1", "q": "Ada Lovelace'ın 1843'te yayımladığı notların bilgisayar tarihindeki yeri nedir?",
+     "options": ["Delikli kartın ilk kez tarif edildiği metin olması", "Bir makine için yazılmış ilk algoritmayı içermesi", "İkili sayı sisteminin ilk kez önerildiği metin olması", "İlk elektromekanik bilgisayarın çizimlerini içermesi"], "answer": 1,
+     "explain": "Notlardaki **Bernoulli sayıları** algoritması ilk bilgisayar programı kabul edilir. Delikli kart Jacquard'a (1801) aittir."},
+    {"week": "bt-h1", "q": "1890 ABD nüfus sayımını delikli kartlarla hızlandıran girişim, birleşmelerle bugün hangi şirkete dönüştü?",
+     "options": ["Intel", "IBM", "HP", "Xerox"], "answer": 1,
+     "explain": "Hollerith'in **Tabulating Machine Company**'si, IBM'in temelidir."},
+    {"week": "bt-h1", "q": "Jacquard'ın 1801 tarihli dokuma tezgâhı neden bilgisayar tarihinde anılır?",
+     "options": ["Deseni delikli kartlarla değiştirilebildiği için", "Toplama ve çıkarmayı dişlilerle yaptığı için", "Elektrikle çalışan ilk makine olduğu için", "Sonuçları kâğıda kendisi basabildiği için"], "answer": 0,
+     "explain": "Kart destesi değişince makinenin yaptığı iş de değişiyordu: **programlanabilirlik** fikrinin temeli."},
+    {"week": "bt-h1", "q": "ENIAC'ta yeni bir hesaba geçmek neden günler sürebiliyordu?",
+     "options": ["Program manyetik diskten yavaş okunduğu için", "Vakum tüpleri her hesapta yenilendiği için", "Sonuçlar delikli karttan ikiliye çevrildiği için", "Program kablo ve anahtarlarla elle kurulduğu için"], "answer": 3,
+     "explain": "ENIAC programı bellekte tutmuyordu; **kablolar elle takılıp sökülüyordu**. Ayrıca ikili değil **onluk** sistemle çalışırdı."},
+    {"week": "bt-h1", "q": "Bir müzedeki bilgisayar etiketinde \"transistörlü, FORTRAN ile programlanır\" yazıyor. Makine hangi kuşaktandır?",
+     "options": ["1. kuşak", "3. kuşak", "2. kuşak", "4. kuşak"], "answer": 2,
+     "explain": "1. kuşak vakum tüpü, **2. kuşak transistör**, 3. kuşak entegre devre, 4. kuşak mikroişlemci."},
+    {"week": "bt-h1", "q": "29 Ekim 1969'da UCLA'dan Stanford'a \"LOGIN\" yazılmaya çalışılırken sistem çöktü. Karşıya ne ulaşmıştı?",
+     "options": ["LOG", "LO", "LOGI", "L"], "answer": 1,
+     "explain": "İlk ARPANET mesajı, sistem üçüncü harfte çöktüğü için **LO** olarak kaldı."},
+    {"week": "bt-h1", "q": "İnternet 1970'lerden beri vardı; Tim Berners-Lee'nin CERN'deki katkısı neydi?",
+     "options": ["TCP/IP'yi geliştirmek", "İlk e-postayı göndermek", "Linux çekirdeğini yazmak", "Web'i tasarlamak"], "answer": 3,
+     "explain": "İnternet altyapıdır, **Web** onun üzerindeki hizmettir. TCP/IP Vint Cerf ve Bob Kahn, e-posta Ray Tomlinson, Linux Linus Torvalds."},
+    {"week": "bt-h1", "q": "Bir hastanede aynı bilgisayar ve yazılım kullanılsa da her servis hasta kaydını farklı sırayla giriyor, kayıtlar karışıyor. BT'nin hangi bileşeni eksik tanımlanmıştır?",
+     "options": ["Donanım", "Yazılım", "Süreç", "Veri"], "answer": 2,
+     "explain": "Kim, neyi, hangi sırayla yapacak sorusunu **süreç (process)** bileşeni yanıtlar."},
     {"week": "bt-h2", "q": "Anakart yonga setinde CPU, RAM ve ekran kartı gibi yüksek hızlı bileşenleri yöneten kısım hangisidir?",
-     "options": ["Güney köprüsü", "Kuzey köprüsü", "BIOS çipi", "SATA denetleyicisi"], "answer": 1,
+     "options": ["Kuzey köprüsü", "Güney köprüsü", "BIOS çipi", "SATA denetleyicisi"], "answer": 0,
      "explain": "Kuzey köprüsü yüksek hızlı (CPU, RAM, GPU); güney köprüsü düşük hızlı (depolama, USB, ses) bileşenleri yönetir."},
     {"week": "bt-h2", "q": "CPU'nun bir komutu işleme adımlarının doğru sırası hangisidir?",
-     "options": ["Decode → Fetch → Execute → Store", "Fetch → Decode → Execute → Store", "Fetch → Execute → Decode → Store", "Store → Fetch → Decode → Execute"], "answer": 1,
+     "options": ["Fetch → Decode → Execute → Store", "Decode → Fetch → Execute → Store", "Fetch → Execute → Decode → Store", "Store → Fetch → Decode → Execute"], "answer": 0,
      "explain": "Komut bellekten alınır (Fetch), yorumlanır (Decode), işlenir (Execute), sonuç saklanır (Store)."},
-    {"week": "bt-h2", "q": "Tazelenmeye ihtiyaç duymayan, DRAM'den hızlı ve pahalı olup genellikle önbellek olarak kullanılan bellek türü hangisidir?",
-     "options": ["SRAM", "GDDR6", "ECC RAM", "ROM"], "answer": 0,
-     "explain": "SRAM (Statik RAM) tazelenmeden veri tutar, hızlıdır → önbellek. DRAM ise sürekli tazelenmesi gereken hücrelerden oluşur."},
-    {"week": "bt-h2", "q": "Standart bir DVD, bir CD'nin yaklaşık kaç katı veri saklar ve kapasitesi nedir?",
-     "options": ["2 kat – 1,4 GB", "7 kat – 4,7 GB", "10 kat – 7 GB", "25 kat – 25 GB"], "answer": 1,
-     "explain": "CD 700 MB; DVD bunun **7 katı, 4,7 GB** (çift katman 17 GB); Blu-ray 25 GB (çift katman 50 GB)."},
-    {"week": "bt-h2", "q": "Ses kartında mikrofondan gelen analog sesi dijital veriye dönüştüren bileşen hangisidir?",
-     "options": ["DAC", "ADC", "DSP", "VRAM"], "answer": 1,
-     "explain": "**ADC** analog→dijital (mikrofon); DAC dijital→analog (hoparlör); DSP efekt/filtre işlemcisi."},
-    {"week": "bt-h2", "q": "Her pikselin kendi ışığını ürettiği, mükemmel kontrast sunan ancak piksel yanması riski taşıyan ekran teknolojisi hangisidir?",
-     "options": ["LCD", "LED", "OLED", "TN"], "answer": 2,
-     "explain": "OLED: her piksel kendi ışığını üretir; kontrast ve renk canlılığı mükemmel; dezavantajı fiyat ve piksel yanması."},
-    {"week": "bt-h2", "q": "Fatura, makbuz gibi çok nüshalı belgelerin basımında hâlâ yaygın kullanılan yazıcı türü hangisidir?",
-     "options": ["Lazer", "Termal", "Nokta vuruşlu", "Mürekkep püskürtmeli"], "answer": 2,
-     "explain": "Nokta vuruşlu yazıcılar mürekkepli şeride iğnelerle vurur; çok nüshalı baskı yapabilir, ucuz ve dayanıklıdır ama gürültülüdür."},
+    {"week": "bt-h2", "q": "İşlemci içindeki önbellekte neden DRAM değil SRAM kullanılır?",
+     "options": ["Aynı alana daha çok veri sığdırdığı için", "Tazeleme istemeyip hızlı çalıştığı için", "Elektrik kesilince veriyi koruduğu için", "Üretimi DRAM'den ucuz olduğu için"], "answer": 1,
+     "explain": "SRAM pahalı ve az yoğundur ama **tazelenmeden** çalışır ve hızlıdır. İkisi de uçucudur."},
+    {"week": "bt-h2", "q": "CD'ye (700 MB) sığmayan 4 GB'lık bir kurulum dosyası tek katmanlı standart bir DVD'ye sığar mı?",
+     "options": ["Sığmaz, kapasite 1,4 GB'tır", "Sığmaz, kapasite 2,8 GB'tır", "Sığar, kapasite 4,7 GB'tır", "Sığar, kapasite 25 GB'tır"], "answer": 2,
+     "explain": "DVD yaklaşık 7 CD'ye denktir: **4,7 GB**. 25 GB tek katmanlı Blu-ray kapasitesidir."},
+    {"week": "bt-h2", "q": "Hoparlörden ses geliyor ama mikrofon kaydı bozuk. Ses kartındaki hangi dönüştürücüden şüphelenilir?",
+     "options": ["DAC", "GPU", "PSU", "ADC"], "answer": 3,
+     "explain": "Mikrofon analog → dijital: **ADC**. Hoparlör dijital → analog: DAC (çalışıyor)."},
+    {"week": "bt-h2", "q": "Siyah alanları tamamen kapalı piksellerle gösteren, ancak uzun süre sabit kalan logoların iz bırakabildiği ekran türü hangisidir?",
+     "options": ["LED", "LCD", "OLED", "TN"], "answer": 2,
+     "explain": "OLED'de **her piksel kendi ışığını** üretir; mükemmel siyah verir ama piksel yanması riski taşır."},
+    {"week": "bt-h2", "q": "Üç nüshalı karbonlu irsaliye basan bir firmada lazer yazıcı neden işe yaramaz?",
+     "options": ["Kâğıda vurmadığından alt nüshaya iz geçmez", "Toner karbonlu kâğıtta ısınıp yanar", "Sürekli form kâğıdını renkli basamaz", "Çözünürlüğü alt nüsha için yetersiz kalır"], "answer": 0,
+     "explain": "Alt nüshaya iz, **nokta vuruşlu** yazıcının iğne darbesiyle geçer."},
     {"week": "bt-h2", "q": "Bilgisayar açılırken kısa ve sürekli bip sesleri çıkarıyor. Ders notuna göre en olası neden nedir?",
-     "options": ["Güç kaynağı arızası", "RAM yuvaya tam oturmamış / arızalı", "Ekran kartı sürücüsü eski", "Sabit disk dolu"], "answer": 1,
+     "options": ["Ekran kartı sürücüsünün eski olması", "Sabit diskin tamamen dolu olması", "İşletim sisteminin güncel olmaması", "RAM modülünün yuvaya tam oturmaması"], "answer": 3,
      "explain": "Soru 7 cevabı: RAM'ler yuvaya tam oturmamış veya arızalı olabilir; çıkarıp tekrar takılmalı, sürerse değiştirilmeli."},
     {"week": "bt-h2", "q": "Windows'ta GPU modeli ve görüntü belleği gibi ekran kartı bilgilerini görmek için Çalıştır (Win+R) penceresine ne yazılır?",
      "options": ["msinfo32", "dxdiag", "devmgmt", "taskmgr"], "answer": 1,
      "explain": "Görev 3: **dxdiag** → Ekran/Display bölümü. msinfo32 sistem bilgisi (BIOS, anakart) içindir."},
-    {"week": "bt-h3", "q": "Ücretsiz sunulan ancak kaynak kodu genellikle kapalı olan yazılım lisans türü hangisidir? (Örn: Chrome, WhatsApp)",
-     "options": ["Özgür yazılım", "Açık kaynak", "Freeware", "Shareware"], "answer": 2,
+    {"week": "bt-h3", "q": "Chrome ve WhatsApp ücretsizdir ama kaynak kodları kullanıcıya açılmaz. Bu lisans türü hangisidir?",
+     "options": ["Shareware", "Açık kaynak", "Freeware", "Özgür yazılım"], "answer": 2,
      "explain": "Freeware ücretsizdir ama kapalı kaynaktır. Özgür yazılımda 'free' özgürlük demektir ve kaynak açıktır."},
-    {"week": "bt-h3", "q": "Kullanıcıya ücretsiz sunulup sürekli kullanım veya ek özellikler için lisans ücreti isteyen WinRAR hangi lisans türüne örnektir?",
-     "options": ["Shareware", "Ticari yazılım", "Freeware", "Demo"], "answer": 0,
-     "explain": "Paylaşımlı yazılım (Shareware) örneği WinRAR'dır."},
-    {"week": "bt-h3", "q": "Tüm aşamaların sırayla tamamlandığı, geri dönüşün zor olduğu ve belgelendirmenin yoğun olduğu yazılım geliştirme modeli hangisidir?",
-     "options": ["Agile", "Scrum", "Waterfall (Şelale)", "DevOps"], "answer": 2,
-     "explain": "Şelale modeli: analiz → tasarım → kodlama → test → dağıtım → bakım; gereksinimi net projeler (gömülü, askeri) için uygundur."},
+    {"week": "bt-h3", "q": "Bir program 40 gün tam sürüm çalışıp sonra lisans uyarısı veriyor. Bu dağıtım biçimi hangisidir?",
+     "options": ["Freeware", "Açık kaynak", "Özgür yazılım", "Shareware"], "answer": 3,
+     "explain": "**Shareware**: dene, beğenirsen öde. WinRAR tipik örneğidir."},
+    {"week": "bt-h3", "q": "Gereksinimleri baştan kesinleşmiş, her aşaması ayrı belgelenip onaylanacak bir kamu projesinde hangi model en doğal seçimdir?",
+     "options": ["Şelale", "Çevik", "Scrum", "DevOps"], "answer": 0,
+     "explain": "Şelalede aşamalar **sırayla** tamamlanır, geri dönüş zordur ve belgelendirme yoğundur."},
     {"week": "bt-h3", "q": "Aşağıdaki eşleştirmelerden hangisi YANLIŞTIR?",
-     "options": ["Monolitik çekirdek – Linux", "Mikro çekirdek – QNX", "Hibrit çekirdek – Windows NT", "Mikro çekirdek – macOS XNU"], "answer": 3,
+     "options": ["Linux – monolitik çekirdek", "XNU (macOS) – mikro çekirdek", "QNX – mikro çekirdek", "Windows NT – hibrit çekirdek"], "answer": 1,
      "explain": "macOS XNU **hibrit** çekirdektir (Windows NT gibi). Mikro çekirdek örnekleri QNX ve Minix'tir."},
     {"week": "bt-h3", "q": "macOS'un kullandığı dosya sistemi hangisidir?",
      "options": ["NTFS", "EXT4", "APFS", "FAT32"], "answer": 2,
      "explain": "NTFS → Windows, **APFS → macOS**, EXT4 → Linux."},
-    {"week": "bt-h3", "q": "Aynı anda yalnızca bir uygulama çalıştırabilen (single-tasking) işletim sistemine ders notundaki örnek hangisidir?",
-     "options": ["MS-DOS", "Windows 11", "Linux", "Android"], "answer": 0,
-     "explain": "Tekli görev: MS-DOS. Çoklu görev modern sistemlerde standarttır (Windows, Linux, macOS)."},
-    {"week": "bt-h3", "q": "Yerli ve milli işletim sistemi Pardus için hangisi doğrudur?",
-     "options": ["Arch tabanlıdır, ASELSAN geliştirir", "Debian tabanlıdır, TÜBİTAK ULAKBİM geliştirir", "Kapalı kaynaklıdır", "Sadece sunucularda çalışır"], "answer": 1,
-     "explain": "Pardus: TÜBİTAK–ULAKBİM (2003), Debian tabanlı, açık kaynak; kamu kurumları ve okullar için optimize."},
-    {"week": "bt-h3", "q": "ABS fren sistemi gibi olaylara milisaniyeler içinde tepki vermesi gereken, cihaza özel yazılım türü hangisidir?",
-     "options": ["Uygulama yazılımı", "Gömülü yazılım", "Yardımcı program", "Sürücü"], "answer": 1,
-     "explain": "Gömülü yazılım: özel amaçlı, donanımla sıkı entegre, gerçek zamanlı ve kaynak kısıtlıdır."},
-    {"week": "bt-h4", "q": "Telsiz ile yapılan iletişim hangi iletim yönüne örnektir?",
-     "options": ["Simplex", "Half duplex", "Full duplex", "Multiplex"], "answer": 1,
-     "explain": "Simplex tek yön (TV yayını), **half duplex** iki yön ama aynı anda tek yön (telsiz), full duplex aynı anda iki yön (telefon)."},
-    {"week": "bt-h4", "q": "Merkezi cihazın arızalanması tüm ağı etkileyen, ancak tek bir istemci arızasının diğerlerini etkilemediği ve en yaygın kullanılan topoloji hangisidir?",
-     "options": ["Bus", "Ring", "Star (Yıldız)", "Mesh"], "answer": 2,
-     "explain": "Yıldız topolojide tüm cihazlar hub/switch'e bağlanır; en yaygın olandır; merkezi cihaz arızası tüm ağı etkiler."},
-    {"week": "bt-h4", "q": "En yüksek güvenilirliği ve hata toleransını sağlayan, ancak kurulumu karmaşık ve maliyetli olan topoloji hangisidir?",
-     "options": ["Ağaç", "Örgü (Mesh)", "Halka", "Ortak yol"], "answer": 1,
-     "explain": "Mesh'te cihazlar birden fazla yolla bağlıdır; bir bağlantı kopsa da iletim sürer. Tam ve kısmi örgü olmak üzere iki türü vardır."},
+    {"week": "bt-h3", "q": "MS-DOS'ta metin düzenleyici açıkken hesap programı çalıştırmak için ne yapmak gerekirdi?",
+     "options": ["Alt+Tab ile geçiş yapmak", "İkinci bir pencere açmak", "Görev yöneticisini açmak", "Düzenleyiciyi kapatmak"], "answer": 3,
+     "explain": "MS-DOS **tek görevlidir**: aynı anda yalnız bir uygulama çalışır."},
+    {"week": "bt-h3", "q": "Bir kurum yerli bir Linux dağıtımı arıyor; Debian paketlerini (.deb) kullanabilmek istiyor. Hangisi uygundur?",
+     "options": ["Pardus", "Arch Linux", "Fedora", "FreeBSD"], "answer": 0,
+     "explain": "**Pardus**, Debian tabanlıdır ve TÜBİTAK ULAKBİM geliştirir."},
+    {"week": "bt-h3", "q": "ABS fren denetleyicisindeki yazılımın masaüstü uygulamasından en kritik farkı nedir?",
+     "options": ["Kullanıcı arayüzünün daha zengin olması", "Yanıtın kesin süre içinde üretilmesi", "Farklı işletim sistemlerine taşınabilmesi", "Birden çok kullanıcıya hizmet verebilmesi"], "answer": 1,
+     "explain": "Bu bir **gömülü** yazılımdır; milisaniyelerle sınırlı tepki süresi vardır."},
+    {"week": "bt-h4", "q": "Telsizde konuşan kişi mandalı bırakmadan karşı tarafı duyamaz. Bu hangi iletim yönüdür?",
+     "options": ["Full duplex", "Half duplex", "Simplex", "Multiplex"], "answer": 1,
+     "explain": "Her iki yönde iletişim var ama **aynı anda değil** → half duplex. Radyo yayını simplex, telefon full duplex."},
+    {"week": "bt-h4", "q": "Bir ofiste tek bilgisayarın kablosu kopunca diğerleri çalışmayı sürdürüyor; ama ortadaki switch bozulunca herkes kopuyor. Topoloji hangisidir?",
+     "options": ["Halka", "Ortak yol", "Örgü", "Yıldız"], "answer": 3,
+     "explain": "Bütün bağlantılar merkezde toplanır: **yıldız (star)**. Merkez tek hata noktasıdır."},
+    {"week": "bt-h4", "q": "6 cihazlık tam örgü (full mesh) ağda kaç bağlantı gerekir?",
+     "options": ["6", "12", "15", "30"], "answer": 2,
+     "explain": "n(n−1)/2 = 6·5/2 = **15**. Güvenilirliği yüksek, kurulumu pahalı olmasının nedeni budur."},
     {"week": "bt-h4", "q": "OSI modelinde 'Veri hangi cihaza gidecek? (MAC, switch)' sorusunun cevabını veren katman hangisidir?",
-     "options": ["1 – Fiziksel", "2 – Veri bağlantısı", "3 – Ağ", "4 – Taşıma"], "answer": 1,
+     "options": ["2 – Veri bağlantısı", "1 – Fiziksel katman", "3 – Ağ katmanı", "7 – Uygulama katmanı"], "answer": 0,
      "explain": "Veri bağlantısı katmanı MAC adresleriyle fiziksel adresleme yapar, çerçeve oluşturur. 'Hangi yoldan?' sorusu 3. katmanındır (IP, router)."},
-    {"week": "bt-h4", "q": "Kendisine gelen veriyi, hedefin kim olduğuna bakmadan tüm portlara gönderen ve OSI'nin 1. katmanında çalışan cihaz hangisidir?",
-     "options": ["Switch", "Router", "Hub", "Bridge"], "answer": 2,
-     "explain": "Hub hangi bilgisayarın kendisine bağlı olduğunu bilmez, veriyi tüm portlara yollar (1. katman). Switch MAC tablosuyla sadece hedef porta gönderir."},
+    {"week": "bt-h4", "q": "Bir ağ cihazına bağlı bütün bilgisayarlar, kendilerine ait olmayan trafiği de alıyor. Bu cihaz büyük olasılıkla hangisidir?",
+     "options": ["Switch", "Hub", "Router", "Modem"], "answer": 1,
+     "explain": "**Hub** 1. katmanda çalışır, gelen sinyali hedefe bakmadan tüm portlara gönderir. Switch MAC adresine göre iletir."},
     {"week": "bt-h4", "q": "İki bilgisayarı (PC–PC) doğrudan birbirine bağlamak için hangi kablo kullanılır?",
-     "options": ["Düz (straight-through)", "Çapraz (crossover)", "Koaksiyel RG-8", "RJ-11 telefon kablosu"], "answer": 1,
+     "options": ["Çapraz (crossover)", "Düz (straight-through)", "Koaksiyel (RG-58)", "Telefon kablosu (RJ-11)"], "answer": 0,
      "explain": "Benzer cihazlar (PC–PC, switch–switch, hub–hub) çapraz kabloyla bağlanır: bir uç T568A, diğer uç T568B."},
     {"week": "bt-h4", "q": "T568B standardında 1. ve 2. pinlerdeki renkler sırasıyla hangisidir?",
-     "options": ["Yeşil-beyaz, yeşil", "Turuncu-beyaz, turuncu", "Mavi, mavi-beyaz", "Kahverengi-beyaz, kahverengi"], "answer": 1,
+     "options": ["Yeşil-beyaz, yeşil", "Mavi, mavi-beyaz", "Kahverengi-beyaz, kahverengi", "Turuncu-beyaz, turuncu"], "answer": 3,
      "explain": "T568B: turuncu-beyaz, turuncu, yeşil-beyaz, mavi, mavi-beyaz, yeşil, kahverengi-beyaz, kahverengi. (T568A'da 1-2 yeşil-beyaz, yeşil'dir.)"},
     {"week": "bt-h4", "q": "40 Gigabit Ethernet'i destekleyen, 2 GHz'e kadar frekansta çalışabilen en yeni UTP kategori hangisidir?",
-     "options": ["CAT5e", "CAT6", "CAT6A", "CAT8"], "answer": 3,
+     "options": ["CAT5e", "CAT6", "CAT8", "CAT6A"], "answer": 2,
      "explain": "CAT8: en yeni ve en hızlı; 40 Gbps, 2 GHz; veri merkezleri için ideal."},
-    {"week": "bt-h4", "q": "Kızılötesi (IR) iletişim için aşağıdakilerden hangisi doğrudur?",
-     "options": ["Duvarlardan rahatça geçer", "Cihazlar arasında görüş hattı gerektirir", "Lisanslı spektrumdadır", "Kilometrelerce menzile sahiptir"], "answer": 1,
-     "explain": "IR kısa mesafelidir (~10 m), görüş hattı (line-of-sight) gerekir ve engellerden geçemez (TV kumandası, IrDA)."},
-    {"week": "bt-h4", "q": "GPS ile ilgili hangisi doğrudur?",
-     "options": ["Uydulara veri gönderir", "Bir iletişim teknolojisidir", "Sadece sinyal alır, konum hesaplar", "WLAN teknolojisidir"], "answer": 2,
-     "explain": "DİKKAT notu: GPS iletişim değil **konumlandırma** teknolojisidir; cihaz uyduya veri göndermez, sadece alır (receive-only)."},
+    {"week": "bt-h4", "q": "Kızılötesi kumanda, televizyonla arasına biri girince çalışmıyor. Bunun nedeni nedir?",
+     "options": ["Lisanslı bant kullanması", "Şifreli iletim yapması", "Wi-Fi ile çakışması", "Görüş hattı gerektirmesi"], "answer": 3,
+     "explain": "IR ışını engelleri aşamaz; **görüş hattı** ister ve menzili kısadır."},
+    {"week": "bt-h4", "q": "Telefonunda mobil veri ve Wi-Fi kapalıyken GPS konumunu yine bulabiliyor. Neden?",
+     "options": ["GPS alıcısı uydu sinyalini yalnızca dinlediği için", "GPS alıcısı konumu uyduya sorup yanıt aldığı için", "Uydular telefona internet bağlantısı sağladığı için", "Baz istasyonları konumu her an yayınladığı için"], "answer": 0,
+     "explain": "GPS **tek yönlüdür**: alıcı, uydulardan gelen sinyallerin süresinden konumu kendisi hesaplar."},
     {"week": "bt-h4", "q": "Modern Wi‑Fi ve Bluetooth'un temelini atan frekans atlamalı yayılı spektrum (FHSS) tekniğinin patentini 1942'de alan kişi kimdir?",
      "options": ["Guglielmo Marconi", "Heinrich Hertz", "Hedy Lamarr", "Nikola Tesla"], "answer": 2,
      "explain": "Hedy Lamarr 1942'de FHSS patentini aldı. Marconi 1901'de Atlantik ötesine telsiz telgraf gönderdi."},
-    {"week": "bt-h5", "q": "HTML için aşağıdakilerden hangisi doğrudur?",
-     "options": ["Bir programlama dilidir", "HyperText Markup Language'in kısaltmasıdır ve bir işaretleme dilidir",
-                 "Sadece .exe uzantısıyla kaydedilir", "Yalnızca sunucuda çalışır"], "answer": 1,
-     "explain": "HTML (Hiper Metin İşaretleme Dili) içeriğin yapısını belirten işaretleme dilidir; programlama dili değildir. Uzantı .html veya .htm."},
-    {"week": "bt-h5", "q": "Alan adlarını (www.meb.gov.tr gibi) ilgili IP adresleriyle eşleştiren sistem hangisidir?",
-     "options": ["HTTP", "DNS", "Hosting", "HTML"], "answer": 1,
-     "explain": "DNS (Domain Name System). Tarayıcı DNS ile IP'yi öğrenir, sunucuya bağlanır, sayfayı gösterir."},
-    {"week": "bt-h5", "q": "Bir web sitesinin dosyalarının internetten erişilebilir olması için bir sunucuda saklanmasını sağlayan hizmet hangisidir?",
-     "options": ["Alan adı", "DNS", "Hosting", "Tarayıcı"], "answer": 2,
-     "explain": "Hosting (barındırma). Alan adı sitenin adresi, hosting ise dosyaların saklandığı yerdir (mağaza adresi ↔ mağazanın kendisi)."},
+    {"week": "bt-h5", "q": "\"HTML ile 2 + 2 işlemini hesaplatan bir program yazdım\" diyen birine ne söylenir?",
+     "options": ["HTML bunu yalnızca .exe olarak kaydedilirse yapar", "HTML içeriği işaretler, hesabı başka bir dil yapmıştır", "HTML hesap yapar ama sonucu yalnız sunucuda gösterir", "HTML bunu `<math>` etiketiyle kendiliğinden hesaplar"], "answer": 1,
+     "explain": "HTML **işaretleme** dilidir, programlama dili değildir. Hesap için JavaScript gibi bir dil gerekir."},
+    {"week": "bt-h5", "q": "Bir site IP adresiyle açılıyor, alan adıyla açılmıyor. Hangi hizmette sorun vardır?",
+     "options": ["Hosting", "HTTP", "DNS", "HTML"], "answer": 2,
+     "explain": "Alan adını IP adresine **DNS** çevirir. Site IP ile açıldığına göre sunucu ve hosting çalışıyor."},
+    {"week": "bt-h5", "q": "Alan adını satın aldın, HTML dosyaların bilgisayarında hazır. Siteyi herkesin görebilmesi için hâlâ eksik olan nedir?",
+     "options": ["Hosting", "Tarayıcı", "İkinci alan adı", "CSS dosyası"], "answer": 0,
+     "explain": "Dosyaların sürekli açık bir **sunucuda barındırılması** gerekir."},
     {"week": "bt-h5", "q": "Aşağıdakilerden hangisi geçerli bir IPv4 adresidir?",
-     "options": ["192.168.123.254", "192.168.300.1", "192.168.1", "256.10.10.10"], "answer": 0,
+     "options": ["192.168.300.1", "192.168.1", "256.10.10.10", "192.168.123.254"], "answer": 3,
      "explain": "IPv4: noktalarla ayrılmış dört sayı ve her sayı 0–255 arası. 300 ve 256 aralık dışında; üç sayılı adres eksik."},
     {"week": "bt-h5", "q": "Türkiye'deki üniversitelerin web adreslerinde genellikle hangi uzantı kullanılır?",
-     "options": [".com.tr", ".gov.tr", ".edu.tr", ".org.tr"], "answer": 2,
+     "options": [".com.tr", ".edu.tr", ".gov.tr", ".org.tr"], "answer": 1,
      "explain": ".edu eğitim kurumlarıyla ilişkilidir; Türkiye'de .edu.tr (örn. eskisehir.edu.tr). .gov.tr devlet kurumları içindir."},
     {"week": "bt-h5", "q": ".jp ve .ch ülke kodu uzantıları sırasıyla hangi ülkeleri temsil eder?",
-     "options": ["Japonya – Çin", "Japonya – İsviçre", "Jamaika – Şili", "Japonya – Çekya"], "answer": 1,
+     "options": ["Japonya – Çin", "Jamaika – Şili", "Japonya – Çekya", "Japonya – İsviçre"], "answer": 3,
      "explain": "Slayttaki ülke kodları: .tr Türkiye, .uk Birleşik Krallık, .jp Japonya, .it İtalya, .ch İsviçre."},
-    {"week": "bt-h5", "q": "Tarayıcıda F12 (İncele) ile bir sayfanın HTML'inde yapılan değişiklik için hangisi doğrudur?",
-     "options": ["Sitenin sunucudaki dosyalarını kalıcı olarak değiştirir", "Tüm ziyaretçiler değişikliği görür",
-                 "Sadece kendi tarayıcımızda görünür ve sayfa yenilenince genellikle kaybolur", "Sayfa kaynağını siler"], "answer": 2,
-     "explain": "İncele aracındaki değişiklikler geçicidir; web sitesinin gerçek dosyaları değişmez. Ctrl + U ise sayfa kaynağını gösterir."},
-    {"week": "bt-h5", "q": "`<!DOCTYPE html>` ifadesi için hangisi doğrudur?",
-     "options": ["`<body>` içinde yazılır", "Bir HTML etiketidir ve `</DOCTYPE>` ile kapatılır",
-                 "Belgenin en başında yer alır, HTML5 olduğunu bildirir; etiket değildir ve kapanışı yoktur", "Sayfa başlığını belirler"], "answer": 2,
-     "explain": "Belge türü bildirimi tarayıcıya HTML5 standardını bildirir. Sekme başlığını `<title>` belirler."},
+    {"week": "bt-h5", "q": "F12 ile bir haber sitesinin başlığını değiştirip ekran görüntüsü aldın. Sayfayı yenilersen ne olur?",
+     "options": ["Yeni başlık herkese görünür", "Site sunucusu hata verir", "Eski başlık geri gelir", "Yeni başlık sende kalıcı olur"], "answer": 2,
+     "explain": "İncele aracı yalnız **tarayıcındaki kopyayı** değiştirir; sunucudaki dosyaya dokunmaz."},
+    {"week": "bt-h5", "q": "`<!DOCTYPE html>` satırı dosyadan silinirse ne olur?",
+     "options": ["Tarayıcı sayfayı hiç açmaz ve hata iletisi gösterir", "Tarayıcı sayfayı eski uyumluluk kipinde yorumlayabilir", "Sekmedeki sayfa başlığı görünmez, içerik kalır", "Sayfadaki bütün etiketler düz metin olarak görünür"], "answer": 1,
+     "explain": "DOCTYPE bir etiket değildir; belgenin en başında durur ve **HTML5** olduğunu bildirir."},
     {"week": "bt-h5", "q": "Tarayıcı sekmesinde görünen sayfa başlığı hangi etiketle belirlenir ve nerede yazılır?",
-     "options": ["`<h1>` — `<body>` içinde", "`<title>` — `<head>` içinde", "`<head>` — `<html>` dışında", "`<meta>` — `<body>` içinde"], "answer": 1,
+     "options": ["`<title>` — `<head>` içinde", "`<h1>` — `<body>` içinde", "`<title>` — `<body>` içinde", "`<header>` — `<head>` içinde"], "answer": 0,
      "explain": "`<title>` `<head>` içindedir ve sekmede görünür; `<h1>` ise sayfa içeriğindeki ana başlıktır."},
-    {"week": "bt-h5", "q": "Türkçe karakterlerin doğru görüntülenmesine yardımcı olan ifade hangisidir?",
-     "options": ["`<html lang=\"tr\">`", "`<meta charset=\"UTF-8\">`", "`<title>Türkçe</title>`", "`<!DOCTYPE html>`"], "answer": 1,
-     "explain": "`<meta charset=\"UTF-8\">` karakter kodlamasını belirtir. `lang=\"tr\"` sayfanın dilinin Türkçe olduğunu bildirir."},
+    {"week": "bt-h5", "q": "Sayfada \"ğ, ş, ı\" harfleri anlamsız simgelere dönüşüyor. `<head>` içine ne eklenmelidir?",
+     "options": ["`<meta name=\"turkce\" content=\"1\">`", "`<html lang=\"tr\">`", "`<title>Türkçe</title>`", "`<meta charset=\"UTF-8\">`"], "answer": 3,
+     "explain": "Karakter kodlamasını **charset** belirler. `lang` dili bildirir ama kodlamayı değiştirmez."},
     {"week": "bt-h5", "q": "Aşağıdaki etiketlerden hangisinin kapanış etiketi YOKTUR?",
-     "options": ["`<p>`", "`<h1>`", "`<br>`", "`<title>`"], "answer": 2,
+     "options": ["`<br>`", "`<p>`", "`<h1>`", "`<title>`"], "answer": 0,
      "explain": "`<br>` (satır atlama), `<img>` (resim) ve `<hr>` (yatay çizgi) kapanışsızdır."},
-    {"week": "bt-h5", "q": "HTML başlık etiketleri için hangisi doğrudur?",
-     "options": ["`<h6>` en büyük başlıktır", "`<h1>`–`<h6>` arasında altı seviye vardır; `<h1>` en üst düzey ve varsayılan olarak en büyüktür",
-                 "Başlık etiketleri yalnızca yazı boyutunu değiştirir", "`<h7>` en alt düzey başlıktır"], "answer": 1,
-     "explain": "Başlıklar ayrıca önem sırası/hiyerarşi belirtir; arama motorları ve ekran okuyucular için önemlidir."},
+    {"week": "bt-h5", "q": "Bir öğrenci yazıyı küçültmek için `<h1>` yerine `<h5>` kullanıyor. Asıl sorun nedir?",
+     "options": ["`<h5>` etiketinin HTML'de bulunmaması", "`<h5>` metninin `<h1>`den büyük görünmesi", "Boyut için başlık düzeyini bozmuş olması", "Sayfada tek bir başlık kullanılabilmesi"], "answer": 2,
+     "explain": "`<h1>`–`<h6>` **içeriğin düzeyini** gösterir. Boyut için CSS `font-size` kullanılır."},
     {"week": "bt-h5", "q": "`<p>` ve `<br>` için hangisi YANLIŞTIR?",
-     "options": ["`<p>` yeni paragraf oluşturur", "`<br>` aynı paragrafta alt satıra geçirir", "`<br>` ek paragraf boşluğu oluşturur", "`<br>` etiketinin kapanışı yoktur"], "answer": 2,
+     "options": ["`<br>` aynı paragrafta alt satıra geçirir", "`<br>` paragraflar arasına boşluk ekler", "`<p>` yeni bir paragraf başlatır", "`<br>` etiketinin kapanışı yoktur"], "answer": 1,
      "explain": "Paragraflar arasında varsayılan boşluk vardır; `<br>` ek paragraf boşluğu oluşturmaz."},
     {"week": "bt-h5", "q": "HTML'de tarayıcıda görüntülenmeyen yorum satırı nasıl yazılır?",
-     "options": ["`// yorum`", "`/* yorum */`", "`<!-- yorum -->`", "`# yorum`"], "answer": 2,
+     "options": ["`<!-- yorum -->`", "`// yorum`", "`/* yorum */`", "`# yorum`"], "answer": 0,
      "explain": "Yorumlar `<!--` ile başlar `-->` ile biter; kodu geçici devre dışı bırakmak için de kullanılabilir."},
-    {"week": "bt-h5", "q": "HTML nitelikleri (attributes) için hangisi doğrudur?",
-     "options": ["Kapanış etiketinin içine yazılır", "Her zaman açılış etiketinin içinde, genellikle nitelik=\"değer\" biçiminde yazılır",
-                 "Bir etikette yalnızca bir nitelik kullanılabilir", "Hiçbir nitelik değersiz kullanılamaz"], "answer": 1,
-     "explain": "Birden fazla nitelik kullanılabilir; required, disabled gibi bazıları değersiz yazılabilir."},
+    {"week": "bt-h5", "q": "Hangi yazımda nitelik doğru yere konmuştur?",
+     "options": ["`<a>Bize yazın</a href=\"iletisim.html\">`", "`<a href=\"iletisim.html\">Bize yazın</a>`", "`<a>href=\"iletisim.html\" Bize yazın</a>`", "`href=\"iletisim.html\"<a>Bize yazın</a>`"], "answer": 1,
+     "explain": "Nitelikler her zaman **açılış etiketinin içinde** ve genellikle `nitelik=\"değer\"` biçiminde yazılır."},
     {"week": "bt-h5", "q": "Günümüzde bir yazının boyutunu değiştirmek için önerilen yöntem hangisidir?",
-     "options": ["`<font size=\"5\">`", "`style=\"font-size: 24px;\"`", "`<big>` etiketi", "`size=\"24\"` niteliği"], "answer": 1,
+     "options": ["`<font size=\"5\" color=\"red\">`", "`<big><big>metin</big></big>`", "`style=\"font-size: 24px;\"`", "`text-size=\"24px\"` niteliği"], "answer": 2,
      "explain": "`<font>` etiketi geçerliliğini yitirmiştir; boyut CSS'in font-size özelliğiyle verilir."},
-    {"week": "bt-h5", "q": "Bir paragrafın sadece arka plan rengini değiştirmek için hangi CSS özelliği kullanılır?",
-     "options": ["color", "background-color", "font-family", "text-align"], "answer": 1,
-     "explain": "color metnin rengini, background-color öğenin arka plan rengini değiştirir; body'de kullanılırsa tüm sayfanın arka planı değişir."},
+    {"week": "bt-h5", "q": "`<p style=\"color: yellow;\">` yazıldı ama zemin yerine yazı sarı oldu. Hangi özellik kullanılmalıydı?",
+     "options": ["text-background", "border-color", "font-background", "background-color"], "answer": 3,
+     "explain": "`color` **yazının**, `background-color` **zeminin** rengini belirler."},
     {"week": "bt-h5", "q": "HEX renk kodu #00FF00 hangi rengi temsil eder?",
-     "options": ["Kırmızı", "Yeşil", "Mavi", "Siyah"], "answer": 1,
+     "options": ["Yeşil", "Kırmızı", "Mavi", "Siyah"], "answer": 0,
      "explain": "#RRGGBB: ilk iki karakter kırmızı, sonraki iki yeşil, son iki mavi. #FF0000 kırmızı, #0000FF mavi."},
     {"week": "bt-h5", "q": "`color: #A41A1B;` ile aynı rengi veren RGB değeri hangisidir?",
-     "options": ["rgb(164, 26, 27)", "rgb(26, 164, 27)", "rgb(41, 26, 27)", "rgb(255, 26, 27)"], "answer": 0,
+     "options": ["rgb(26, 164, 27)", "rgb(41, 26, 27)", "rgb(255, 26, 27)", "rgb(164, 26, 27)"], "answer": 3,
      "explain": "A4₁₆ = 164, 1A₁₆ = 26, 1B₁₆ = 27. Slayt iki kodun aynı rengi verdiğini gösterir."},
     {"week": "bt-h5", "q": "Metni hem sol hem sağ kenara hizalamak için kullanılan text-align değeri hangisidir?",
      "options": ["center", "left", "justify", "right"], "answer": 2,
@@ -808,61 +1193,185 @@ QUESTIONS = [
     {"week": "bt-h5", "q": "Boşlukları ve satır sonlarını olduğu gibi koruyan HTML etiketi hangisidir?",
      "options": ["`<mark>`", "`<pre>`", "`<abbr>`", "`<em>`"], "answer": 1,
      "explain": "`<pre>` biçimi korur. `<mark>` vurgulama, `<abbr>` kısaltma açıklaması, `<em>` italik vurgu."},
-    {"week": "bt-h5", "q": "H₂O yazımında 2'yi alt simge yapmak için hangi etiket kullanılır?",
-     "options": ["`<sup>`", "`<sub>`", "`<s>`", "`<ins>`"], "answer": 1,
-     "explain": "`<sub>` alt simge, `<sup>` üst simge (8²), `<s>` üstü çizili, `<ins>` altı çizili eklenen metin."},
+    {"week": "bt-h5", "q": "H₂O ve x² yazımları için sırasıyla hangi etiketler gerekir?",
+     "options": ["`<sup>` ve `<sub>`", "`<sub>` ve `<ins>`", "`<small>` ve `<sup>`", "`<sub>` ve `<sup>`"], "answer": 3,
+     "explain": "**sub**script alt simge, **sup**erscript üst simgedir."},
     {"week": "bt-h5", "q": "Maddeleri büyük Roma rakamlarıyla (I, II, III) numaralandıran sıralı liste hangisidir?",
-     "options": ["`<ol type=\"i\">`", "`<ol type=\"I\">`", "`<ul type=\"I\">`", "`<ol start=\"I\">`"], "answer": 1,
+     "options": ["`<ol type=\"i\">`", "`<ul type=\"I\">`", "`<ol type=\"I\">`", "`<ol start=\"I\">`"], "answer": 2,
      "explain": "type: \"1\" sayı, \"A\" büyük harf, \"a\" küçük harf, \"I\" büyük Roma, \"i\" küçük Roma. start başlangıç numarasını verir."},
     {"week": "bt-h5", "q": "`<ol start=\"3\">` ile başlayan bir listenin ikinci maddesinin numarası kaçtır?",
-     "options": ["2", "3", "4", "5"], "answer": 2,
+     "options": ["4", "2", "3", "5"], "answer": 0,
      "explain": "Liste 3'ten başlar: ilk madde 3, ikinci madde 4."},
-    {"week": "bt-h5", "q": "`<img>` etiketindeki alt niteliğinin temel görevi nedir?",
-     "options": ["Fare üzerine gelince ipucu göstermek", "Resmin genişliğini ayarlamak",
-                 "Resim yüklenemezse görünen ve ekran okuyucuların kullandığı alternatif metni belirtmek", "Resmi sağa yaslamak"], "answer": 2,
-     "explain": "Fareyle üzerine gelince ipucu title niteliğinin işidir. Boyut width/height, konum CSS float ile ayarlanır."},
-    {"week": "bt-h5", "q": "`<img src=\"../fil.gif\">` yazımında resim nerededir?",
-     "options": ["HTML dosyasıyla aynı klasörde", "fil adlı alt klasörde", "HTML dosyasının bir üst klasöründe", "İnternette"], "answer": 2,
-     "explain": "../ bir üst klasöre çıkar. Aynı klasör \"fil.gif\", alt klasör \"yemekler/kurufasulye.jpg\"."},
+    {"week": "bt-h5", "q": "Görme engelli bir kullanıcı ekran okuyucuyla sayfada geziyor. Fotoğrafı anlaması için `<img>` etiketinde hangi nitelik doldurulmalıdır?",
+     "options": ["title", "alt", "src", "width"], "answer": 1,
+     "explain": "**alt** metnini ekran okuyucu seslendirir; resim yüklenemezse de o görünür."},
+    {"week": "bt-h5", "q": "Dosyalar: `site/sayfalar/index.html` ve `site/fil.gif`. index.html içinden resim nasıl çağrılır?",
+     "options": ["`src=\"fil.gif\"`", "`src=\"sayfalar/fil.gif\"`", "`src=\"../fil.gif\"`", "`src=\"./fil.gif\"`"], "answer": 2,
+     "explain": "`..` bir üst klasöre çıkar: sayfalar → site."},
     {"week": "bt-h5", "q": "HTML tablolarında başlık hücresi oluşturan ve genellikle kalın, ortalı görüntülenen etiket hangisidir?",
-     "options": ["`<td>`", "`<tr>`", "`<th>`", "`<thead>`"], "answer": 2,
+     "options": ["`<th>`", "`<td>`", "`<tr>`", "`<thead>`"], "answer": 0,
      "explain": "`<th>` başlık hücresi, `<td>` veri hücresi, `<tr>` satır, `<thead>` başlık bölümünü gruplandırır."},
-    {"week": "bt-h5", "q": "Bir tablo hücresinin iki sütunu kaplaması için hangi nitelik kullanılır?",
-     "options": ["`rowspan=\"2\"`", "`colspan=\"2\"`", "`border=\"2\"`", "`cellspacing=\"2\"`"], "answer": 1,
-     "explain": "colspan sütunları, rowspan satırları birleştirir (örn. `<td rowspan=\"3\">FEN BİLİMLERİ</td>`)."},
+    {"week": "bt-h5", "q": "Tablonun ilk satırında tek hücre, altındaki iki sütunun üstünü boydan boya kaplasın isteniyor. Hücreye ne yazılır?",
+     "options": ["`rowspan=\"2\"`", "`cellspacing=\"2\"`", "`cellpadding=\"2\"`", "`colspan=\"2\"`"], "answer": 3,
+     "explain": "Sütun birleştirme **colspan**, satır birleştirme rowspan."},
     {"week": "bt-h5", "q": "Tabloda komşu hücrelerin kenarlıklarının birleşmesini sağlayan CSS özelliği hangisidir?",
-     "options": ["padding", "border-spacing", "border-collapse", "background-image"], "answer": 2,
+     "options": ["border-spacing", "border-collapse", "border-separate", "border-width"], "answer": 1,
      "explain": "padding hücre içi boşluk, border-spacing ayrı kenarlıklı hücreler arası boşluk, border-collapse kenarlıkları birleştirir."},
     {"week": "bt-h5", "q": "Ders programı uygulamasında (başlık satırı + Pazartesi–Cuma, Gün / Ders Adı / Saat) tablo kaç satır ve kaç sütundan oluşur?",
      "options": ["5 satır, 3 sütun", "6 satır, 3 sütun", "3 satır, 6 sütun", "6 satır, 2 sütun"], "answer": 1,
      "explain": "1 başlık satırı (`<th>`) + 5 gün = 6 satır; Gün, Ders Adı, Saat = 3 sütun."},
     {"week": "bt-h5", "q": "Bir bağlantının yeni sekmede açılması için hangi nitelik kullanılır?",
-     "options": ["`target=\"_self\"`", "`target=\"_blank\"`", "`href=\"_new\"`", "`open=\"tab\"`"], "answer": 1,
+     "options": ["`target=\"_self\"`", "`target=\"_parent\"`", "`target=\"_blank\"`", "`href=\"_blank\"`"], "answer": 2,
      "explain": "_blank genellikle yeni sekmede açar; _self (varsayılan) mevcut sekmede açar."},
     {"week": "bt-h5", "q": "Sayfadaki `<h2 id=\"iletisim\">` başlığına giden sayfa içi bağlantı nasıl yazılır?",
-     "options": ["`<a href=\"iletisim\">`", "`<a href=\"#iletisim\">`", "`<a id=\"#iletisim\">`", "`<a target=\"iletisim\">`"], "answer": 1,
+     "options": ["`<a href=\"iletisim\">`", "`<a id=\"#iletisim\">`", "`<a target=\"iletisim\">`", "`<a href=\"#iletisim\">`"], "answer": 3,
      "explain": "href içindeki # işaretinden sonraki ifade hedef öğenin id değeriyle aynı olmalıdır."},
-    {"week": "bt-h5", "q": "`<a>` etiketindeki href kısaltmasının açılımı nedir?",
-     "options": ["Hyper Reference Format", "Hypertext Reference", "HTMLRef", "Home Reference"], "answer": 1,
-     "explain": "href (Hypertext Reference) bağlantının hedef adresini belirtir; a = anchor."},
-    {"week": "bt-h5", "q": "Form alanında girilen karakterleri gizleyen input türü hangisidir?",
-     "options": ["`type=\"text\"`", "`type=\"email\"`", "`type=\"password\"`", "`type=\"hidden\"`"], "answer": 2,
-     "explain": "password karakterleri gizler; text tek satır metin, email e-posta adresi içindir."},
-    {"week": "bt-h5", "q": "Form alanında placeholder ile value arasındaki fark nedir?",
-     "options": ["İkisi de aynıdır", "placeholder sadece yol gösterici ipucudur; value alana gerçek başlangıç değeri verir",
-                 "value alanı zorunlu yapar", "placeholder karakter sayısını sınırlar"], "answer": 1,
-     "explain": "placeholder kullanıcının girdiği değer değildir. Zorunluluk required, sınır maxlength ile sağlanır."},
-    {"week": "bt-h5", "q": "Bir grup radio butonundan yalnızca birinin seçilebilmesi için ne gerekir?",
-     "options": ["Her birinin id'si aynı olmalı", "Gruptaki tüm radio butonlarının name değeri aynı olmalı",
-                 "value değerleri boş olmalı", "required yazılmalı"], "answer": 1,
-     "explain": "Aynı name'e sahip radio'lar bir grup oluşturur ve tek seçime izin verir. checkbox ise birden çok seçime izin verir."},
-    {"week": "bt-h5", "q": "Form verilerini URL'nin sorgu bölümüne ekleyerek gönderen yöntem hangisidir?",
-     "options": ["POST", "GET", "PUT", "action"], "answer": 1,
-     "explain": "GET verileri URL'ye ekler (arama işlemleri); POST HTTP isteğinin gövdesinde gönderir (kayıt işlemleri). action ise gönderim adresidir."},
+    {"week": "bt-h5", "q": "`<a>İletişim</a>` yazıldı; metin görünüyor ama tıklanınca hiçbir şey olmuyor. Neden?",
+     "options": ["href niteliği eksik", "alt niteliği eksik", "name niteliği eksik", "type niteliği eksik"], "answer": 0,
+     "explain": "Gidilecek adresi **href** (Hypertext Reference) belirtir."},
+    {"week": "bt-h5", "q": "Parola kutusuna yazılan karakterler ekranda açıkça okunuyor. Input'un türü ne yapılmalıdır?",
+     "options": ["`type=\"hidden\"`", "`type=\"secret\"`", "`type=\"text\"`", "`type=\"password\"`"], "answer": 3,
+     "explain": "`hidden` alanı tamamen görünmez yapar; karakterleri noktayla gizleyen **password**'dür."},
+    {"week": "bt-h5", "q": "Kullanıcı kutuya hiç dokunmadan formu gönderdi, sunucuya \"Eskişehir\" ulaştı. Kutu nasıl yazılmıştır?",
+     "options": ["`<input name=\"il\" value=\"Eskişehir\">`", "`<input name=\"il\" placeholder=\"Eskişehir\">`", "`<input name=\"il\" title=\"Eskişehir\">`", "`<input name=\"il\" alt=\"Eskişehir\">`"], "answer": 0,
+     "explain": "**value** gerçek başlangıç değeridir ve gönderilir; placeholder yalnızca ipucudur."},
+    {"week": "bt-h5", "q": "\"Kız / Erkek\" radio butonlarının ikisi birden seçilebiliyor. Hata nedir?",
+     "options": ["id değerleri farklı yazılmış", "name değerleri farklı yazılmış", "value değerleri farklı yazılmış", "required niteliği yazılmamış"], "answer": 1,
+     "explain": "Radio butonları **aynı name** ile gruplanır; ancak o zaman tek seçim yapılır."},
+    {"week": "bt-h5", "q": "Form gönderilince adres çubuğunda `?ad=Ali&no=12` görünüyor. Hangi yöntem kullanılmıştır?",
+     "options": ["POST", "PUT", "GET", "HEAD"], "answer": 2,
+     "explain": "**GET** verileri URL'nin sorgu bölümüne ekler. Parola gibi bilgiler için POST tercih edilir."},
     {"week": "bt-h5", "q": "Öğrenci kayıt formunda kullanıcının kendini tanıtacağı çok satırlı metin alanı hangi etiketle oluşturulur?",
-     "options": ["`<input type=\"text\">`", "`<textarea>`", "`<select>`", "`<label>`"], "answer": 1,
+     "options": ["`<input type=\"text\">`", "`<select>`", "`<textarea>`", "`<label>`"], "answer": 2,
      "explain": "`<textarea rows=\"4\" cols=\"30\">`: rows görünür satır sayısı, cols yaklaşık karakter genişliği."},
-    {"week": "bt-h5", "q": "HTML ile hazırlanan bir formdaki verilerin kaydedilmesi için ne gerekir?",
-     "options": ["Sadece `<form>` etiketi yeterlidir", "Sunucu tarafında çalışan bir sistem gerekir", "CSS kullanmak gerekir", "Dosyayı .htm olarak kaydetmek gerekir"], "answer": 1,
-     "explain": "HTML formun görünümünü ve alanlarını oluşturur; verilerin işlenmesi/kaydedilmesi sunucu tarafında yapılır."},
+    {"week": "bt-h5", "q": "Yalnız HTML ile yapılan kayıt formunda \"Gönder\"e basılıyor ama bilgiler hiçbir yerde birikmiyor. Eksik olan nedir?",
+     "options": ["Veriyi alacak sunucu tarafı program", "Forma eklenecek bir CSS dosyası", "Düğmeye verilecek bir id değeri", "Dosyanın .htm olarak kaydedilmesi"], "answer": 0,
+     "explain": "HTML veriyi toplar ve gönderir; **kaydetmek sunucunun** işidir."},
+    # ── 8. Hafta: Word ──
+    {"week": "bt-h8", "q": "Word'de içindekiler tablosu hangi sekmeden eklenir?",
+     "options": ["Ekle", "Gözden Geçir", "Sayfa Düzeni", "Başvurular"], "answer": 3,
+     "explain": "İçindekiler, dipnot, kaynakça ve resim yazısı **Başvurular** sekmesindedir."},
+    {"week": "bt-h8", "q": "Biçim Boyacısı'nı art arda birden fazla metne uygulamak için ne yapılır?",
+     "options": ["Shift basılı tutulur", "Düğmeye çift tıklanır", "Düğmeye sağ tıklanır", "Her seferinde Ctrl+Y'ye basılır"], "answer": 1,
+     "explain": "Fırçaya **çift tıklanır**, istenen metinlere uygulanır, **ESC** ile bitirilir."},
+    {"week": "bt-h8", "q": "İmleç \"bil|gi\" konumundayken (| imleç) Backspace tuşuna bir kez basılırsa ne kalır?",
+     "options": ["bigi", "bili", "big", "blgi"], "answer": 0,
+     "explain": "Backspace imlecin **solundaki** karakteri (l) siler → **bigi**. Delete olsaydı sağdaki g silinir, \"bili\" kalırdı."},
+    {"week": "bt-h8", "q": "Word'de bir paragrafın tamamını fareyle seçmenin yolu hangisidir?",
+     "options": ["Paragrafın üstüne çift tıklamak", "Ctrl basılıyken bir kez tıklamak", "Satırın başına bir kez tıklamak", "Paragrafın içine üç kez tıklamak"], "answer": 3,
+     "explain": "Üç tık paragraf, çift tık kelime, Ctrl+tık cümle, satır başına tek tık satır seçer."},
+    {"week": "bt-h8", "q": "Kaydedilmiş bir belgeyi PDF türünde kaydetmek için hangi komut seçilir?",
+     "options": ["Hızlı Kaydet", "Belgeyi Paylaş", "Farklı Kaydet", "Belgeyi Denetle"], "answer": 2,
+     "explain": "Dosyanın adı, konumu veya **türü** değişecekse **Farklı Kaydet** kullanılır; Kayıt Türü kutusundan biçim seçilir."},
+    {"week": "bt-h8", "q": "Yüzlerce kişiye aynı mektubu adları değişecek şekilde hazırlamak için hangi sekme kullanılır?",
+     "options": ["Ekle", "Postalar", "Görünüm", "Tasarım"], "answer": 1,
+     "explain": "**Adres Mektup Birleştirme** Postalar sekmesindedir."},
+    {"week": "bt-h8", "q": "Aşağıdaki kısayol – işlev eşleştirmelerinden hangisi YANLIŞTIR?",
+     "options": ["Ctrl+N → Yeni belge", "Ctrl+O → Belge aç", "F7 → Yazım ve dilbilgisi", "Ctrl+Y → Geri al"], "answer": 3,
+     "explain": "**Geri al Ctrl+Z**'dir; Ctrl+Y yeniden/yinele komutudur."},
+    {"week": "bt-h8", "q": "Word'de \"paragraf\" nasıl tanımlanır?",
+     "options": ["İki nokta arasındaki sözcükler", "İki boşluk arasındaki karakterler", "İki Enter arasında kalan her şey", "Tek satıra sığan metin"], "answer": 2,
+     "explain": "Bu yüzden satır sonunda Enter'a basılmaz; Word kendiliğinden alt satıra geçer."},
+    {"week": "bt-h8", "q": "Belgenin yazıcıdan nasıl çıkacağını gösteren ve varsayılan olan görünüm hangisidir?",
+     "options": ["Sayfa Düzeni", "Web Düzeni", "Okuma Modu", "Anahat"], "answer": 0,
+     "explain": "Word'ün varsayılan görünümü **Sayfa Düzeni**'dir. Taslak yalnız metni, Anahat başlık yapısını gösterir."},
+    {"week": "bt-h8", "q": "İçindekiler tablosu eklendikten sonra belgeye yeni başlıklar yazıldı. Tabloda görünmeleri için ne yapılmalıdır?",
+     "options": ["Belge kaydedilip yeniden açılmalı", "Tabloyu Güncelleştir komutu verilmeli", "Başlıklar yeniden numaralandırılmalı", "Yeni bir kapak sayfası eklenmeli"], "answer": 1,
+     "explain": "Başlıklara stil verildikten sonra Başvurular – İçindekiler Tablosu grubundaki **Tabloyu Güncelleştir** kullanılır."},
+    # ── 9. Hafta: Excel ──
+    {"week": "bt-h9", "q": "=TOPLA(A1;A5) formülü ne yapar?",
+     "options": ["A1'den A5'e beş hücreyi toplar", "A1'i A5'e böler", "Yalnız A1 ile A5'i toplar", "Hata verir"], "answer": 2,
+     "explain": "Noktalı virgül ayrı hücreleri belirtir. Beş hücre için iki nokta gerekir: A1:A5."},
+    {"week": "bt-h9", "q": "A1=10, A2=20, A3=30 iken =TOPLA(A1:A3)-MAK(A1:A3) kaçtır?",
+     "options": ["60", "20", "10", "30"], "answer": 3,
+     "explain": "Toplam 60, en büyük 30 → 60 − 30 = **30**."},
+    {"week": "bt-h9", "q": "E2 hücresinde 84 varken `=EĞER(E2>=85;\"Başarılı\";EĞER(E2>=70;\"Orta\";\"Geliştirilmeli\"))` ne yazar?",
+     "options": ["Başarılı", "Orta", "Geliştirilmeli", "YANLIŞ"], "answer": 1,
+     "explain": "84 ≥ 85 yanlış → ikinci EĞER'e geçilir; 84 ≥ 70 doğru → **Orta**. (Slayttaki tabloda bu satıra yanlışlıkla Başarılı yazılmış.)"},
+    {"week": "bt-h9", "q": "Hücreye hem o günün tarihini hem saati yazan formül hangisidir?",
+     "options": ["=ŞİMDİ()", "=BUGÜN()", "=TARİH()", "=SAAT()"], "answer": 0,
+     "explain": "**ŞİMDİ()** tarih ve saat, BUGÜN() yalnız tarih verir."},
+    {"week": "bt-h9", "q": "Excel'de Ctrl+Home hangi hücreye götürür?",
+     "options": ["Satırın ilk hücresine", "A1 hücresine", "Veri içeren son hücreye", "Bir sayfa yukarıya"], "answer": 1,
+     "explain": "Ctrl+Home → A1; Ctrl+End → veri içeren son hücre."},
+    {"week": "bt-h9", "q": "Excel'de filtre uygulandığında ölçüte uymayan satırlara ne olur?",
+     "options": ["Gizlenir", "Silinir", "Başka sayfaya taşınır", "Sona sıralanır"], "answer": 0,
+     "explain": "Filtre kayıtları yalnız **gizler**; filtre kaldırılınca geri gelir."},
+    {"week": "bt-h9", "q": "A1'e 5, A2'ye 10 yazıldı; iki hücre birlikte seçilip aşağı sürüklendi. A4'te ne olur?",
+     "options": ["5", "10", "20", "15"], "answer": 2,
+     "explain": "İki hücre artış miktarını (5) belirler: 5, 10, 15, **20**."},
+    {"week": "bt-h9", "q": "Hangisi geri alınamayan bir işlemdir?",
+     "options": ["Sütunun genişliğini değiştirmek", "Hücre içeriğini temizlemek", "Hücreyi biçimlendirmek", "Çalışma sayfasını silmek"], "answer": 3,
+     "explain": "Slaytta özellikle vurgulanır: **çalışma sayfası silme işleminin geri dönüşü yoktur**."},
+    {"week": "bt-h9", "q": "Ürün satışlarının aylara göre artış ve azalışını göstermek için en uygun grafik türü hangisidir?",
+     "options": ["Çizgi", "Pasta", "Sütun", "Halka"], "answer": 0,
+     "explain": "Zaman içindeki değişim **çizgi**, kategori karşılaştırması **sütun** grafiğiyle gösterilir."},
+    {"week": "bt-h9", "q": "Listeyi önce şehre, aynı şehirdekileri de soyadına göre sıralamak için ne seçilir?",
+     "options": ["A'dan Z'ye Sırala", "Filtre", "Özel Sıralama", "Hedef Ara"], "answer": 2,
+     "explain": "Birden çok sütuna göre sıralama **Özel Sıralama** ile yapılır."},
+    # ── 9. Hafta (Ek): İleri Excel ──
+    {"week": "bt-h9b", "q": "Cinsiyet B2:B8, maaş C2:C8 aralığında. Kadınların maaş toplamını veren formül hangisidir?",
+     "options": ["=ETOPLA(C2:C8;\"KADIN\";B2:B8)", "=ETOPLA(B2:B8;\"KADIN\";C2:C8)", "=EĞERSAY(B2:B8;\"KADIN\")", "=TOPLA(C2:C8;\"KADIN\")"], "answer": 1,
+     "explain": "ETOPLA(**nerede**; **ne**; **neyi topla**). EĞERSAY toplamı değil adedi verir."},
+    {"week": "bt-h9b", "q": "Kocaeli'de yaşayan kadınların maaş toplamı için doğru yazım hangisidir? (cinsiyet B, şehir F, maaş C)",
+     "options": ["=ÇOKETOPLA(B2:B8;\"KADIN\";F2:F8;\"KOCAELİ\";C2:C8)", "=ETOPLA(B2:B8;\"KADIN\";F2:F8;\"KOCAELİ\")", "=ÇOKEĞERSAY(B2:B8;\"KADIN\";F2:F8;\"KOCAELİ\")", "=ÇOKETOPLA(C2:C8;B2:B8;\"KADIN\";F2:F8;\"KOCAELİ\")"], "answer": 3,
+     "explain": "ÇOKETOPLA'da **toplanacak aralık en başta** yazılır, sonra koşul çiftleri gelir."},
+    {"week": "bt-h9b", "q": "B2 hücresinde \"ESKİŞEHİR\" varken =PARÇAAL(B2;4;3) sonucu nedir?",
+     "options": ["ESK", "HİR", "İŞE", "KİŞ"], "answer": 2,
+     "explain": "4. karakter İ (E-S-K-**İ-Ş-E**) → 3 karakter: **İŞE**."},
+    {"week": "bt-h9b", "q": "=MOD(23;4)+BÖLÜM(23;4) sonucu kaçtır?",
+     "options": ["5", "9", "23", "8"], "answer": 3,
+     "explain": "23 = 4·5 + 3 → MOD 3, BÖLÜM 5 → 3 + 5 = **8**."},
+    {"week": "bt-h9b", "q": "=DÜŞEYARA(\"KADIN\";A1:F8;4;YANLIŞ) formülündeki 4 neyi belirtir?",
+     "options": ["Sonucun alınacağı sütunu", "Aranacak satırların sayısını", "Eşleşmenin türünü", "Kaçıncı eşleşmenin alınacağını"], "answer": 0,
+     "explain": "Değer tablonun ilk sütununda aranır, eşleşen satırın **4. sütunundaki** değer yazılır. YANLIŞ tam eşleşmedir."},
+    {"week": "bt-h9b", "q": "B2:B8'de 3 sayı, 2 metin ve 2 boş hücre var. BAĞ_DEĞ_DOLU_SAY ve BAĞ_DEĞ_SAY sırasıyla kaç verir?",
+     "options": ["3 ve 5", "5 ve 3", "7 ve 3", "5 ve 2"], "answer": 1,
+     "explain": "Dolu hücreler 3 + 2 = **5**, yalnız sayı içerenler **3**."},
+    {"week": "bt-h9b", "q": "B2'de 50 varken =EĞER(B2>50;\"GEÇTİ\";\"KALDI\") ne yazar?",
+     "options": ["GEÇTİ", "DOĞRU", "KALDI", "50"], "answer": 2,
+     "explain": "50 > 50 yanlıştır → **KALDI**. 50'nin geçmesi için `>=` kullanılmalıdır."},
+    {"week": "bt-h9b", "q": "B2=\"KADIN\", C2=40 iken =VE(B2=\"KADIN\";C2>50) ve =YADA(B2=\"KADIN\";C2>50) sırasıyla ne verir?",
+     "options": ["YANLIŞ, DOĞRU", "DOĞRU, DOĞRU", "DOĞRU, YANLIŞ", "YANLIŞ, YANLIŞ"], "answer": 0,
+     "explain": "İkinci koşul yanlış: VE hepsini ister → YANLIŞ; YADA'ya biri yeter → DOĞRU."},
+    {"week": "bt-h9b", "q": "Personel tablosunda =VSEÇTOPLA(A2:H10;C1;K1:K2) yazıldı ve sonuç yanlış çıktı. Başlıklar 1. satırda olduğuna göre hata nedir?",
+     "options": ["Alan yalnızca tırnak içinde yazılabilir", "Veritabanı başlık satırını içermiyor", "Ölçüt tek bir hücreden oluşmalıdır", "Parametreler ters sırada yazılmıştır"], "answer": 1,
+     "explain": "Veritabanı ve ölçüt **başlıklarıyla birlikte** seçilir: A1:H10. Alan hücre adresi, ad veya sütun numarası olabilir."},
+    {"week": "bt-h9b", "q": "B2:B8 = 4, 9, 2, 7, 5, 1, 8 iken =KÜÇÜK(B2:B8;2) kaçtır?",
+     "options": ["1", "4", "9", "2"], "answer": 3,
+     "explain": "Küçükten büyüğe 1, **2**, 4, 5… → en küçük 2. değer 2'dir."},
+    # ── 12. Hafta: Sayı sistemleri ve mantık kapıları ──
+    {"week": "bt-h12", "q": "84₁₀ sayısının ikilik karşılığı hangisidir?",
+     "options": ["1010100₂", "1010010₂", "0010101₂", "1100100₂"], "answer": 0,
+     "explain": "64 + 16 + 4 = 84 → **1010100₂**. 0010101 kalanların ters çevrilmeden okunmuş hâlidir."},
+    {"week": "bt-h12", "q": "254₁₀ onaltılık sistemde kaçtır?",
+     "options": ["EF₁₆", "FE₁₆", "FF₁₆", "F14₁₆"], "answer": 1,
+     "explain": "254 ÷ 16 = 15 kalan 14 (E); 15 ÷ 16 = 0 kalan 15 (F) → tersten **FE₁₆**."},
+    {"week": "bt-h12", "q": "157₈ sayısının onaltılık karşılığı hangisidir?",
+     "options": ["1B7₁₆", "F6₁₆", "9D₁₆", "6F₁₆"], "answer": 3,
+     "explain": "157₈ = 001 101 111₂ → sağdan 4'lü 0110 1111 → **6F₁₆** (= 111). Slayttaki 1B7₁₆ hatalıdır; 439 eder."},
+    {"week": "bt-h12", "q": "73₈ sayısının onaltılık karşılığı hangisidir?",
+     "options": ["7B₁₆", "49₁₆", "3B₁₆", "B3₁₆"], "answer": 2,
+     "explain": "73₈ = 111 011₂ → 0011 1011 → **3B₁₆** (= 59). Slayttaki 7B₁₆ hatalıdır; 123 eder."},
+    {"week": "bt-h12", "q": "110101011₂ sekizlik sistemde kaçtır?",
+     "options": ["1AB₈", "356₈", "6530₈", "653₈"], "answer": 3,
+     "explain": "Sağdan 3'lü: 110 | 101 | 011 → 6 5 3 → **653₈**. (1AB aynı sayının onaltılık karşılığıdır.)"},
+    {"week": "bt-h12", "q": "A9₁₆ sayısının sekizlik karşılığı kaçtır?",
+     "options": ["251₈", "521₈", "124₈", "169₈"], "answer": 0,
+     "explain": "A9₁₆ = 10101001₂ → 010 101 001 → **251₈** (= 169₁₀)."},
+    {"week": "bt-h12", "q": "Yalnızca iki girişi de 1 olduğunda 0 veren kapı hangisidir?",
+     "options": ["NOR", "NAND", "XOR", "XNOR"], "answer": 1,
+     "explain": "NAND, AND'in tersidir. XOR da 1-1'de 0 verir ama 0-0'da da 0'dır."},
+    {"week": "bt-h12", "q": "Hangi ikili \"evrensel kapı\" olarak adlandırılır?",
+     "options": ["AND ve OR", "XOR ve XNOR", "NAND ve NOR", "NOT ve AND"], "answer": 2,
+     "explain": "NAND veya NOR tek başına kullanılarak bütün diğer kapılar kurulabilir."},
+    {"week": "bt-h12", "q": "A=1, B=0, C=1 için NOT(A AND (B OR C)) sonucu nedir?",
+     "options": ["1", "A'ya eşittir", "0", "Tanımsız"], "answer": 2,
+     "explain": "B OR C = 1; A AND 1 = 1; NOT 1 = **0**."},
+    {"week": "bt-h12", "q": "A=0, B=1, C=0 için (A XOR B) AND (NOT C) sonucu ile aynı sonucu veren hangisidir?",
+     "options": ["1 AND 0", "0 NOR 1", "1 XOR 1", "1 XNOR 1"], "answer": 3,
+     "explain": "0 XOR 1 = 1, NOT 0 = 1, 1 AND 1 = 1. Seçenekler: 0, 0, 0 ve **1 XNOR 1 = 1**."},
+    {"week": "bt-h12", "q": "Merdivenin altındaki ve üstündeki iki anahtar aynı lambayı kontrol ediyor; durumları farklıyken lamba yanıyor. Bu hangi kapıdır?",
+     "options": ["AND", "XOR", "OR", "NAND"], "answer": 1,
+     "explain": "Girişler farklıysa 1 → **XOR**."},
 ]

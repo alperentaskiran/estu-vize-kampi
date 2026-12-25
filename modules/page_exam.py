@@ -1,4 +1,4 @@
-"""📝 Vize Sınav Simülatörü & Yanlışlarım.
+"""📝 Final Sınav Simülatörü & Yanlışlarım.
 
 - Sekmeden ayrılıp geri dönünce aktif deneme Soru 1'e sıfırlanır (state.track_navigation → reset_exam_state).
 - Yanlış cevaplanan sorular kalıcı 'Tekrar Çözülecekler' havuzuna eklenir; havuz modunda doğru çözülen soru havuzdan çıkar.
@@ -18,7 +18,8 @@ LETTERS = "ABCDE"
 
 
 def _start(qids: list[str], retry: bool, title: str) -> None:
-    new_exam(qids, retry, title, {qid: len(QUESTION_BY_ID[qid]["options"]) for qid in qids})
+    new_exam(qids, retry, title, {qid: len(QUESTION_BY_ID[qid]["options"]) for qid in qids},
+             {qid: QUESTION_BY_ID[qid]["answer"] for qid in qids})
 
 
 def _setup() -> None:
@@ -57,7 +58,7 @@ def _question(exam: dict) -> None:
 
     st.progress((exam["idx"] + (1 if answered else 0)) / total, text=f"Soru {exam['idx'] + 1} / {total}")
     st.markdown(f"""<div class="qcard"><div class="qmeta">{course['icon']} {ui.esc(course['name'])} · {ui.esc(WEEK_BY_ID[q['week']][1]['title'])}</div>
-<div class="qtext">{ui.esc(q['q'])}</div></div>""", unsafe_allow_html=True)
+<div class="qtext">{ui.inline_code(q['q'])}</div></div>""", unsafe_allow_html=True)
     if q.get("code"):
         st.code(q["code"], language="c" if q.get("lang") == "c" else "csharp")
     if q.get("stdin"):
@@ -119,7 +120,7 @@ def _summary(exam: dict) -> None:
     pct = round(100 * correct / total) if total else 0
     st.markdown(f"""<div class="card"><h4>🏁 {ui.esc(exam['title'])} tamamlandı</h4>
 <div class="stat">{correct} / {total} · %{pct}</div>{ui.progress_bar(correct / total if total else 0)}
-<div class="sub">{'Harika! Vizeye hazırsın. 🚀' if pct >= 85 else 'İyi gidiyor — yanlışlarını tekrar çöz.' if pct >= 60 else 'Konu anlatımına dönüp yanlışlarını tekrar et.'}</div></div>""",
+<div class="sub">{'Harika! Finale hazırsın. 🚀' if pct >= 85 else 'İyi gidiyor — yanlışlarını tekrar çöz.' if pct >= 60 else 'Konu anlatımına dönüp yanlışlarını tekrar et.'}</div></div>""",
                 unsafe_allow_html=True)
     by_course = {}
     for qid in exam["qids"]:

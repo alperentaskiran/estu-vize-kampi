@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import html
+import re
 
 import streamlit as st
+
+from data.curriculum import EXAM_START
+
+MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 CSS = """
 <style>
@@ -88,13 +93,14 @@ header[data-testid="stHeader"] { background: transparent; }
 .ed-title { color: var(--muted); flex: 1; min-width: 160px; } .ed-lang { color: #a5b4fc; font-weight: 600; }
 .st-key-code_editor { margin-top: -1rem; }
 .st-key-code_editor pre { border-radius: 0 0 14px 14px !important; border: 1px solid #1f2a4d; border-top: none; background: #05070f !important;
-                          min-height: 420px; max-height: 74vh; }
+                          min-height: 420px; max-height: none !important; height: auto !important; }  /* kod hiçbir zaman dikeyde kesilmesin */
 .st-key-code_editor pre code { font-size: 1.12rem !important; line-height: 1.75 !important; }
 .ed-status { display:flex; flex-wrap:wrap; gap: 6px 18px; justify-content:space-between; padding: 8px 4px 12px; color: var(--muted); font-size: .95rem; }
 
 .qcard { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 10px; }
 .qmeta { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
 .qtext { font-size: 1.3rem; font-weight: 600; line-height: 1.6; }
+.qtext code { font-size: .92em; font-weight: 500; padding: .1em .35em; border-radius: 6px; color: #fde68a; background: rgba(253,230,138,.09); overflow-wrap: anywhere; }
 
 textarea { font-size: .9rem !important; line-height: 1.45 !important; }
 div[data-testid="stSegmentedControl"] button { font-weight: 600; }
@@ -126,13 +132,22 @@ def esc(text) -> str:
     return html.escape(str(text))
 
 
+def inline_code(text) -> str:
+    """HTML kaçışlar ve `ters tırnak` arasındaki kısımları kod yazı tipiyle gösterir."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(text))
+
+
+def date_tr(d) -> str:
+    return f"{d.day} {MONTHS_TR[d.month - 1]}"
+
+
 def hero(title: str, subtitle: str, days_left: int) -> None:
     if days_left > 0:
-        cd = f"<b>{days_left}</b><span>gün kaldı · 9 Kasım</span>"
+        cd = f"<b>{days_left}</b><span>gün kaldı · {date_tr(EXAM_START)}</span>"
     elif days_left == 0:
-        cd = "<b>BUGÜN</b><span>vizeler başlıyor — başarılar!</span>"
+        cd = "<b>BUGÜN</b><span>finaller başlıyor — başarılar!</span>"
     else:
-        cd = "<b>🎯</b><span>vize dönemi</span>"
+        cd = "<b>🎯</b><span>final dönemi</span>"
     st.markdown(f"""<div class="hero"><div><h1>{esc(title)}</h1><p>{esc(subtitle)}</p></div>
 <div class="countdown">{cd}</div></div>""", unsafe_allow_html=True)
 
@@ -157,7 +172,10 @@ def concept_grid(concepts: list[tuple[str, str]], cols: int = 3) -> None:
 
 def table_md(columns: list[str], rows: list[list[str]]) -> str:
     def cell(v):
-        return str(v).replace("|", "\\|").replace("\n", "<br>")
+        v = str(v).replace("|", "\\|")
+        if "\n" in v:  # çok satırlı kod: girinti ve <= gibi operatörler korunur
+            return "<br>".join("`" + ln.replace(" ", "\u00a0") + "`" for ln in v.split("\n") if ln.strip())
+        return v
     out = ["| " + " | ".join(cell(c) for c in columns) + " |", "|" + "---|" * len(columns)]
     out += ["| " + " | ".join(cell(c) for c in r) + " |" for r in rows]
     return "\n".join(out)

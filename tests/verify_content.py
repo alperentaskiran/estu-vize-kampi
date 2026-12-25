@@ -5,6 +5,7 @@ Kullanım:  python tests/verify_content.py            (tüm kontroller, ağ gere
 """
 
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -48,8 +49,21 @@ for q in QUESTIONS:
     check(len(set(q["options"])) == 4, f"{q['id']}: şıklar tekrarlı")
     check(0 <= q["answer"] < len(q["options"]), f"{q['id']}: geçersiz cevap indeksi")
     check(q["explain"].strip(), f"{q['id']}: çözüm açıklaması yok")
+    # doğru şık uzunluğuyla kendini belli etmemeli
+    lens = [len(re.sub(r"[`*]", "", o)) for o in q["options"]]
+    longest_wrong = max(n for i, n in enumerate(lens) if i != q["answer"])
+    check(lens[q["answer"]] - longest_wrong <= 5, f"{q['id']}: doğru şık diğerlerinden belirgin uzun")
     if q.get("run"):
         check(q.get("lang") in ("c", "csharp"), f"{q['id']}: run var ama lang yok")
+
+for c in COURSES:  # doğru cevaplar A/B/C/D'ye dengeli dağılmalı
+    pos = [sum(q["course"] == c["id"] and q["answer"] == i for q in QUESTIONS) for i in range(4)]
+    check(max(pos) - min(pos) <= 2, f"{c['id']}: doğru şık konumları dengesiz {pos}")
+
+for t in TEMPLATES:  # editörde taşma / bozuk girinti olmasın
+    for n, line in enumerate(t["code"].split("\n"), 1):
+        check(len(line) <= 90, f"{t['id']}:{n}: satır çok uzun ({len(line)})")
+        check("\t" not in line and line == line.rstrip(), f"{t['id']}:{n}: sekme veya satır sonu boşluğu")
 
 print(f"Yapısal kontrol: {len(COURSES)} ders, {len(QUESTIONS)} soru, {len(TEMPLATES)} şablon — {len(errors)} hata")
 

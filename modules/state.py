@@ -6,7 +6,7 @@ import random
 
 import streamlit as st
 
-PAGE_COCKPIT = "📊 Vize Kokpiti"
+PAGE_COCKPIT = "📊 Final Kokpiti"
 PAGE_NOTES = "📚 Ders Özetleri"
 PAGE_LAB = "💻 Ders Kodları"
 PAGE_EXAM = "📝 Sınav & Yanlışlarım"
@@ -42,9 +42,23 @@ def open_in_lab(template_id: str) -> None:
 
 
 # ── Sınav motoru ──
-def new_exam(question_ids: list[str], retry_mode: bool, title: str, options_count: dict[str, int]) -> None:
+def balanced_order(question_ids: list[str], answers: dict[str, int], options_count: dict[str, int], rng: random.Random) -> dict[str, list[int]]:
+    """Şıkları karıştırır; doğru cevap A/B/C/D'ye eşit dağılır ve art arda en fazla 2 kez aynı harfe gelir."""
+    slots: list[int] = []
+    while len(slots) < len(question_ids):
+        slots += rng.sample(range(4), 4)
+    order = {}
+    for qid, slot in zip(question_ids, slots):
+        others = [i for i in range(options_count[qid]) if i != answers[qid]]
+        rng.shuffle(others)
+        others.insert(min(slot, len(others)), answers[qid])
+        order[qid] = others
+    return order
+
+
+def new_exam(question_ids: list[str], retry_mode: bool, title: str, options_count: dict[str, int], answers: dict[str, int]) -> None:
     rng = random.Random()
-    order = {qid: rng.sample(range(n), n) for qid, n in options_count.items()}
+    order = balanced_order(question_ids, answers, options_count, rng)
     st.session_state.exam = {
         "qids": question_ids, "idx": 0, "answers": {}, "order": order, "retry": retry_mode, "title": title,
         "nonce": rng.randrange(10**9), "finished": False, "saved": False,

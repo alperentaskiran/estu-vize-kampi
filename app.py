@@ -1,4 +1,4 @@
-"""ESTÜ Vize Kampı — Bulut Bilişim Operatörlüğü çalışma platformu ve ders kodları arşivi.
+"""ESTÜ Final Kampı — Bulut Bilişim Operatörlüğü çalışma platformu ve ders kodları arşivi.
 
 Çalıştırma:  streamlit run app.py
 """
@@ -7,7 +7,7 @@ from datetime import date
 
 import streamlit as st
 
-st.set_page_config(page_title="ESTÜ Vize Kampı", page_icon="🎓", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="ESTÜ Final Kampı", page_icon="🎓", layout="wide", initial_sidebar_state="collapsed")
 
 from data.curriculum import COURSES, EXAM_START, QUESTIONS, TEMPLATES  # noqa: E402
 from modules import page_cockpit, page_exam, page_lab, page_notes, state, ui  # noqa: E402
@@ -15,8 +15,8 @@ from modules import page_cockpit, page_exam, page_lab, page_notes, state, ui  # 
 state.init()
 ui.inject_css()
 
-ui.hero("🎓 ESTÜ Vize Kampı · Bulut Bilişim Operatörlüğü",
-        f"{len(COURSES)} ders · {len(QUESTIONS)} vize provası sorusu · {len(TEMPLATES)} ders kodu (C/C#)",
+ui.hero("🎓 ESTÜ Final Kampı · Bulut Bilişim Operatörlüğü",
+        f"{len(COURSES)} ders · {len(QUESTIONS)} final provası sorusu · {len(TEMPLATES)} ders kodu (C/C#)",
         (EXAM_START - date.today()).days)
 
 st.segmented_control("Sayfa", state.PAGES, key="nav", label_visibility="collapsed")

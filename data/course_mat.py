@@ -5,6 +5,7 @@ Kaynaklar: KÜMELER ve SAYILAR.pdf (+ ALIŞTIRMALAR), CEBİRSEL İFADELERİN ÇA
 DENKLEMLER-EŞİTSİZLİKLER.pdf (+ Alıştırmalar), FONKSİYONLAR.pdf, FONKSİYONLAR ve LİMİT ALIŞTIRMALAR.pdf, LİMİT I.pdf.
 Formül/grafik içeren sayfalar (LİMİT I tamamen, iki alıştırma PDF'i ve FONKSİYONLAR'ın çoğu görüntü tabanlı) görsel olarak okundu.
 Alıştırmaların çözümleri kaynakta yoksa elle hesaplanıp kontrol edildi.
+Final dönemi eklemeleri: VEKTÖRLER.pptx, DÜZLEMDE_ve_UZAYDA__DOĞRU.pptx, LİNEER_DENKLEM_SİSTEMLERİ_SUNU.pdf.
 """
 
 COURSE = {
@@ -16,7 +17,8 @@ COURSE = {
     "teacher": "",
     "sources": ["KÜMELER ve SAYILAR.pdf", "KÜMELER ve SAYILAR_ALIŞTIRMALAR.pdf", "CEBİRSEL İFADELERİN ÇARPANLARINA AYRILMASI.pdf",
                 "DENKLEMLER-EŞİTSİZLİKLER.pdf", "Denklemler_Eşitsizlikler Alıştırmalar.pdf", "FONKSİYONLAR.pdf",
-                "FONKSİYONLAR ve LİMİT ALIŞTIRMALAR.pdf", "LİMİT I.pdf"],
+                "FONKSİYONLAR ve LİMİT ALIŞTIRMALAR.pdf", "LİMİT I.pdf",
+                "VEKTÖRLER.pptx", "DÜZLEMDE_ve_UZAYDA__DOĞRU.pptx", "LİNEER_DENKLEM_SİSTEMLERİ_SUNU.pdf"],
     "weeks": [
         {
             "id": "mat-k1",
@@ -470,6 +472,275 @@ lim(x→4)(x² − 4x)/(x − 4) = 4 · lim(x→−1)(x|x| + 1)/(x + 1) = 2 (x <
                        ("mat_parcali_limit.jpg", "Parçalı fonksiyonda x → 2 limiti = 5 (LİMİT I s.14)")],
             "templates": [],
         },
+        {
+            "id": "mat-k6",
+            "title": "6. Konu — Vektörler",
+            "sources": ["VEKTÖRLER.pptx"],
+            "summary": """
+**Vektör:** yönü ve büyüklüğü olan geometrik nesne. Başlangıcı orijin, ucu (v₁, v₂, v₃) olan vektör **v = ⟨v₁, v₂, v₃⟩** ile gösterilir (konum vektörü).
+**Eşit vektörler:** yönü **ve** uzunluğu aynı olanlar; başlangıç noktaları farklı olabilir.
+
+**İki noktadan vektör — "uç eksi baş":** P(x₁, y₁, z₁), Q(x₂, y₂, z₂) → **PQ = ⟨x₂ − x₁, y₂ − y₁, z₂ − z₁⟩**
+
+**Örnek:** A(1, 2, 3), B(6, 4, 2), D(1, 0, −2) ve AB = CD ise C nedir?
+AB = ⟨5, 2, −1⟩. D − C = ⟨5, 2, −1⟩ → C = (1 − 5, 0 − 2, −2 + 1) = **(−4, −2, −1)**.
+
+**Uzunluk (norm):** ‖v‖ = √(v₁² + v₂² + v₃²) — iki nokta arasındaki uzaklık da budur.
+P(1, 2, 3), Q(6, 4, 2) için PQ = ⟨5, 2, −1⟩ ve ‖PQ‖ = √(25 + 4 + 1) = **√30**.
+
+> ⚠️ **Slayt 8'deki soru ile çözüm uyuşmuyor:** soruda P(1, 2, 3), Q(6, 4, 2) yazıyor, çözümde ise P(−3, 4, 1), Q(−5, 2, 2) kullanılmış. O noktalar için ⟨−2, −2, 1⟩ ve uzunluk **3** doğrudur; sorudaki noktalar için sonuç **√30**'dur.
+
+**Toplama ve skalerle çarpma** bileşen bileşen yapılır: u + v = ⟨u₁+v₁, u₂+v₂, u₃+v₃⟩ · ku = ⟨ku₁, ku₂, ku₃⟩.
+Toplamın geometrisi: **uç uca ekleme** veya **paralelkenar kuralı**. k ≠ 0 ile çarpma **doğrultuyu değiştirmez**; büyüklüğü |k| katına çıkarır, **k < 0 ise yön tersine döner**.
+
+**Örnek:** u = ⟨−1, 3, 1⟩, v = ⟨4, 7, 0⟩
+* 2u + 3v = ⟨−2, 6, 2⟩ + ⟨12, 21, 0⟩ = **⟨10, 27, 2⟩**
+* u − v = **⟨−5, −4, 1⟩**
+* ‖½u‖ = ½‖u‖ = **½√11**
+
+**Özellikler:** u + v = v + u · (u + v) + w = u + (v + w) · u + 0 = u · u + (−u) = 0 · a(bu) = (ab)u · a(u + v) = au + av · (a + b)u = au + bu
+
+**Birim vektör:** uzunluğu 1 olan vektör. **i = ⟨1, 0, 0⟩, j = ⟨0, 1, 0⟩, k = ⟨0, 0, 1⟩**; v = v₁i + v₂j + v₃k.
+**v yönündeki birim vektör: u = v / ‖v‖.** v = ⟨1, −2, 4⟩ → ‖v‖ = √21 → u = ⟨1/√21, −2/√21, 4/√21⟩.
+
+**Skaler (iç, nokta) çarpım:** **u · v = u₁v₁ + u₂v₂ + u₃v₃** — sonuç **sayıdır**.
+* ⟨1, −2, −1⟩ · ⟨−6, 2, −3⟩ = −6 − 4 + 3 = **−7**
+* (½i + 3j + k) · (4i − j + 2k) = 2 − 3 + 2 = **1**
+
+Özellikler: u · u = ‖u‖² · u · v = v · u · u · (v + w) = u · v + u · w · (au) · v = a(u · v) · 0 · u = 0
+**Açı:** **cos θ = (u · v) / (‖u‖ ‖v‖)**
+**Diklik (ortogonallik): u · v = 0.** ⟨3, −2⟩ · ⟨4, 6⟩ = 12 − 12 = 0 → dik.
+
+**Vektörel çarpım:** yalnız **üç boyutta** tanımlı, sonuç **vektördür** ve hem u'ya hem v'ye **diktir** (yön: **sağ el kuralı**).
+**u × v = (‖u‖ ‖v‖ sin θ) n**, n birim vektör.
+
+**Determinant formülü:** **u × v = (u₂v₃ − u₃v₂) i − (u₁v₃ − u₃v₁) j + (u₁v₂ − u₂v₁) k** (ortadaki terimin **eksi** işaretine dikkat!)
+**Örnek:** u = 2i + j + k, v = −4i + 3j + k → (1 − 3)i − (2 + 4)j + (6 + 4)k = **−2i − 6j + 10k**
+*Sağlama:* u · (u × v) = −4 − 6 + 10 = 0 ✔
+
+**Paralellik: u × v = 0** (sıfırdan farklı vektörler için gerek ve yeter).
+Özellikler: **v × u = −(u × v)** · (ru) × (sv) = (rs)(u × v) · u × (v + w) = u × v + u × w · 0 × u = 0 · u × (v × w) = (u · w)v − (u · v)w
+""",
+            "concepts": [
+                ("Konum vektörü", "Başlangıcı orijin olan vektör."),
+                ("Norm ‖v‖", "Vektörün uzunluğu: √(v₁² + v₂² + v₃²)."),
+                ("Birim vektör", "Uzunluğu 1; v yönündeki: v/‖v‖."),
+                ("i, j, k", "Standart birim (baz) vektörler."),
+                ("Skaler çarpım", "Sonucu sayı; 0 ise vektörler dik."),
+                ("Vektörel çarpım", "Sonucu iki vektöre de dik vektör; 0 ise paralel."),
+                ("Sağ el kuralı", "u × v'nin yönünü belirler."),
+            ],
+            "must": [
+                "PQ = Q − P (uç eksi baş)",
+                "‖v‖ = √(v₁² + v₂² + v₃²)",
+                "Birim vektör = v/‖v‖",
+                "u · v sayı, u × v vektördür",
+                "Dik ⇔ u · v = 0; paralel ⇔ u × v = 0",
+                "cos θ = u · v / (‖u‖‖v‖)",
+                "u × v'de j teriminin işareti eksi",
+                "v × u = −(u × v): sıra önemli",
+                "2i + j + k ile −4i + 3j + k → −2i − 6j + 10k",
+            ],
+            "cheat": [
+                {"title": "İki çarpımın farkı", "columns": ["", "Skaler u · v", "Vektörel u × v"], "rows": [
+                    ["Sonuç", "Sayı", "Vektör"], ["Boyut", "2 ve 3 boyut", "Yalnız 3 boyut"], ["Formül", "‖u‖‖v‖ cos θ", "‖u‖‖v‖ sin θ · n"],
+                    ["Sıfırsa", "Dik", "Paralel"], ["Yer değişince", "Aynı", "İşaret değişir"]]},
+                {"title": "Formüller", "columns": ["Ne?", "Formül"], "rows": [
+                    ["İki noktadan vektör", "⟨x₂ − x₁, y₂ − y₁, z₂ − z₁⟩"], ["Uzunluk", "√(v₁² + v₂² + v₃²)"], ["Birim vektör", "v/‖v‖"], ["Açı", "cos θ = u · v/(‖u‖‖v‖)"]]},
+            ],
+            "images": [("mat_vektor_konum.jpg", "PQ vektörü ve ona eşit konum vektörü v (VEKTÖRLER slayt 3)"),
+                       ("mat_vektor_toplam.jpg", "Vektör toplamı ve paralelkenar kuralı (slayt 9)"),
+                       ("mat_skaler_carpma.jpg", "Skalerle çarpma: 1,5u, 2u, −2u (slayt 10)"),
+                       ("mat_vektorel_carpim.jpg", "Vektörel çarpım ve sağ el kuralı (slayt 18)")],
+            "templates": [],
+        },
+        {
+            "id": "mat-k7",
+            "title": "7. Konu — Düzlemde ve Uzayda Doğru",
+            "sources": ["DÜZLEMDE_ve_UZAYDA__DOĞRU.pptx"],
+            "summary": """
+**Öklid uzayları:** R¹ (reel eksen, nokta: a) · R² (düzlem, nokta: (x, y)) · R³ (uzay, nokta: (x, y, z)).
+
+**Bir noktası ve doğrultusu bilinen doğru:** A(x₀, y₀) noktasından geçen, **v = (a, b)** vektörüne paralel doğru
+
+| Denklem | Düzlemde | Uzayda, v = (a, b, c) |
+|---|---|---|
+| **Vektörel** | OP = OA + λv | OP = OA + λv |
+| **Parametrik** | x = x₀ + λa, y = y₀ + λb | x = x₀ + λa, y = y₀ + λb, z = z₀ + λc |
+| **Kartezyen** | (x − x₀)/a = (y − y₀)/b | (x − x₀)/a = (y − y₀)/b = (z − z₀)/c |
+| **Genel** | Ax + By + C = 0 | (tek denklemle yazılamaz) |
+
+**Doğrultman vektörü** doğruya **paralel**, **normal vektörü** doğruya **diktir**. Ax + By + C = 0 için normal **(A, B)**, doğrultman **(−B, A)** alınabilir.
+
+**Örnek:** A(1, 3), v = (2, −2)
+* Parametrik: x = 1 + 2λ, y = 3 − 2λ
+* Kartezyen: (x − 1)/2 = (y − 3)/(−2)
+* Genel: −2x + 2 = 2y − 6 → **x + y − 4 = 0** (sağlama: 1 + 3 − 4 = 0 ✔)
+
+**İki noktası bilinen doğru:** doğrultman **AB = (x₂ − x₁, y₂ − y₁)** alınır: x = x₁ + λ(x₂ − x₁), y = y₁ + λ(y₂ − y₁) ·
+kartezyen: **(x − x₁)/(x₂ − x₁) = (y − y₁)/(y₂ − y₁)**; uzayda bir de z terimi eklenir.
+
+> ⚠️ **Slayt 11 ve 20'de** kartezyen denklemin ilk paydası **x₁ − x₂** yazılmış; doğrusu **x₂ − x₁**'dir (parametrik denklemden λ çekilince görülür). İşaret hatası doğruyu tamamen değiştirir.
+
+**Eğim (m):** doğrunun x ekseniyle **pozitif yönde** yaptığı açının tanjantı.
+* İki noktadan: **m = (y₂ − y₁)/(x₂ − x₁)**
+* Genel denklemden (B ≠ 0): **m = −A/B** · y = ax + b biçiminde: **m = a**
+* Bir noktası ve eğimi bilinen doğru: **y − y₀ = m(x − x₀)**
+
+**Örnek:** 3x − 2y + 5 = 0 → y = (3/2)x + 5/2 → **m = 3/2** (−A/B = −3/(−2) = 3/2 ✔)
+
+**Paralel doğrular:** u = λv, yani **m₁ = m₂**.
+*Örnek:* d₁: x = 1 + kt, y = 3 − 4t ve d₂: x = 5 + 3p, y = 2 + 2p paralel ise (k, −4) = λ(3, 2) → λ = −2 → **k = −6**.
+
+**Dik doğrular:** u · v = 0, yani **m₁ · m₂ = −1**.
+*Örnek:* d₁: x = 2 + 2t, y = 3 + t ve d₂: x = −1 + kp, y = 5 + 4p dik ise 2k + 4 = 0 → **k = −2**.
+
+> Slayt 16'da eğim cümlesinde "dik" yerine yanlışlıkla "paralel ise eğimleri eşittir" yazılmış; altındaki m₁ · m₂ = −1 formülü doğrudur.
+
+**Uzayda örnek:** A(1, 2, 3) ve B(4, 0, 5)'ten geçen doğru: AB = (3, −2, 2) → x = 1 + 3λ, y = 2 − 2λ, z = 3 + 2λ → (x − 1)/3 = (y − 2)/(−2) = (z − 3)/2.
+Bir noktanın doğru üzerinde olması için **bütün oranlar aynı λ'yı** vermelidir: (7, −2, 7) → 2, 2, 2 ✔ üzerindedir.
+""",
+            "concepts": [
+                ("Doğrultman vektörü", "Doğruya paralel vektör; parametrenin katsayıları."),
+                ("Normal vektörü", "Doğruya dik vektör; Ax + By + C = 0 için (A, B)."),
+                ("Parametrik denklem", "x = x₀ + λa, y = y₀ + λb (uzayda z = z₀ + λc)."),
+                ("Kartezyen denklem", "(x − x₀)/a = (y − y₀)/b = (z − z₀)/c."),
+                ("Genel denklem", "Ax + By + C = 0 (düzlemde)."),
+                ("Eğim", "x ekseniyle pozitif yöndeki açının tanjantı; m = −A/B."),
+            ],
+            "must": [
+                "Nokta + doğrultman → vektörel, parametrik, kartezyen, genel denklem",
+                "Parametrik denklemde λ'nın katsayıları doğrultman vektörüdür",
+                "m = (y₂ − y₁)/(x₂ − x₁) = −A/B",
+                "y − y₀ = m(x − x₀)",
+                "Paralel: m₁ = m₂; dik: m₁ · m₂ = −1",
+                "Paralel: u = λv; dik: u · v = 0",
+                "A(1, 3), v = (2, −2) → x + y − 4 = 0",
+                "Kartezyen payda x₂ − x₁ (slaytta ters yazılmış)",
+            ],
+            "cheat": [
+                {"title": "Doğru denklemleri", "columns": ["Bilinen", "Denklem"], "rows": [
+                    ["Nokta + vektör", "x = x₀ + λa, y = y₀ + λb"], ["İki nokta", "(x − x₁)/(x₂ − x₁) = (y − y₁)/(y₂ − y₁)"],
+                    ["Nokta + eğim", "y − y₀ = m(x − x₀)"], ["Uzayda nokta + vektör", "(x − x₀)/a = (y − y₀)/b = (z − z₀)/c"]]},
+                {"title": "Paralel ve dik", "columns": ["", "Eğim", "Doğrultman"], "rows": [["Paralel", "m₁ = m₂", "u = λv"], ["Dik", "m₁ · m₂ = −1", "u · v = 0"]]},
+            ],
+            "images": [("mat_dogru_iki_nokta_egim.jpg", "İki noktası verilen doğrunun eğimi (slayt 13)"),
+                       ("mat_paralel_dogrular.jpg", "Paralel doğrular ve çözümlü örnek (slayt 15)"),
+                       ("mat_dik_dogrular.jpg", "Dik doğrular: u · v = 0 ve m₁ · m₂ = −1 (slayt 16)")],
+            "templates": [],
+        },
+        {
+            "id": "mat-k8",
+            "title": "8. Konu — Lineer Denklem Sistemleri ve Matrisler",
+            "sources": ["LİNEER_DENKLEM_SİSTEMLERİ_SUNU.pdf"],
+            "summary": """
+*Gösterim: matris satırları noktalı virgülle ayrılmıştır. [1 3; 2 0] → 1. satır (1 3), 2. satır (2 0).*
+
+### Lineer denklem sistemleri
+**Lineer denklem:** a₁x₁ + a₂x₂ + … + aₙxₙ = b. Örnek: 6x₁ − 3x₂ + 4x₃ = −13 için (2, 3, −4) bir çözümdür: 12 − 9 − 16 = −13 ✔
+
+| Çözüm | Sistem | Düzlemde iki doğru | Yok etme sonunda |
+|---|---|---|---|
+| **Tek çözüm** | **Tutarlı** | Kesişir | y = 3 gibi tek değer |
+| **Sonsuz çözüm** | **Tutarlı** | Çakışık | 0 = 0 |
+| **Çözüm yok** | **Tutarsız** | Paralel | 0 = 21 gibi çelişki |
+
+* x − 3y = −7, 2x + y = 7 → 7y = 21 → **(2, 3)**, tek çözüm
+* x − 3y = 8, 2x − 6y = 16 → 0 = 0 → **sonsuz çözüm**
+* x − 3y = −7, 2x − 6y = 7 → 0 = 21 → **çözüm yok**
+* x + 2y − 3z = −4, 2x + y − 3z = 4 → y = z − 4, x = z + 4, z serbest → **bir parametreye bağlı sonsuz çözüm**
+
+**Homojen sistem:** bütün sabitler 0. **Aşikâr çözüm** (0, 0, …, 0) her zaman vardır, dolayısıyla homojen sistem **daima tutarlıdır**.
+**Kare sistem:** bilinmeyen sayısı = denklem sayısı.
+**Üç düzlem:** tek noktada kesişirse tek çözüm · bir doğru boyunca kesişirse sonsuz çözüm · en az ikisi paralel veya ikişer ikişer farklı doğrularda kesişiyorsa çözüm yok.
+
+### Matris türleri
+**m × n matris:** m **satır**, n **sütun**; aᵢⱼ i. satır j. sütundaki eleman.
+* **Kare:** m = n · **Köşegen:** köşegen dışı elemanlar 0 · **Birim Iₙ:** köşegeni 1, kalanı 0 · **Sıfır matris:** bütün elemanlar 0
+* **Üst üçgensel:** köşegenin **altı** 0 · **Alt üçgensel:** köşegenin **üstü** 0
+* **Eşit matrisler:** boyut ve karşılıklı elemanlar aynı. [x+3 −1; 4 5] = [6 y; z−3 5] → x = 3, y = −1, z = 7
+* **Transpoze Aᵀ:** satırlar sütun olur, **m × n → n × m**
+
+### Matris işlemleri
+**Toplama/çıkarma:** yalnız **aynı boyutta**, karşılıklı elemanlarla. [1 −2 3; 2 −1 4] + [0 2 1; 1 3 −4] = [1 0 4; 3 2 0]
+**Sayıyla çarpma:** her eleman çarpılır. 3·[1 −5 2; 2 3 4] = [3 −15 6; 6 9 12]
+**İç çarpım (satır · sütun):** (2 3 −4)·(−1 7 5)ᵀ = −2 + 21 − 20 = **−1**
+
+**Matris çarpımı:** **(m × n)·(n × p) = m × p**. İçteki sayılar eşit değilse çarpım **tanımsızdır**. cᵢⱼ = A'nın i. satırı · B'nin j. sütunu.
+A = [2 4; −3 0; 1 −1] (3×2), B = [9 −2; 0 1] (2×2) → AB = **[18 0; −27 6; 9 −3]** (3×2). BA ise tanımsızdır (2×2 ile 3×2).
+
+🔑 Genelde **AB ≠ BA**. Özellikler: A + B = B + A · A(BC) = (AB)C · A(B + C) = AB + AC · AI = IA = A · (Aᵀ)ᵀ = A · (A + B)ᵀ = Aᵀ + Bᵀ · **(AB)ᵀ = BᵀAᵀ** (sıra ters döner)
+
+### Ters matris
+**A·A⁻¹ = A⁻¹·A = I.** Yalnız **kare** matrislerin tersi olabilir, ama **her karenin tersi yoktur**. Ters tektir ve (A⁻¹)⁻¹ = A.
+A = [1 3; 2 0] → A⁻¹ = **[0 1/2; 1/3 −1/6]**
+
+**Gauss yöntemi:** [A : I] yazılır, satır işlemleriyle sol taraf I yapılır; sağda **A⁻¹** çıkar.
+A = [1 1 1; 0 2 3; 5 5 1] → A⁻¹ = [13/8 −1/2 −1/8; −15/8 1/2 3/8; 5/4 0 −1/4]
+
+### İlkel satır işlemleri ve basamak biçimi
+**Üç işlem:** 1) iki satırın yerini değiştir 2) bir satırı **sıfırdan farklı** sayıyla çarp 3) bir satırın katını **başka** satıra ekle.
+**Satır eşolon:** her satırın sıfırdan farklı ilk elemanı 1 (öncü 1), altındaki elemanlar 0, öncü 1'ler aşağı indikçe sağa kayar, sıfır satırlar altta.
+**Satırca indirgenmiş eşolon:** ek olarak öncü 1'lerin **üstü de** 0.
+[1 2 0 4; 0 0 0 0; 0 0 1 −3] eşolon **değildir** (sıfır satır ortada). [1 0 3 4; 0 2 −2 5; 0 0 1 2] de değildir (2. satırın ilk elemanı 2).
+
+### Sistemi matrisle çözme
+**AX = B**: A **katsayılar**, X **bilinmeyenler**, B **sabitler** matrisi. **Genişletilmiş matris: [A : B].**
+
+| Yöntem | Nereye kadar? |
+|---|---|
+| **Gauss eliminasyon** | **Satır eşolon** form, sonra geriye doğru yerine koyma |
+| **Gauss-Jordan** | **Satırca indirgenmiş** eşolon form, çözüm doğrudan okunur |
+| **Ters matris** | **X = A⁻¹·B** (A kare ve tersi varsa; sıra önemli!) |
+
+* x + 2y + 3z = 9, 2x − y + z = 8, 3x − z = 3 → z = 3, y = −1, x = 2 → **(2, −1, 3)**
+* x + 2y + 3z = 6, 2x − 3y + 2z = 14, 3x + y − z = −2 → **(1, −2, 3)**
+* x₁ + 2x₂ + 2x₃ = 3, 3x₁ + x₂ = 0, x₁ + x₂ + x₃ = 2; A⁻¹ = [−1 0 2; 3 1 −6; −2 −1 5] → X = A⁻¹B = **(1, −3, 4)**
+
+**Eşolon formdan çözüm sayısı:**
+* Son satır **[0 0 … 0 : 1]** → 0 = 1 çelişkisi → **çözüm yok**
+* Çelişki yok ve öncü 1 sayısı = bilinmeyen sayısı → **tek çözüm**
+* Çelişki yok ve öncü 1 sayısı < bilinmeyen sayısı → **sonsuz çözüm**, parametre sayısı = bilinmeyen − öncü 1. Örnek: 5 bilinmeyen, 4 öncü 1 → 1 parametre; 5 bilinmeyen, 2 öncü 1 → 3 parametre
+
+> ⚠️ **Slaytlardaki iki yazım hatası:** üç bilinmeyenli örnekte "y = 2 yardımı ile" yazıyor, hesaplanan değer **y = −2**'dir. Üç parametreli örnekte x₄ = 1/2 − 1/(2t) yazılmış; doğrusu **x₄ = 1/2 − t/2**'dir (yanındaki x₄ = 1/2 − ½x₅ satırıyla uyumlu olan bu).
+> Slayt başındaki konu listesinde **Determinantlar** da var ama bu dosyada anlatılmıyor.
+""",
+            "concepts": [
+                ("Tutarlı / tutarsız", "En az bir çözümü var / hiç çözümü yok."),
+                ("Homojen sistem", "Sabitleri 0 olan sistem; aşikâr çözümü daima vardır."),
+                ("Birim matris I", "Köşegeni 1, kalanı 0; AI = IA = A."),
+                ("Transpoze Aᵀ", "Satırlarla sütunların yer değiştirmesi."),
+                ("Genişletilmiş matris", "[A : B]; katsayılar ve sabitler yan yana."),
+                ("Satır eşolon form", "Öncü 1'ler ve altlarında sıfırlar."),
+                ("Gauss-Jordan", "Satırca indirgenmiş eşolon forma kadar gidip çözümü okuma."),
+                ("Ters matris", "A·A⁻¹ = I; [A : I] → [I : A⁻¹]."),
+            ],
+            "must": [
+                "0 = 0 → sonsuz çözüm; 0 = sayı → çözüm yok",
+                "Homojen sistem daima tutarlıdır",
+                "(m × n)·(n × p) = m × p; içtekiler eşit olmalı",
+                "Genelde AB ≠ BA; (AB)ᵀ = BᵀAᵀ",
+                "Üç ilkel satır işlemi",
+                "Gauss: eşolon + geriye yerine koyma; Gauss-Jordan: indirgenmiş eşolon",
+                "[A : I] → [I : A⁻¹]",
+                "X = A⁻¹B (BA⁻¹ değil)",
+                "Parametre sayısı = bilinmeyen − öncü 1 sayısı",
+                "Her kare matrisin tersi yoktur",
+            ],
+            "cheat": [
+                {"title": "Çözüm sayısı", "columns": ["Eşolon formda", "Sonuç"], "rows": [
+                    ["[0 … 0 : c], c ≠ 0 satırı var", "Çözüm yok (tutarsız)"], ["Öncü 1 = bilinmeyen", "Tek çözüm"], ["Öncü 1 < bilinmeyen", "Sonsuz çözüm"]]},
+                {"title": "Matris türleri", "columns": ["Tür", "Özellik"], "rows": [
+                    ["Kare", "m = n"], ["Köşegen", "Köşegen dışı 0"], ["Birim", "Köşegen 1, kalanı 0"], ["Üst üçgensel", "Köşegenin altı 0"], ["Alt üçgensel", "Köşegenin üstü 0"]]},
+                {"title": "Boyut kuralları", "columns": ["İşlem", "Şart", "Sonuç"], "rows": [
+                    ["A + B", "Aynı boyut", "m × n"], ["A·B", "(m×n)(n×p)", "m × p"], ["Aᵀ", "—", "n × m"], ["A⁻¹", "Kare ve tersi var", "n × n"]]},
+            ],
+            "images": [("mat_lineer_dogrular.jpg", "Tek çözüm, çözüm yok ve sonsuz çözüm durumları (LİNEER s.14)"),
+                       ("mat_lineer_duzlemler.jpg", "Üç düzlemin kesişme durumları (s.15)"),
+                       ("mat_gauss_ornek.jpg", "Genişletilmiş matrisle çözüm: (2, −1, 3) (s.46)"),
+                       ("mat_eselon_ornek.jpg", "A, B, C eşolon; D, E, F eşolon değil (s.37)")],
+            "templates": [],
+        },
     ],
     "flashcards": [
         ("Boş küme hangi kümelerin alt kümesidir?", "Her kümenin (∅ ⊆ A)."),
@@ -507,6 +778,22 @@ lim(x→4)(x² − 4x)/(x − 4) = 4 · lim(x→−1)(x|x| + 1)/(x + 1) = 2 (x <
         ("lim(x→0) |x|/x ?", "Yoktur (sağdan 1, soldan −1)."),
         ("lim(x→9) (x − 9)/(√x − 3) ?", "6."),
         ("Tanımsız noktada limit olabilir mi?", "Evet; (x² − 4)/(x + 2) için lim(x→−2) = −4."),
+        ("P ve Q noktalarından PQ vektörü?", "Q − P (uç eksi baş)."),
+        ("v yönündeki birim vektör?", "v/‖v‖."),
+        ("İki vektör ne zaman diktir?", "u · v = 0 ise."),
+        ("İki vektör ne zaman paraleldir?", "u × v = 0 (biri diğerinin katı)."),
+        ("u × v ile v × u ilişkisi?", "v × u = −(u × v)."),
+        ("İki vektör arasındaki açı?", "cos θ = u · v/(‖u‖‖v‖)."),
+        ("Ax + By + C = 0 doğrusunun eğimi?", "−A/B (B ≠ 0)."),
+        ("Dik doğruların eğimleri?", "m₁ · m₂ = −1."),
+        ("Doğrultman ve normal vektörü?", "Doğrultman paralel, normal dik."),
+        ("x = 1 + 2λ, y = 3 − 2λ'nın doğrultmanı?", "(2, −2)."),
+        ("Yok etmede 0 = 0 ve 0 = 5 ne anlatır?", "Sonsuz çözüm; çözüm yok."),
+        ("Homojen sistemin her zaman olan çözümü?", "Aşikâr çözüm (0, 0, …, 0)."),
+        ("(3×2) ile (2×4) matrislerinin çarpımı?", "3 × 4."),
+        ("(AB)ᵀ = ?", "BᵀAᵀ."),
+        ("Gauss ile Gauss-Jordan farkı?", "Satır eşolon + yerine koyma; satırca indirgenmiş eşolon."),
+        ("A⁻¹ Gauss yöntemiyle nasıl bulunur?", "[A : I] satır işlemleriyle [I : A⁻¹] yapılır."),
     ],
 }
 
@@ -514,149 +801,149 @@ lim(x→4)(x² − 4x)/(x − 4) = 4 · lim(x→−1)(x|x| + 1)/(x + 1) = 2 (x <
 QUESTIONS = [
     # ── Kümeler ve Sayılar ──
     {"week": "mat-k1", "q": "\"MATEMATİK\" ve \"İSTATİSTİK\" kelimelerinin harf kümeleri A ve B ise A ∩ B hangisidir?",
-     "options": ["{T, A, K}", "{K, A, T, E}", "{İ, T, A, K}", "{A, T, S, İ}"], "answer": 2,
+     "options": ["{T, A, K}", "{İ, T, A, K}", "{K, A, T, E}", "{A, T, S, İ}"], "answer": 1,
      "explain": "A = {M, A, T, E, İ, K}, B = {İ, S, T, A, K} → ortak harfler {İ, T, A, K}."},
     {"week": "mat-k1", "q": "A = {1, 3, 5, 7, 9}, B = {3, 5, 9}, C = { x | x² = 9, x ∈ N } ise hangisi YANLIŞTIR?",
-     "options": ["C ⊂ A", "A ∩ B ∩ C = C", "B ∪ C ⊂ A", "B ∩ C = B"], "answer": 3,
+     "options": ["B ∩ C = B", "C ⊂ A", "A ∩ B ∩ C = C", "B ∪ C ⊂ A"], "answer": 0,
      "explain": "x doğal sayı olduğundan C = {3} (−3 ∉ N). B ∩ C = {3} ≠ B, diğerleri doğru."},
     {"week": "mat-k1", "q": "N doğal sayılar kümesi ve aN = { ak | k ∈ N } ise 3N ∩ 7N hangisidir?",
      "options": ["3N", "7N", "10N", "21N"], "answer": 3,
      "explain": "Hem 3'ün hem 7'nin katı olan sayılar 21'in katlarıdır: 3N ∩ 7N = 21N."},
     {"week": "mat-k1", "q": "A ve B herhangi iki küme ise A \\ B aşağıdakilerden hangisine EŞİT DEĞİLDİR?",
-     "options": ["A ∩ Bᵗ", "(Aᵗ ∪ B)ᵗ", "Bᵗ \\ Aᵗ", "(A ∪ Bᵗ)ᵗ"], "answer": 3,
+     "options": ["A ∩ Bᵗ", "(Aᵗ ∪ B)ᵗ", "(A ∪ Bᵗ)ᵗ", "Bᵗ \\ Aᵗ"], "answer": 2,
      "explain": "De Morgan: (A ∪ Bᵗ)ᵗ = Aᵗ ∩ B = B \\ A. Diğerleri: (Aᵗ ∪ B)ᵗ = A ∩ Bᵗ, Bᵗ \\ Aᵗ = Bᵗ ∩ A — hepsi A \\ B."},
     {"week": "mat-k1", "q": "A = { x ∈ N | 1 < x ≤ 8 }, B = { x ∈ N | x ≥ 3 } ise (A ∩ B)ᵗ (evrensel küme N) hangisidir?",
-     "options": ["{2, 3}", "{3, 4, 5, 6, 7, 8}", "N \\ {2, 3}", "N \\ {3, 4, 5, 6, 7, 8}"], "answer": 3,
+     "options": ["N \\ {2, 3, 4, 5, 6, 7, 8}", "N \\ {3, 4, 5, 6, 7, 8}", "{3, 4, 5, 6, 7, 8}", "N \\ {2, 3}"], "answer": 1,
      "explain": "A = {2,…,8}, A ∩ B = {3,…,8}; tümleyeni N \\ {3, 4, 5, 6, 7, 8}."},
     {"week": "mat-k1", "q": "Aşağıdakilerden hangisi rasyonel sayı DEĞİLDİR?",
-     "options": ["0,232323…", "1,2677… (7 devreder)", "0,323323332…", "3,576576… (576 devreder)"], "answer": 2,
+     "options": ["0,323323332…", "0,232323…", "1,2677… (7 devreder)", "3,576576… (576 devreder)"], "answer": 0,
      "explain": "0,323323332…'de 3'lerin sayısı artıyor, sabit tekrar eden blok yok → devirli değil → irrasyonel."},
     {"week": "mat-k1", "q": "Aşağıdakilerden hangisi irrasyonel sayıdır?",
-     "options": ["∛(−8)", "⁴√12", "√18 / √2", "√4"], "answer": 1,
+     "options": ["∛(−8)", "√18 / √2", "⁴√12", "√4"], "answer": 2,
      "explain": "∛(−8) = −2, √18/√2 = √9 = 3, √4 = 2 rasyoneldir; ⁴√12 tam kuvvet değil → irrasyonel."},
     {"week": "mat-k1", "q": "a < b ve ka > kb ise aşağıdakilerden hangisi YANLIŞTIR?",
-     "options": ["k³ < 0", "−k > 0", "k > 0", "a − b < 0"], "answer": 2,
+     "options": ["k³ < 0", "−k > 0", "a − b < 0", "k > 0"], "answer": 3,
      "explain": "Çarpınca eşitsizlik yön değiştirmiş → k < 0. Dolayısıyla k > 0 yanlıştır."},
     {"week": "mat-k1", "q": "a · b > 0 ifadesine denk olan hangisidir?",
-     "options": ["a > b", "a > 0", "a² − b² > 0", "a / b > 0"], "answer": 3,
+     "options": ["a / b > 0", "a > b", "a > 0", "a² − b² > 0"], "answer": 0,
      "explain": "ab > 0 ⇔ a ve b aynı işaretli ⇔ a/b > 0."},
     {"week": "mat-k1", "q": "a > b > 0 ve c = (a + 6b)/b ise c'nin alabileceği değerler hangi aralıktadır?",
-     "options": ["(−∞, 6)", "(6, ∞)", "[1, 6]", "(7, ∞)"], "answer": 3,
+     "options": ["(−∞, 6)", "(6, ∞)", "(7, ∞)", "[1, 6]"], "answer": 2,
      "explain": "c = a/b + 6 ve a > b > 0 olduğundan a/b > 1 → c > 7."},
     {"week": "mat-k1", "q": "0,125125… devirli ondalık sayısının kesir karşılığı nedir?",
      "options": ["125/1000", "125/999", "124/999", "125/990"], "answer": 1,
      "explain": "1000x − x = 125 ⇒ 999x = 125 ⇒ x = 125/999."},
     {"week": "mat-k1", "q": "6,242424… (24 devreder) sayısının rasyonel karşılığı nedir?",
-     "options": ["206/33", "624/99", "618/100", "62/9"], "answer": 0,
+     "options": ["624/99", "618/100", "62/9", "206/33"], "answer": 3,
      "explain": "(624 − 6)/99 = 618/99 = 206/33."},
     {"week": "mat-k1", "q": "Sayı kümeleri arasındaki doğru kapsama sırası hangisidir?",
-     "options": ["N ⊂ Q ⊂ Z ⊂ R ⊂ C", "Z ⊂ N ⊂ Q ⊂ R ⊂ C", "N ⊂ Z ⊂ Q ⊂ R ⊂ C", "N ⊂ Z ⊂ R ⊂ Q ⊂ C"], "answer": 2,
+     "options": ["N ⊂ Q ⊂ Z ⊂ R ⊂ C", "N ⊂ Z ⊂ Q ⊂ R ⊂ C", "Z ⊂ N ⊂ Q ⊂ R ⊂ C", "N ⊂ Z ⊂ R ⊂ Q ⊂ C"], "answer": 1,
      "explain": "Doğal ⊂ tam ⊂ rasyonel ⊂ gerçel ⊂ karmaşık."},
     {"week": "mat-k1", "q": "[3, 8) ∩ (−1, 5) işleminin sonucu nedir?",
-     "options": ["(−1, 8)", "[3, 5)", "(3, 5]", "[3, 5]"], "answer": 1,
+     "options": ["(−1, 8)", "(3, 5]", "[3, 5]", "[3, 5)"], "answer": 3,
      "explain": "Ortak kısım 3 (dahil) ile 5 (dahil değil) arası: [3, 5)."},
     {"week": "mat-k1", "q": "A = [−3, 7) ve B = [4, ∞) ise A \\ B hangisidir?",
      "options": ["[−3, 4)", "[−3, 4]", "[4, 7)", "(−3, 4)"], "answer": 0,
      "explain": "A'dan 4 ve sonrası çıkarılır: [−3, 4). (Kaynak cevap anahtarı.)"},
     {"week": "mat-k1", "q": "2² · (−1/4)² / (−2)⁴ işleminin sonucu nedir?",
-     "options": ["1/16", "1/64", "−1/64", "4"], "answer": 1,
+     "options": ["1/16", "−1/64", "1/64", "4"], "answer": 2,
      "explain": "4 · (1/16) / 16 = (1/4)/16 = 1/64 = 2⁻⁶."},
     {"week": "mat-k1", "q": "(2⁹³ − 2⁹²) / 2⁹⁴ işleminin sonucu nedir?",
-     "options": ["1/2", "1/4", "2", "1/8"], "answer": 1,
+     "options": ["1/4", "1/2", "2", "1/8"], "answer": 0,
      "explain": "2⁹³ − 2⁹² = 2⁹²(2 − 1) = 2⁹² → 2⁹²/2⁹⁴ = 2⁻² = 1/4."},
     {"week": "mat-k1", "q": "x^(3/2) = 27 ise x kaçtır?",
-     "options": ["3", "9", "18", "√27"], "answer": 1,
+     "options": ["3", "18", "√27", "9"], "answer": 3,
      "explain": "x = 27^(2/3) = (3³)^(2/3) = 3² = 9."},
     {"week": "mat-k1", "q": "√1,44 − ∛0,008 − ⁴√0,0081 işleminin sonucu nedir?",
-     "options": ["0,7", "0,9", "1,0", "−0,2"], "answer": 0,
+     "options": ["0,9", "0,7", "1,0", "−0,2"], "answer": 1,
      "explain": "1,2 − 0,2 − 0,3 = 0,7."},
     {"week": "mat-k1", "q": "|x + 3| > 3 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["(−6, 0)", "(−∞, −6) ∪ (0, ∞)", "(−∞, 0)", "[−6, 0]"], "answer": 1,
+     "options": ["(−∞, −6] ∪ [0, ∞)", "(−∞, 0)", "(−∞, −6) ∪ (0, ∞)", "(−6, 0)"], "answer": 2,
      "explain": "−3'e uzaklığı 3'ten büyük olan noktalar: x < −6 veya x > 0."},
     {"week": "mat-k1", "q": "Mutlak değer için hangisi her zaman doğrudur?",
-     "options": ["|a + b| = |a| + |b|", "|a + b| ≤ |a| + |b|", "|a − b| = |a| − |b|", "|a| = a"], "answer": 1,
+     "options": ["|a + b| = |a| + |b|", "|a − b| = |a| − |b|", "|a + b| ≤ |a| + |b|", "|a| = a"], "answer": 2,
      "explain": "Üçgen eşitsizliği: |a + b| ≤ |a| + |b|. Eşitlik ancak a ve b aynı işaretliyse olur."},
 
     # ── Çarpanlara ayırma ──
     {"week": "mat-k2", "q": "(3a − 2b)² ifadesinin açılımı hangisidir?",
-     "options": ["9a² − 4b²", "9a² − 6ab + 4b²", "9a² − 12ab + 4b²", "9a² + 12ab + 4b²"], "answer": 2,
+     "options": ["9a² − 4b²", "9a² − 6ab + 4b²", "9a² + 12ab + 4b²", "9a² − 12ab + 4b²"], "answer": 3,
      "explain": "(3a)² − 2·(3a)·(2b) + (2b)² = 9a² − 12ab + 4b²."},
     {"week": "mat-k2", "q": "16 − 25a² ifadesinin çarpanlarına ayrılmış hali hangisidir?",
-     "options": ["(4 − 5a)²", "(4 − 5a)(4 + 5a)", "(16 − 5a)(16 + 5a)", "(4 − 25a)(4 + a)"], "answer": 1,
+     "options": ["(4 − 5a)(4 + 5a)", "(4 − 5a)²", "(16 − 5a)(16 + 5a)", "(4 − 25a)(4 + a)"], "answer": 0,
      "explain": "İki kare farkı: 4² − (5a)² = (4 − 5a)(4 + 5a)."},
     {"week": "mat-k2", "q": "64 + a³ ifadesinin çarpanlarına ayrılışı hangisidir?",
-     "options": ["(4 + a)(16 − 4a + a²)", "(4 + a)(16 + 4a + a²)", "(4 − a)(16 + 4a + a²)", "(8 + a)(8 − a)"], "answer": 0,
+     "options": ["(4 + a)(16 + 4a + a²)", "(4 + a)(16 − 4a + a²)", "(4 − a)(16 + 4a + a²)", "(8 + a)(8 − a)"], "answer": 1,
      "explain": "İki küp toplamı a³ + b³ = (a + b)(a² − ab + b²): 4³ + a³ = (4 + a)(16 − 4a + a²)."},
     {"week": "mat-k2", "q": "a³ − b³ özdeşliği hangisidir?",
-     "options": ["(a − b)(a² − ab + b²)", "(a − b)(a² + ab + b²)", "(a + b)(a² − ab + b²)", "(a − b)³"], "answer": 1,
+     "options": ["(a − b)(a² − ab + b²)", "(a + b)(a² − ab + b²)", "(a − b)³", "(a − b)(a² + ab + b²)"], "answer": 3,
      "explain": "İki küp farkı: a³ − b³ = (a − b)(a² + ab + b²)."},
     {"week": "mat-k2", "q": "a² + ab − ac − bc ifadesi gruplandırma ile nasıl çarpanlara ayrılır?",
      "options": ["(a + b)(a + c)", "(a − b)(a − c)", "(a + b)(a − c)", "(a − b)(a + c)"], "answer": 2,
      "explain": "a(a + b) − c(a + b) = (a + b)(a − c)."},
     {"week": "mat-k2", "q": "x³ − x² + x − 1 ifadesinin çarpanlarına ayrılmış hali hangisidir?",
-     "options": ["(x − 1)(x² + 1)", "(x + 1)(x² − 1)", "(x − 1)²(x + 1)", "(x − 1)(x² − 1)"], "answer": 0,
+     "options": ["(x + 1)(x² − 1)", "(x − 1)(x² + 1)", "(x − 1)²(x + 1)", "(x − 1)(x² − 1)"], "answer": 1,
      "explain": "x²(x − 1) + (x − 1) = (x − 1)(x² + 1)."},
     {"week": "mat-k2", "q": "5a(x − y) − 3a²(y − x) ifadesi neye eşittir?",
-     "options": ["a(x − y)(5 − 3a)", "a(x − y)(5 + 3a)", "a(y − x)(5 + 3a)", "(x − y)(5a − 3a²)"], "answer": 1,
+     "options": ["a(x − y)(5 + 3a)", "a(x − y)(5 − 3a)", "a(y − x)(5 + 3a)", "(x − y)(5a − 3a²)"], "answer": 0,
      "explain": "−3a²(y − x) = +3a²(x − y) → a(x − y)(5 + 3a)."},
     {"week": "mat-k2", "q": "x² + 7x + 10 ifadesinin çarpanlara ayrılmış hali hangisidir?",
-     "options": ["(x + 1)(x + 10)", "(x + 2)(x + 5)", "(x − 2)(x − 5)", "(x + 3)(x + 4)"], "answer": 1,
+     "options": ["(x + 1)(x + 10)", "(x − 2)(x − 5)", "(x + 2)(x + 5)", "(x + 3)(x + 4)"], "answer": 2,
      "explain": "Toplamı 7, çarpımı 10 olan sayılar 2 ve 5."},
     {"week": "mat-k2", "q": "x² − 5x − 6 ifadesinin çarpanlara ayrılmış hali hangisidir?",
-     "options": ["(x − 2)(x − 3)", "(x − 6)(x + 1)", "(x + 6)(x − 1)", "(x − 3)(x + 2)"], "answer": 1,
+     "options": ["(x − 6)(x + 1)", "(x − 2)(x − 3)", "(x + 6)(x − 1)", "(x − 3)(x + 2)"], "answer": 0,
      "explain": "Toplamı −5, çarpımı −6: −6 ve 1 → (x − 6)(x + 1)."},
     {"week": "mat-k2", "q": "3x² + 10x − 8 ifadesinin çarpanları hangisidir?",
      "options": ["(3x + 2)(x − 4)", "(3x − 2)(x + 4)", "(3x − 4)(x + 2)", "(3x + 4)(x − 2)"], "answer": 1,
      "explain": "Çapraz çarpım: 3x·4 = 12x, x·(−2) = −2x, toplam 10x ✓."},
     {"week": "mat-k2", "q": "8x² + 22x + 15 ifadesinin çarpanları hangisidir?",
-     "options": ["(2x + 3)(4x + 5)", "(2x + 5)(4x + 3)", "(8x + 5)(x + 3)", "(8x + 3)(x + 5)"], "answer": 0,
+     "options": ["(2x + 5)(4x + 3)", "(8x + 5)(x + 3)", "(8x + 3)(x + 5)", "(2x + 3)(4x + 5)"], "answer": 3,
      "explain": "(2x + 3)(4x + 5) = 8x² + 10x + 12x + 15 = 8x² + 22x + 15."},
     {"week": "mat-k2", "q": "41² − 39² işleminin sonucu kaçtır?",
-     "options": ["4", "80", "160", "320"], "answer": 2,
+     "options": ["160", "4", "80", "320"], "answer": 0,
      "explain": "İki kare farkı: (41 − 39)(41 + 39) = 2 · 80 = 160."},
     {"week": "mat-k2", "q": "x³ + 27 ifadesinin çarpanlara ayrılışı hangisidir?",
      "options": ["(x + 3)(x² + 3x + 9)", "(x + 3)(x² − 3x + 9)", "(x − 3)(x² + 3x + 9)", "(x + 3)³"], "answer": 1,
      "explain": "a³ + b³ = (a + b)(a² − ab + b²) → (x + 3)(x² − 3x + 9)."},
     {"week": "mat-k2", "q": "(2a² − 8b²) / (a + 2b) ifadesinin en sade hali nedir?",
-     "options": ["2(a + 2b)", "2(a − 2b)", "a − 2b", "2a − 4b²"], "answer": 1,
+     "options": ["2(a + 2b)", "a − 2b", "2a − 4b²", "2(a − 2b)"], "answer": 3,
      "explain": "2(a² − 4b²) = 2(a − 2b)(a + 2b); (a + 2b) sadeleşir → 2(a − 2b)."},
     {"week": "mat-k2", "q": "(2x² + 2x − 24) / (x² − 2x − 3) ifadesinin en sade hali nedir?",
-     "options": ["2(x + 4)/(x + 1)", "2(x − 4)/(x − 1)", "(x + 4)/(x + 1)", "2(x + 3)/(x + 1)"], "answer": 0,
+     "options": ["2(x − 4)/(x − 1)", "(x + 4)/(x + 1)", "2(x + 4)/(x + 1)", "2(x + 3)/(x + 1)"], "answer": 2,
      "explain": "Pay 2(x + 4)(x − 3), payda (x − 3)(x + 1) → 2(x + 4)/(x + 1)."},
-    {"week": "mat-k2", "q": "Değişkenin her değeri için doğru olan eşitliğe ne denir?",
-     "options": ["Denklem", "Özdeşlik", "Eşitsizlik", "Cebirsel ifade"], "answer": 1,
-     "explain": "Özdeşlik her değer için, denklem ise sadece bazı değerler için doğrudur. Cebirsel ifade eşitlik içermez."},
+    {"week": "mat-k2", "q": "Aşağıdakilerden hangisi özdeşliktir (her x için doğrudur)?",
+     "options": ["(x + 1)² = x² + 3x + 1", "(x + 1)² = x² + 2x + 1", "(x + 1)² = x² + 1", "(x + 1)² = 2x + 2"], "answer": 1,
+     "explain": "Özdeşlik **her x için** sağlanır. Diğerleri yalnız bazı x değerlerinde doğru olan denklemlerdir."},
 
     # ── Denklemler ve eşitsizlikler ──
     {"week": "mat-k3", "q": "3x − (1 − 2x) = 9 denkleminin kökü kaçtır?",
-     "options": ["−2", "2", "3", "5"], "answer": 1,
+     "options": ["−2", "3", "5", "2"], "answer": 3,
      "explain": "3x − 1 + 2x = 9 ⇒ 5x = 10 ⇒ x = 2."},
     {"week": "mat-k3", "q": "1 − 2 / (1 − 4/(3x)) = 9 denkleminin kökü kaçtır?",
-     "options": ["4/3", "16/15", "15/16", "3/4"], "answer": 1,
+     "options": ["4/3", "15/16", "16/15", "3/4"], "answer": 2,
      "explain": "2/(1 − 4/(3x)) = −8 ⇒ 1 − 4/(3x) = −1/4 ⇒ 4/(3x) = 5/4 ⇒ 3x = 16/5 ⇒ x = 16/15."},
     {"week": "mat-k3", "q": "a/3 + 1/(1 − x) = 8/(x + 2) denkleminin bir kökü 2 ise a kaçtır?",
-     "options": ["−9", "5", "6", "9"], "answer": 3,
+     "options": ["9", "−9", "5", "6"], "answer": 0,
      "explain": "x = 2: a/3 + 1/(−1) = 8/4 ⇒ a/3 − 1 = 2 ⇒ a = 9."},
     {"week": "mat-k3", "q": "(3x² − 2x − 1) / (x² − 1) = 0 denkleminin çözüm kümesi nedir?",
-     "options": ["{−1/3, 1}", "{−1, 1}", "{−1/3}", "{1}"], "answer": 2,
+     "options": ["{−1/3}", "{−1/3, 1}", "{−1, 1}", "{1}"], "answer": 0,
      "explain": "Pay (3x + 1)(x − 1) = 0 → x = −1/3 veya 1; ama x = 1 paydayı sıfırlar → Ç = {−1/3}."},
     {"week": "mat-k3", "q": "4x/5 + 5 = x − (1 + x)/5 denkleminin çözüm kümesi nedir?",
-     "options": ["{3}", "{5}", "R", "∅"], "answer": 3,
+     "options": ["{3}", "{5}", "∅", "R"], "answer": 2,
      "explain": "5 ile çarp: 4x + 25 = 5x − 1 − x = 4x − 1 ⇒ 25 = −1 çelişki → Ç = ∅."},
     {"week": "mat-k3", "q": "3xy + y − 6x − 2 = 0 ise y kaçtır?",
-     "options": ["−2", "1", "2", "3"], "answer": 2,
+     "options": ["−2", "2", "1", "3"], "answer": 1,
      "explain": "y(3x + 1) − 2(3x + 1) = 0 ⇒ (3x + 1)(y − 2) = 0 ⇒ y = 2."},
     {"week": "mat-k3", "q": "x²(2x − 1) − 3x(2x − 1) + 2(2x − 1) = 0 denkleminin çözüm kümesi nedir?",
-     "options": ["{1/2}", "{1, 2}", "{1/2, 1, 2}", "{−1, −2}"], "answer": 2,
+     "options": ["{1/2}", "{1, 2}", "{−1, −2}", "{1/2, 1, 2}"], "answer": 3,
      "explain": "(2x − 1)(x² − 3x + 2) = (2x − 1)(x − 1)(x − 2) = 0 → {1/2, 1, 2}."},
     {"week": "mat-k3", "q": "2(3x − 1) > 3x + 4 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["(−∞, 2)", "(−∞, 2]", "(2, ∞)", "[2, ∞)"], "answer": 2,
+     "options": ["(2, ∞)", "(−∞, 2)", "(−∞, 2]", "[2, ∞)"], "answer": 0,
      "explain": "6x − 2 > 3x + 4 ⇒ 3x > 6 ⇒ x > 2."},
     {"week": "mat-k3", "q": "15 − 5(3 − 2x) ≤ 4(x − 3) eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["(−∞, −2]", "[−2, ∞)", "(−2, ∞)", "(−∞, 2)"], "answer": 0,
+     "options": ["[−2, ∞)", "(−∞, −2]", "(−2, ∞)", "(−∞, 2)"], "answer": 1,
      "explain": "15 − 15 + 10x ≤ 4x − 12 ⇒ 6x ≤ −12 ⇒ x ≤ −2."},
     {"week": "mat-k3", "q": "√(13 − 4x) − x = 4 − 2x denkleminin çözüm kümesi nedir?",
-     "options": ["{1}", "{1, 3}", "{−1, 3}", "{3}"], "answer": 1,
+     "options": ["{1}", "{−1, 3}", "{1, 3}", "{3}"], "answer": 2,
      "explain": "√(13 − 4x) = 4 − x ⇒ 13 − 4x = x² − 8x + 16 ⇒ x² − 4x + 3 = 0 → 1, 3. Deneme: x = 1 → 3 = 3 ✓, x = 3 → 1 = 1 ✓. "
                 "(Alıştırma PDF'inin anahtarında {1} yazıyor; iki kök de denklemi sağlar.)"},
     {"week": "mat-k3", "q": "Sayı doğrusunda −9 ile −3 arası taranmış, uçlar boş daire ise bu küme hangi eşitsizlikle ifade edilir?",
@@ -666,139 +953,137 @@ QUESTIONS = [
      "options": ["{−1/2, 5/2}", "{1/2, −5/2}", "{−5, 1}", "∅"], "answer": 0,
      "explain": "Δ = 64 + 80 = 144; x = (8 ± 12)/8 → 5/2 ve −1/2."},
     {"week": "mat-k3", "q": "x² = 4x − 5 denkleminin gerçel sayılardaki çözüm kümesi nedir?",
-     "options": ["{1, 5}", "{−1, 5}", "{2}", "∅"], "answer": 3,
+     "options": ["{1, 5}", "∅", "{−1, 5}", "{2}"], "answer": 1,
      "explain": "x² − 4x + 5 = 0, Δ = 16 − 20 = −4 < 0 → gerçel kök yok."},
-    {"week": "mat-k3", "q": "ax² + bx + c = 0 denkleminde Δ = 0 ise kökler için ne söylenir?",
-     "options": ["Gerçel kök yoktur", "Eşit (çakışık) iki kök vardır: −b/(2a)", "İki farklı gerçel kök vardır", "Kökler zıt işaretlidir"], "answer": 1,
-     "explain": "Δ = 0 → x₁ = x₂ = −b/(2a). Örn. x² − 10x + 25 = 0 → Ç = {5}."},
+    {"week": "mat-k3", "q": "x² − 6x + c = 0 denkleminin eşit (çakışık) iki kökü varsa c kaçtır?",
+     "options": ["6", "3", "36", "9"], "answer": 3,
+     "explain": "Δ = 36 − 4c = 0 → **c = 9**; denklem (x − 3)² = 0 olur."},
     {"week": "mat-k3", "q": "x³ + x² = 20x denkleminin çözüm kümesi nedir?",
-     "options": ["{−5, 4}", "{−5, 0, 4}", "{−4, 0, 5}", "{0, 20}"], "answer": 1,
+     "options": ["{−5, 4}", "{−4, 0, 5}", "{−5, 0, 4}", "{0, 20}"], "answer": 2,
      "explain": "x(x² + x − 20) = x(x + 5)(x − 4) = 0 → {−5, 0, 4}."},
     {"week": "mat-k3", "q": "7 ≤ 2 − 5x < 9 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["[−1, 7/5)", "(−7/5, −1]", "[−7/5, −1)", "(1, 7/5]"], "answer": 1,
+     "options": ["(−7/5, −1]", "[−1, 7/5)", "[−7/5, −1)", "(1, 7/5]"], "answer": 0,
      "explain": "5 ≤ −5x < 7; −1/5 ile çarpınca yön döner: −1 ≥ x > −7/5 → (−7/5, −1]."},
     {"week": "mat-k3", "q": "x² − 3x − 4 > 0 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["(−1, 4)", "(−∞, −1) ∪ (4, ∞)", "(−∞, −4) ∪ (1, ∞)", "[−1, 4]"], "answer": 1,
+     "options": ["(−∞, −4) ∪ (1, ∞)", "(−∞, −1) ∪ (4, ∞)", "(−∞, −1] ∪ [4, ∞)", "(−1, 4)"], "answer": 1,
      "explain": "Kökler −1, 4; a = 1 > 0 → kökler dışında pozitif."},
     {"week": "mat-k3", "q": "3x² + x + 4 ≥ 0 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["∅", "R", "(−∞, 0]", "{−1/6}"], "answer": 1,
+     "options": ["∅", "(−∞, 0]", "{−1/6}", "R"], "answer": 3,
      "explain": "Δ = 1 − 48 = −47 < 0 ve a = 3 > 0 → ifade daima pozitif → Ç = R."},
     {"week": "mat-k3", "q": "x² + 6x + 9 ≤ 0 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["∅", "{−3}", "(−∞, −3]", "R"], "answer": 1,
+     "options": ["∅", "(−∞, −3]", "{−3}", "R"], "answer": 2,
      "explain": "(x + 3)² ≤ 0 ancak x = −3'te sağlanır (kare negatif olamaz)."},
     {"week": "mat-k3", "q": "√(3x + 4) − x = 2 denkleminin çözüm kümesi nedir?",
-     "options": ["{0}", "{−1}", "{−1, 0}", "{1, 4}"], "answer": 2,
+     "options": ["{0}", "{−1, 0}", "{−1}", "{1, 4}"], "answer": 1,
      "explain": "3x + 4 = (x + 2)² ⇒ x² + x = 0 → 0, −1; ikisi de denklemi sağlar."},
     {"week": "mat-k3", "q": "|2x − 5| = 3 denkleminin çözüm kümesi nedir?",
-     "options": ["{1, 4}", "{4}", "{−1, 4}", "{1, −4}"], "answer": 0,
+     "options": ["{4}", "{−1, 4}", "{1, 4}", "{1, −4}"], "answer": 2,
      "explain": "2x − 5 = 3 → x = 4; 2x − 5 = −3 → x = 1."},
     {"week": "mat-k3", "q": "|2x + 3| ≤ 1 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["[−2, −1]", "(−2, −1)", "[1, 2]", "(−∞, −2] ∪ [−1, ∞)"], "answer": 0,
+     "options": ["(−2, −1)", "[1, 2]", "(−∞, −2] ∪ [−1, ∞)", "[−2, −1]"], "answer": 3,
      "explain": "−1 ≤ 2x + 3 ≤ 1 ⇒ −4 ≤ 2x ≤ −2 ⇒ −2 ≤ x ≤ −1."},
     {"week": "mat-k3", "q": "1 / |x − 3| < 3 eşitsizliğinin çözüm kümesi nedir?",
-     "options": ["(8/3, 10/3)", "(−∞, 8/3) ∪ (10/3, ∞)", "(−∞, 3) ∪ (3, ∞)", "[8/3, 10/3]"], "answer": 1,
+     "options": ["(−∞, 8/3) ∪ (10/3, ∞)", "(−∞, 8/3] ∪ [10/3, ∞)", "(−∞, 3) ∪ (3, ∞)", "(8/3, 10/3)"], "answer": 0,
      "explain": "x ≠ 3, ters çevir: |x − 3| > 1/3 → x < 8/3 veya x > 10/3."},
     {"week": "mat-k3", "q": "√(x + 1) + x = 5 denkleminin çözüm kümesi nedir?",
-     "options": ["{3, 8}", "{3}", "{8}", "∅"], "answer": 1,
+     "options": ["{3}", "{3, 8}", "{8}", "∅"], "answer": 0,
      "explain": "√(x + 1) = 5 − x ⇒ x² − 11x + 24 = 0 → 3, 8. x = 8'de sağ taraf −3 < 0 → yabancı kök. Ç = {3}."},
     {"week": "mat-k3", "q": "|2x − 8| + 10 = 2 denkleminin çözüm kümesi nedir?",
-     "options": ["{0}", "{4}", "{0, 8}", "∅"], "answer": 3,
+     "options": ["{0}", "{4}", "∅", "{0, 8}"], "answer": 2,
      "explain": "|2x − 8| = −8 olur; mutlak değer negatif olamaz → Ç = ∅."},
 
     # ── Fonksiyonlar ──
     {"week": "mat-k4", "q": "f(x) = √(x² − x − 6) fonksiyonunun en geniş tanım kümesi nedir?",
-     "options": ["[−2, 3]", "(−∞, −2] ∪ [3, ∞)", "(−∞, −3] ∪ [2, ∞)", "(−∞, −2) ∪ (3, ∞)"], "answer": 1,
+     "options": ["(−∞, −3] ∪ [2, ∞)", "(−∞, −2] ∪ [3, ∞)", "(−∞, −2) ∪ (3, ∞)", "[−2, 3]"], "answer": 1,
      "explain": "(x − 3)(x + 2) ≥ 0 → kökler dışı: x ≤ −2 veya x ≥ 3 (uçlar dahil, kök içi 0 olabilir)."},
     {"week": "mat-k4", "q": "f(x) = √(x − 3) + √(x + 1) fonksiyonunun en geniş tanım kümesi nedir?",
-     "options": ["(−∞, −1] ∪ [3, ∞)", "[−1, ∞)", "[3, ∞)", "(−∞, 3)"], "answer": 2,
+     "options": ["(−∞, −1] ∪ [3, ∞)", "[−1, ∞)", "(−∞, 3)", "[3, ∞)"], "answer": 3,
      "explain": "x ≥ 3 ve x ≥ −1 aynı anda → x ≥ 3."},
     {"week": "mat-k4", "q": "f(x) = (3x − 1) / (|x − 2| − 4) fonksiyonunun tanım kümesi nedir?",
-     "options": ["R \\ {1/3}", "R \\ {−2, 2}", "R \\ {−2, 6}", "R \\ {2}"], "answer": 2,
+     "options": ["R \\ {1/3}", "R \\ {−2, 2}", "R \\ {2}", "R \\ {−2, 6}"], "answer": 3,
      "explain": "|x − 2| = 4 ⇒ x = 6 veya x = −2 paydayı sıfırlar."},
     {"week": "mat-k4", "q": "f(x) = (x − 2)/(x + 2) fonksiyonunun görüntü kümesi nedir?",
-     "options": ["R \\ {−2}", "R \\ {1}", "R \\ {2}", "R"], "answer": 1,
+     "options": ["R \\ {−2}", "R \\ {2}", "R \\ {1}", "R"], "answer": 2,
      "explain": "x = 2(1 + y)/(1 − y) → y ≠ 1 için tanımlı → Rf = R \\ {1}."},
     {"week": "mat-k4", "q": "f(x) = 1/(x² + 1) fonksiyonunun görüntü kümesi nedir?",
-     "options": ["(0, 1]", "[0, 1]", "(0, ∞)", "R"], "answer": 0,
+     "options": ["[0, 1]", "(0, 1]", "(0, ∞)", "R"], "answer": 1,
      "explain": "x² + 1 ≥ 1 olduğundan 0 < y ≤ 1."},
-    {"week": "mat-k4", "q": "Bir grafiğin fonksiyon belirtip belirtmediği hangi testle anlaşılır?",
-     "options": ["Yatay doğru testi", "Düşey doğru testi", "Simetri testi", "Açıortay testi"], "answer": 1,
-     "explain": "Düşey doğru grafiği en fazla bir noktada kesmeli. Yatay doğru testi bire-birlik/örtenlik içindir."},
-    {"week": "mat-k4", "q": "f(−x) = f(x) olan fonksiyon için hangisi doğrudur?",
-     "options": ["Tek fonksiyondur, orijine simetriktir", "Çift fonksiyondur, y-eksenine simetriktir",
-                 "Periyodiktir", "Bire-birdir"], "answer": 1,
-     "explain": "Çift fonksiyon y-eksenine göre simetriktir (örn. x²/2 − 2). Tek fonksiyon: f(−x) = −f(x), orijine simetrik."},
+    {"week": "mat-k4", "q": "x² + y² = 4 çemberi neden bir fonksiyon grafiği değildir?",
+     "options": ["Bazı düşey doğrular onu iki noktada keser", "Bazı yatay doğrular onu iki noktada keser", "Grafik orijinden geçmediği için", "Grafik y eksenine göre simetrik olduğu için"], "answer": 0,
+     "explain": "**Düşey doğru testi**: aynı x'e iki y karşılık gelirse fonksiyon değildir. x = 0 için y = 2 ve y = −2."},
+    {"week": "mat-k4", "q": "f çift fonksiyon ve f(3) = 7 ise f(−3) kaçtır?",
+     "options": ["-7", "3", "7", "0"], "answer": 2,
+     "explain": "Çift fonksiyonda **f(−x) = f(x)**; grafik y eksenine göre simetriktir. Tek olsaydı −7 olurdu."},
     {"week": "mat-k4", "q": "y = x²/2 − 2 fonksiyonu R'de hangi özelliğe sahiptir?",
-     "options": ["Bire-bir", "Artan", "Çift", "Tek"], "answer": 2,
+     "options": ["Bire-bir", "Artan", "Tek", "Çift"], "answer": 3,
      "explain": "f(−x) = f(x) → çift. Yatay doğrular iki noktada kestiği için bire-bir değil; (−∞, 0)'da azalan, (0, ∞)'da artan."},
     {"week": "mat-k4", "q": "f(x) = 2x − 3 ve g(x) = x² + 1 ise (g∘f)(x) nedir?",
-     "options": ["2x² − 1", "4x² − 12x + 10", "4x² − 12x + 9", "2x² + 1"], "answer": 1,
+     "options": ["4x² − 12x + 10", "2x² − 1", "4x² − 12x + 9", "2x² + 1"], "answer": 0,
      "explain": "g(f(x)) = (2x − 3)² + 1 = 4x² − 12x + 10. (f∘g)(x) = 2x² − 1 olur; f∘g ≠ g∘f."},
     {"week": "mat-k4", "q": "f(x) = x³ + 3x + 6 ve g(x) = x/(1 + x) ise g(f(2)) kaçtır?",
-     "options": ["20", "2/3", "20/21", "21/20"], "answer": 2,
+     "options": ["20", "20/21", "2/3", "21/20"], "answer": 1,
      "explain": "f(2) = 8 + 6 + 6 = 20; g(20) = 20/21."},
     {"week": "mat-k4", "q": "f(x) = 2x − 1 fonksiyonunun tersi nedir?",
-     "options": ["(x − 1)/2", "(x + 1)/2", "2x + 1", "1/(2x − 1)"], "answer": 1,
+     "options": ["(x − 1)/2", "2x + 1", "(x + 1)/2", "1/(2x − 1)"], "answer": 2,
      "explain": "y = 2x − 1 ⇒ x = (y + 1)/2 → f⁻¹(x) = (x + 1)/2."},
     {"week": "mat-k4", "q": "f(x) = (x + 2)/(2x − 5) fonksiyonunun tersi nedir?",
-     "options": ["(5x + 2)/(2x − 1)", "(2x − 5)/(x + 2)", "(5x − 2)/(2x + 1)", "(x − 2)/(2x + 5)"], "answer": 0,
+     "options": ["(2x − 5)/(x + 2)", "(5x + 2)/(2x − 1)", "(5x − 2)/(2x + 1)", "(x − 2)/(2x + 5)"], "answer": 1,
      "explain": "x ↔ y: x(2y − 5) = y + 2 ⇒ y(2x − 1) = 5x + 2 ⇒ f⁻¹(x) = (5x + 2)/(2x − 1)."},
-    {"week": "mat-k4", "q": "Bir fonksiyonun ters fonksiyonunun var olması için gerekli şart nedir?",
-     "options": ["Sürekli olması", "Çift olması", "Bire-bir ve örten olması", "Polinom olması"], "answer": 2,
-     "explain": "Yalnızca bire-bir ve örten fonksiyonların tersi vardır."},
-    {"week": "mat-k4", "q": "f⁻¹ fonksiyonunun grafiği f'nin grafiğinin hangi doğruya göre simetriğidir?",
-     "options": ["x-ekseni", "y-ekseni", "y = x (I. açıortay)", "y = −x"], "answer": 2,
-     "explain": "x ile y yer değiştirdiği için grafik y = x doğrusuna göre yansır."},
+    {"week": "mat-k4", "q": "f(x) = x² fonksiyonunun R → R olarak tersi yoktur. Nedeni nedir?",
+     "options": ["Çift dereceli polinom olması", "Sıfırda tanımsız olması", "Grafiğinin orijinden geçmesi", "Bire-bir ve örten olmaması"], "answer": 3,
+     "explain": "f(2) = f(−2) olduğundan **bire-bir değil**, negatif değer almadığından **örten değildir**."},
+    {"week": "mat-k4", "q": "(2, 5) noktası f'nin grafiğindedir. f⁻¹'in grafiğinde kesinlikle hangi nokta vardır?",
+     "options": ["(5, 2)", "(−2, 5)", "(2, −5)", "(−5, −2)"], "answer": 0,
+     "explain": "f(2) = 5 ⇒ f⁻¹(5) = 2. İki grafik **y = x** doğrusuna göre simetriktir."},
     {"week": "mat-k4", "q": "f(x) = x + 1 (x ≤ 3), x − 2 (3 < x ≤ 4), 5 − x (x > 4) ise f(6) kaçtır?",
-     "options": ["7", "4", "−1", "1"], "answer": 2,
+     "options": ["7", "4", "1", "−1"], "answer": 3,
      "explain": "6 > 4 → f(6) = 5 − 6 = −1. Ayrıca f(2) = 3, f(7/2) = 3/2."},
-    {"week": "mat-k4", "q": "Polinom fonksiyonlarda n = 1, a = 1, b = 0 alınırsa f(x) = x fonksiyonuna ne denir?",
-     "options": ["Sabit fonksiyon", "Birim fonksiyon", "Kübik fonksiyon", "Salt değer fonksiyonu"], "answer": 1,
-     "explain": "f(x) = x = I(x) birim fonksiyondur; n = 0 sabit, n = 3 kübik."},
+    {"week": "mat-k4", "q": "Birim fonksiyon I ve f(x) = 3x − 4 için (f∘I)(2) kaçtır?",
+     "options": ["6", "-4", "2", "3"], "answer": 2,
+     "explain": "I(x) = x olduğundan (f∘I)(2) = f(2) = 6 − 4 = **2**."},
     {"week": "mat-k4", "q": "f(x) = |x| ve g(x) = x + 3 ise (f∘g)(x) nedir?",
      "options": ["|x| + 3", "|x + 3|", "|x| − 3", "x + 3"], "answer": 1,
      "explain": "f(g(x)) = |x + 3|; (g∘f)(x) = |x| + 3 olur."},
 
     # ── Limit ──
     {"week": "mat-k5", "q": "lim(x→2) (2x − 3) kaçtır?",
-     "options": ["−1", "1", "2", "Yoktur"], "answer": 1,
+     "options": ["1", "−1", "2", "Yoktur"], "answer": 0,
      "explain": "Polinomun limiti yerine koyma: 2·2 − 3 = 1. Tablo da x → 2⁻ ve 2⁺ için f → 1 gösterir."},
     {"week": "mat-k5", "q": "lim(x→2) (x³ − 5x² + 8) kaçtır?",
-     "options": ["−4", "4", "0", "8"], "answer": 0,
+     "options": ["4", "−4", "0", "8"], "answer": 1,
      "explain": "8 − 20 + 8 = −4."},
     {"week": "mat-k5", "q": "lim(x→−2) (x² − 4)/(x + 2) kaçtır?",
-     "options": ["0", "Yoktur (fonksiyon tanımsız)", "−4", "4"], "answer": 2,
+     "options": ["0", "Yoktur (fonksiyon tanımsız)", "4", "−4"], "answer": 3,
      "explain": "0/0; x ≠ −2 için (x − 2)(x + 2)/(x + 2) = x − 2 → −4. Tanımsız noktada limit olabilir."},
     {"week": "mat-k5", "q": "lim(x→2) (3x − 6)/(5x² − 20) kaçtır?",
-     "options": ["0", "3/20", "3/10", "Yoktur"], "answer": 1,
+     "options": ["3/20", "0", "3/10", "Yoktur"], "answer": 0,
      "explain": "3(x − 2)/[5(x − 2)(x + 2)] = 3/(5(x + 2)) → 3/20."},
     {"week": "mat-k5", "q": "lim(x→9) (x − 9)/(√x − 3) kaçtır?",
      "options": ["0", "3", "6", "9"], "answer": 2,
      "explain": "x − 9 = (√x − 3)(√x + 3) → √x + 3 → 6."},
     {"week": "mat-k5", "q": "lim(x→0) |x|/x için hangisi doğrudur?",
-     "options": ["1'dir", "−1'dir", "0'dır", "Yoktur"], "answer": 3,
+     "options": ["Yoktur", "1'dir", "−1'dir", "0'dır"], "answer": 0,
      "explain": "Sağdan limit 1, soldan limit −1; eşit olmadıkları için limit yoktur."},
     {"week": "mat-k5", "q": "f(x) = 3x − 1 (x ≤ 2), x + 3 (x > 2) için lim(x→2) f(x) kaçtır?",
-     "options": ["5", "4", "Yoktur", "6"], "answer": 0,
+     "options": ["4", "Yoktur", "5", "6"], "answer": 2,
      "explain": "Soldan 3·2 − 1 = 5, sağdan 2 + 3 = 5; eşit → limit 5."},
     {"week": "mat-k5", "q": "f(x) = x + 1 (x ≤ 0), x² (x > 0) için lim(x→0) f(x) için ne söylenir?",
-     "options": ["0'dır", "1'dir", "Yoktur", "1/2'dir"], "answer": 2,
+     "options": ["0'dır", "1'dir", "1/2'dir", "Yoktur"], "answer": 3,
      "explain": "Soldan f → 1, sağdan f → 0; tek sayıya yaklaşmıyor → limit yok."},
-    {"week": "mat-k5", "q": "lim(x→a) f(x) = L olması için gerek ve yeter şart nedir?",
-     "options": ["f(a) = L olması", "f'nin a'da tanımlı olması",
-                 "Sağdan ve soldan limitlerin var ve L'ye eşit olması", "Sadece sağdan limitin L olması"], "answer": 2,
-     "explain": "lim f = L ⇔ lim(x→a⁻) f = lim(x→a⁺) f = L. Fonksiyonun a'daki değeri limiti belirlemez."},
-    {"week": "mat-k5", "q": "Bölümün limiti özelliği lim f/g = L₁/L₂ hangi koşulda kullanılabilir?",
-     "options": ["L₁ ≠ 0", "L₂ ≠ 0", "L₁ = L₂", "Her zaman"], "answer": 1,
-     "explain": "Paydanın limiti sıfırdan farklı olmalı; L₂ = 0 ise (örn. 0/0) önce sadeleştirme gerekir."},
+    {"week": "mat-k5", "q": "lim(x→3⁻) f(x) = 4, lim(x→3⁺) f(x) = 4 ve f(3) = 10 ise lim(x→3) f(x) kaçtır?",
+     "options": ["10", "4", "7", "Yoktur"], "answer": 1,
+     "explain": "Sağ ve sol limitler **eşit** (4); fonksiyonun o noktadaki değeri limiti etkilemez."},
+    {"week": "mat-k5", "q": "lim(x→2) f(x) = 6 ve lim(x→2) g(x) = 0 biliniyor. lim f/g = 6/0 diye hesaplamak neden yanlıştır?",
+     "options": ["Bölüm kuralı yalnız polinomlarda uygulanabilir", "Bölüm kuralı paydanın limiti 0 iken geçersizdir", "Bölüm kuralı f ve g eşitse uygulanabilir", "Bölüm kuralı payın limiti 0 iken geçerlidir"], "answer": 1,
+     "explain": "lim f/g = L₁/L₂ için **L₂ ≠ 0** şarttır."},
     {"week": "mat-k5", "q": "lim(x→8) ∛(x²) kaçtır?",
-     "options": ["2", "4", "8", "16"], "answer": 1,
+     "options": ["2", "8", "16", "4"], "answer": 3,
      "explain": "8^(2/3) = (2³)^(2/3) = 2² = 4."},
     {"week": "mat-k5", "q": "lim(x→4) (x² − 4x)/(x − 4) kaçtır?",
      "options": ["0", "1", "4", "∞"], "answer": 2,
      "explain": "x(x − 4)/(x − 4) = x → 4."},
     {"week": "mat-k5", "q": "lim(x→−1) (x|x| + 1)/(x + 1) kaçtır?",
-     "options": ["−2", "−1", "1", "2"], "answer": 3,
+     "options": ["2", "−2", "−1", "1"], "answer": 0,
      "explain": "x → −1 iken x < 0, |x| = −x: (1 − x²)/(x + 1) = (1 − x)(1 + x)/(x + 1) = 1 − x → 2."},
     {"week": "mat-k5", "q": "lim(x→2) (x² − ax)/(2x + 5) = 2/3 ise a kaçtır?",
      "options": ["2", "1/2", "0", "−1"], "answer": 3,
@@ -809,4 +1094,97 @@ QUESTIONS = [
     {"week": "mat-k5", "q": "lim(x→1) (x − 1)/(√x − 1) kaçtır?",
      "options": ["0", "1", "2", "Yoktur"], "answer": 2,
      "explain": "x − 1 = (√x − 1)(√x + 1) → √x + 1 → 2."},
+    # ── Vektörler ──
+    {"week": "mat-k6", "q": "P(1, 2, 3) ve Q(6, 4, 2) için ‖PQ‖ kaçtır?",
+     "options": ["√30", "3", "√28", "6"], "answer": 0,
+     "explain": "PQ = ⟨5, 2, −1⟩ → √(25 + 4 + 1) = **√30**. (Slaytta 3 bulunması, çözümde farklı noktalar kullanılmasındandır.)"},
+    {"week": "mat-k6", "q": "A(1, 2, 3), B(6, 4, 2), D(1, 0, −2) ve AB = CD ise C noktası nedir?",
+     "options": ["(−4, −2, −1)", "(6, 2, −3)", "(4, 2, 1)", "(−4, 2, −1)"], "answer": 0,
+     "explain": "AB = ⟨5, 2, −1⟩ = D − C → C = D − AB = **(−4, −2, −1)**."},
+    {"week": "mat-k6", "q": "u = ⟨−1, 3, 1⟩, v = ⟨4, 7, 0⟩ için 2u + 3v nedir?",
+     "options": ["⟨3, 10, 1⟩", "⟨10, 27, 2⟩", "⟨5, 23, 3⟩", "⟨14, 27, 2⟩"], "answer": 1,
+     "explain": "⟨−2, 6, 2⟩ + ⟨12, 21, 0⟩ = **⟨10, 27, 2⟩**."},
+    {"week": "mat-k6", "q": "u = ⟨2, k, 1⟩ ve v = ⟨3, −2, 4⟩ dik ise k kaçtır?",
+     "options": ["−5", "2", "10", "5"], "answer": 3,
+     "explain": "u · v = 6 − 2k + 4 = 0 → **k = 5**."},
+    {"week": "mat-k6", "q": "u = 2i + j + k ve v = −4i + 3j + k için u × v nedir?",
+     "options": ["−2i + 6j + 10k", "2i + 6j − 10k", "−2i − 6j + 10k", "−8i + 3j + k"], "answer": 2,
+     "explain": "(1·1 − 1·3)i − (2·1 − 1·(−4))j + (2·3 − 1·(−4))k = **−2i − 6j + 10k**. 2i + 6j − 10k ise v × u'dur."},
+    {"week": "mat-k6", "q": "v = ⟨3, 0, −4⟩ yönündeki birim vektör hangisidir?",
+     "options": ["⟨1, 0, −1⟩", "⟨3/7, 0, −4/7⟩", "⟨−3/5, 0, 4/5⟩", "⟨3/5, 0, −4/5⟩"], "answer": 3,
+     "explain": "‖v‖ = √(9 + 16) = 5 → v/5 = **⟨3/5, 0, −4/5⟩**."},
+    {"week": "mat-k6", "q": "u = ⟨1, 0, 1⟩ ile v = ⟨0, 1, 1⟩ arasındaki açı kaç derecedir?",
+     "options": ["45°", "60°", "90°", "30°"], "answer": 1,
+     "explain": "u · v = 1, ‖u‖ = ‖v‖ = √2 → cos θ = 1/2 → **60°**."},
+    {"week": "mat-k6", "q": "Aşağıdakilerden hangisi YANLIŞTIR?",
+     "options": ["u · u = ‖u‖²", "u · v = v · u", "u × v = v × u", "u × v, u'ya diktir"], "answer": 2,
+     "explain": "Vektörel çarpımda sıra değişince işaret değişir: **v × u = −(u × v)**."},
+    {"week": "mat-k6", "q": "Bir u vektörü −2 ile çarpılırsa ne olur?",
+     "options": ["Yönü terse döner, uzunluğu iki katına çıkar", "Yönü aynı kalır, uzunluğu iki katına çıkar", "Yönü terse döner, uzunluğu yarıya iner", "Doğrultusu değişir, uzunluğu aynı kalır"], "answer": 0,
+     "explain": "Doğrultu aynı kalır; negatif skaler **yönü çevirir**, uzunluk |−2| = 2 katına çıkar."},
+    # ── Düzlemde ve uzayda doğru ──
+    {"week": "mat-k7", "q": "A(1, 3) noktasından geçen ve v = (2, −2) vektörüne paralel doğrunun genel denklemi nedir?",
+     "options": ["x − y + 2 = 0", "2x − 2y = 0", "x + y + 4 = 0", "x + y − 4 = 0"], "answer": 3,
+     "explain": "(x − 1)/2 = (y − 3)/(−2) → −2x + 2 = 2y − 6 → **x + y − 4 = 0**."},
+    {"week": "mat-k7", "q": "3x − 2y + 5 = 0 doğrusunun eğimi kaçtır?",
+     "options": ["−3/2", "3/2", "2/3", "5/2"], "answer": 1,
+     "explain": "m = −A/B = −3/(−2) = **3/2**."},
+    {"week": "mat-k7", "q": "x = 1 + kt, y = 3 − 4t ile x = 5 + 3p, y = 2 + 2p doğruları paralel ise k kaçtır?",
+     "options": ["6", "8/3", "−6", "−8/3"], "answer": 2,
+     "explain": "(k, −4) = λ(3, 2) → λ = −2 → **k = −6**. 8/3 ise doğruların dik olması için gereken değerdir."},
+    {"week": "mat-k7", "q": "x = 2 + 2t, y = 3 + t ile x = −1 + kp, y = 5 + 4p doğruları dik ise k kaçtır?",
+     "options": ["−2", "8", "2", "−8"], "answer": 0,
+     "explain": "(2, 1) · (k, 4) = 2k + 4 = 0 → **k = −2**. 8 paralellik için gereken değerdir."},
+    {"week": "mat-k7", "q": "A(2, 1) ve B(5, 7) noktalarından geçen doğrunun denklemi hangisidir?",
+     "options": ["y = 2x + 1", "y = 2x − 3", "y = −2x + 5", "y = x/2"], "answer": 1,
+     "explain": "m = (7 − 1)/(5 − 2) = 2; y − 1 = 2(x − 2) → **y = 2x − 3**. B: 10 − 3 = 7 ✔"},
+    {"week": "mat-k7", "q": "y = 4x + 1 doğrusuna dik olan doğrunun eğimi kaçtır?",
+     "options": ["4", "−4", "1/4", "−1/4"], "answer": 3,
+     "explain": "m₁ · m₂ = −1 → m₂ = **−1/4**."},
+    {"week": "mat-k7", "q": "A(1, 2, 3) ve B(4, 0, 5) noktalarından geçen doğrunun parametrik denklemi hangisidir?",
+     "options": ["x = 3 + λ, y = −2 + 2λ, z = 2 + 3λ", "x = 1 + 4λ, y = 2, z = 3 + 5λ", "x = 1 + 3λ, y = 2 − 2λ, z = 3 + 2λ", "x = 1 − 3λ, y = 2 − 2λ, z = 3 + 2λ"], "answer": 2,
+     "explain": "Doğrultman AB = (3, −2, 2), nokta A(1, 2, 3). λ = 1 için B elde edilir ✔"},
+    {"week": "mat-k7", "q": "(x − 1)/3 = (y − 2)/(−2) = (z − 3)/2 doğrusu üzerinde bulunan nokta hangisidir?",
+     "options": ["(7, −2, 7)", "(4, 4, 5)", "(3, −2, 2)", "(0, 0, 0)"], "answer": 0,
+     "explain": "(7, −2, 7): 6/3 = 2, −4/(−2) = 2, 4/2 = 2 → üç oran da eşit. (3, −2, 2) doğrultman vektörüdür, nokta değil."},
+    {"week": "mat-k7", "q": "2x + 5y − 1 = 0 doğrusunun bir normal vektörü hangisidir?",
+     "options": ["(2, 5)", "(−5, 2)", "(5, −2)", "(2, −5)"], "answer": 0,
+     "explain": "Ax + By + C = 0 için normal **(A, B) = (2, 5)**. (−5, 2) ve (5, −2) doğrultmandır."},
+    # ── Lineer denklem sistemleri ve matrisler ──
+    {"week": "mat-k8", "q": "x − 3y = −7 ve 2x − 6y = 7 sistemi için hangisi doğrudur?",
+     "options": ["Tek çözümü vardır", "İki çözümü vardır", "Sonsuz çözümü vardır", "Çözümü yoktur"], "answer": 3,
+     "explain": "İlk denklem −2 ile çarpılıp eklenince 0 = 21 çıkar → **tutarsız**; doğrular paraleldir."},
+    {"week": "mat-k8", "q": "x − 3y = 8 ve 2x − 6y = 16 doğruları düzlemde nasıldır?",
+     "options": ["Tek noktada kesişir", "Paraleldir ve ayrıktır", "Çakışıktır", "Diktir"], "answer": 2,
+     "explain": "İkinci denklem birincinin 2 katıdır → 0 = 0, sonsuz çözüm → **çakışık** doğrular."},
+    {"week": "mat-k8", "q": "x + 2y + 3z = 9, 2x − y + z = 8, 3x − z = 3 sisteminin çözümü nedir?",
+     "options": ["(1, −2, 3)", "(2, −1, 3)", "(3, −1, 2)", "(2, 1, 3)"], "answer": 1,
+     "explain": "Eşolon formdan z = 3, y = 2 − 3 = −1, x = 9 + 2 − 9 = 2. Sağlama: 3·2 − 3 = 3 ✔"},
+    {"week": "mat-k8", "q": "A matrisi 3×2, B matrisi 2×4 boyutunda ise hangisi doğrudur?",
+     "options": ["AB 3×4'tür, BA 4×3'tür", "AB 2×2'dir, BA tanımsızdır", "AB tanımsızdır, BA 4×3'tür", "AB 3×4'tür, BA tanımsızdır"], "answer": 3,
+     "explain": "(3×**2**)(**2**×4) = 3×4. BA için (2×**4**)(**3**×2) içteki sayılar eşit değil → tanımsız."},
+    {"week": "mat-k8", "q": "A = [1 2; 3 4] ve B = [0 1; 1 0] ise AB nedir? (satırlar ; ile ayrılmıştır)",
+     "options": ["[2 1; 4 3]", "[3 4; 1 2]", "[0 2; 3 0]", "[1 3; 4 4]"], "answer": 0,
+     "explain": "1. satır: (1·0 + 2·1, 1·1 + 2·0) = (2, 1); 2. satır: (4, 3) → **[2 1; 4 3]**. [3 4; 1 2] ise BA'dır."},
+    {"week": "mat-k8", "q": "A = [1 3; 2 0] matrisinin tersi hangisidir?",
+     "options": ["[1/2 0; −1/6 1/3]", "[0 1/2; 1/3 −1/6]", "[0 1/3; 1/2 −1/6]", "[0 −3; −2 1]"], "answer": 1,
+     "explain": "A·A⁻¹: 1·0 + 3·(1/3) = 1, 1·(1/2) + 3·(−1/6) = 0, 2·0 + 0 = 0, 2·(1/2) = 1 → I ✔"},
+    {"week": "mat-k8", "q": "Genişletilmiş matrisi eşolon formda [1 2 3 : 4; 0 1 2 : 5; 0 0 0 : 1] olan sistem için hangisi doğrudur?",
+     "options": ["Tek çözümü vardır", "Bir parametreli sonsuz çözümü vardır", "Çözümü yoktur", "İki parametreli sonsuz çözümü vardır"], "answer": 2,
+     "explain": "Son satır 0x + 0y + 0z = 1 der; imkânsız → **çözüm yok**."},
+    {"week": "mat-k8", "q": "Tutarlı bir sistemde 5 bilinmeyen ve eşolon formda 2 öncü 1 varsa çözüm kaç parametreye bağlıdır?",
+     "options": ["2", "3", "5", "1"], "answer": 1,
+     "explain": "Parametre sayısı = 5 − 2 = **3** (slayttaki r, s, t örneği)."},
+    {"week": "mat-k8", "q": "Hangisi ilkel satır işlemi DEĞİLDİR?",
+     "options": ["İki satırın yerini değiştirmek", "Bir satırı −1/5 ile çarpmak", "Bir satırın 3 katını başka satıra eklemek", "Bir satırı 0 ile çarpmak"], "answer": 3,
+     "explain": "Çarpan **sıfırdan farklı** olmalıdır; 0 ile çarpmak denklemi yok eder."},
+    {"week": "mat-k8", "q": "Katsayılar matrisinin tersi A⁻¹ bilinen AX = B sisteminin çözümü hangisidir?",
+     "options": ["X = A⁻¹·B", "X = B·A⁻¹", "X = A·B", "X = B⁻¹·A"], "answer": 0,
+     "explain": "İki taraf **soldan** A⁻¹ ile çarpılır: A⁻¹AX = A⁻¹B → X = A⁻¹B."},
+    {"week": "mat-k8", "q": "Hangi sistem her zaman tutarlıdır?",
+     "options": ["Kare sistem", "Üç bilinmeyenli sistem", "Homojen sistem", "Basamak biçimindeki sistem"], "answer": 2,
+     "explain": "Homojen sistemin en azından **aşikâr çözümü** (0, 0, …, 0) vardır."},
+    {"week": "mat-k8", "q": "Genişletilmiş matris [1 0 0 : 4; 0 1 0 : −1; 0 0 1 : 2] biçimine geldi. Çözüm okunabildiğine göre hangi yöntem uygulanmıştır?",
+     "options": ["Gauss-Jordan", "Gauss eliminasyon", "Transpoze alma", "Ters matris"], "answer": 0,
+     "explain": "Öncü 1'lerin altı **ve üstü** sıfırsa satırca indirgenmiş eşolon formdur; x = 4, y = −1, z = 2."},
 ]

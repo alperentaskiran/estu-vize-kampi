@@ -34,7 +34,7 @@ def _goto(at, page):
 
 def test_all_pages_render():
     at = _app()
-    assert any("Vize" in m.label for m in at.metric)
+    assert any("Final" in m.label for m in at.metric)
     for page in (PAGE_NOTES, PAGE_LAB, PAGE_EXAM, PAGE_COCKPIT):
         _goto(at, page)
 

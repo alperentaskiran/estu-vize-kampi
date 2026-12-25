@@ -10,7 +10,7 @@ from . import course_ag, course_bt, course_c, course_cs, course_donanim, course_
 from .code_templates import BY_ID as TEMPLATES_BY_ID
 from .code_templates import TEMPLATES
 
-EXAM_START = date(2026, 11, 9)
+EXAM_START = date(2027, 1, 4)
 
 _MODULES = [course_bt, course_donanim, course_ag, course_c, course_cs, course_mat]
 

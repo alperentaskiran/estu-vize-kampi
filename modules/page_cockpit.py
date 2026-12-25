@@ -1,4 +1,4 @@
-"""📊 9 Kasım Vize Kokpiti: ders listesi, konu takibi, deneme istatistikleri, motor durumu."""
+"""📊 Final Kokpiti: ders listesi, konu takibi, deneme istatistikleri, motor durumu."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def render() -> None:
     correct = sum(v["correct"] for v in p["answered"].values())
 
     m = st.columns(4)
-    m[0].metric("Vize başlangıcı", "9 Kasım", f"{days_left} gün" if days_left >= 0 else "başladı", delta_color="off", delta_arrow="off", border=True)
+    m[0].metric("Final başlangıcı", ui.date_tr(EXAM_START), f"{days_left} gün" if days_left >= 0 else "başladı", delta_color="off", delta_arrow="off", border=True)
     m[1].metric("Konu tamamlama", f"%{round(100 * done_weeks / total_weeks)}", f"{done_weeks}/{total_weeks} hafta", delta_color="off", delta_arrow="off", border=True)
     m[2].metric("Çözülen soru", seen, f"%{round(100 * correct / seen)} doğru" if seen else "henüz yok", delta_color="off", delta_arrow="off", border=True)
     m[3].metric("Tekrar çözülecek", len(p["wrong_pool"]), f"{len(QUESTIONS)} soruluk banka", delta_color="off", delta_arrow="off", border=True)
